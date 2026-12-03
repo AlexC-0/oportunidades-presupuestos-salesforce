@@ -1,0 +1,16 @@
+
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>P10_Supervised</fullName>
+        <accessLevel>Read</accessLevel>
+        <criteriaItems>
+            <field>P10_Managed__c</field>
+            <operation>equals</operation>
+            <value>Verdadero</value>
+        </criteriaItems>
+        <label>P10 Consulta comercial supervisada</label>
+        <sharedTo>
+            <group>P10_Supervisors</group>
+        </sharedTo>
+    </sharingCriteriaRules>
+</SharingRules>

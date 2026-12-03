@@ -1,0 +1,5 @@
+
+<Group xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesIncludeBosses>false</doesIncludeBosses>
+    <name>P10 Responsables comerciales</name>
+</Group>

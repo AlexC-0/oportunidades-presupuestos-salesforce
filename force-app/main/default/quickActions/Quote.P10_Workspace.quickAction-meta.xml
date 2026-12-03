@@ -1,0 +1,7 @@
+
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <flowDefinition>P10_Workspace</flowDefinition>
+    <label>P10 Espacio comercial</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>Flow</type>
+</QuickAction>

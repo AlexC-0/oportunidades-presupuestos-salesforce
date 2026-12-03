@@ -1,0 +1,20 @@
+{
+  "orgName": "P10 Oportunidades y presupuestos",
+  "edition": "Developer",
+  "country": "ES",
+  "language": "es",
+  "hasSampleData": false,
+  "settings": {
+    "quoteSettings": {
+      "enableQuote": true
+    },
+    "lightningExperienceSettings": {
+      "enableS1DesktopEnabled": true
+    }
+  },
+  "objectSettings": {
+    "opportunity": {
+      "sharingModel": "private"
+    }
+  }
+}

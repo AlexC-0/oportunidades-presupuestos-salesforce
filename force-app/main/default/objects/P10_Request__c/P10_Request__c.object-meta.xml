@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <label>P10 Solicitud</label>
+    <nameField>
+        <displayFormat>P10-{000000}</displayFormat>
+        <label>Solicitud</label>
+        <type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>P10 Solicitudes</pluralLabel>
+    <sharingModel>Private</sharingModel>
+</CustomObject>

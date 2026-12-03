@@ -1,0 +1,8 @@
+
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>P10_Description__c</fullName>
+    <label>P10 Descripción histórica</label>
+    <length>32000</length>
+    <type>LongTextArea</type>
+    <visibleLines>3</visibleLines>
+</CustomField>

@@ -1,0 +1,13 @@
+{
+  "LastName": "P10 Comercial",
+  "Alias": "p10com",
+  "Email": "p10-commercial@example.invalid",
+  "profileName": "Minimum Access - Salesforce",
+  "permsets": [
+    "P10_Commercial"
+  ],
+  "TimeZoneSidKey": "Europe/Madrid",
+  "LocaleSidKey": "es_ES",
+  "EmailEncodingKey": "UTF-8",
+  "LanguageLocaleKey": "es"
+}

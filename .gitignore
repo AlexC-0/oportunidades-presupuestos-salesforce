@@ -1,0 +1,8 @@
+.local/
+.sf/
+.sfdx/
+node_modules/
+coverage/
+*.log
+.env
+.env.*

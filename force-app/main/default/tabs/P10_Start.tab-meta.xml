@@ -1,0 +1,9 @@
+
+<CustomTab xmlns="http://soap.sforce.com/2006/04/metadata">
+    <frameHeight>750</frameHeight>
+    <hasSidebar>false</hasSidebar>
+    <label>P10 Nueva oportunidad</label>
+    <motif>Custom41: Stack of Cash</motif>
+    <url>/flow/P10_Start</url>
+    <urlEncodingKey>UTF-8</urlEncodingKey>
+</CustomTab>

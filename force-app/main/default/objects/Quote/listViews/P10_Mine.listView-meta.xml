@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>P10_Mine</fullName>
+    <columns>QUOTE.NAME</columns>
+    <columns>P10_Total__c</columns>
+    <columns>QUOTE.STATUS</columns>
+    <columns>P10_Workspace__c</columns>
+    <filterScope>Mine</filterScope>
+    <filters>
+        <field>P10_Managed__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <label>P10 Mis presupuestos</label>
+</ListView>
