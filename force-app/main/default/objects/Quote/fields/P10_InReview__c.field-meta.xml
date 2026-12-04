@@ -1,0 +1,7 @@
+
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>P10_InReview__c</fullName>
+    <label>P10 Pendiente de revisión</label>
+    <type>Checkbox</type>
+    <formula>OR(ISPICKVAL(Status, &quot;In Review&quot;), ISPICKVAL(Status, &quot;En revisión&quot;))</formula>
+</CustomField>

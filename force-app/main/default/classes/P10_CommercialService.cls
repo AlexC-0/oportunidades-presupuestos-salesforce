@@ -15,12 +15,17 @@ public with sharing class P10_CommercialService {
         @InvocableVariable public String requestKey;
         @InvocableVariable public String priceDigest;
         @InvocableVariable public Boolean confirmed;
+        @InvocableVariable public String decisionReason;
     }
     public class Output {
         @InvocableVariable public Id recordId;
         @InvocableVariable public Decimal version;
         @InvocableVariable public String detail;
         @InvocableVariable public String priceDigest;
+        @InvocableVariable public String status;
+        @InvocableVariable public String mode;
+        @InvocableVariable public Id originId;
+        @InvocableVariable public Id successorId;
     }
     @InvocableMethod(label='P10 Acción comercial controlada' description='Opera sobre oportunidades propias y borradores con versión y repetición segura.')
     public static List<Output> execute(List<Input> inputs) {
@@ -35,7 +40,8 @@ public with sharing class P10_CommercialService {
         Boolean sell = FeatureManagement.checkPermission('P10_Sell');
         Boolean read = sell || FeatureManagement.checkPermission('P10_Supervise');
         require(read, 'P10: función comercial necesaria.');
-        if(i.action == 'READ') return view(i.recordId, sell);
+        if(new Set<String>{'SUBMIT','APPROVE','REJECT','NEW_REVISION','READ_REVIEW'}.contains(i.action))return P10_ReviewService.perform(i);
+        if(i.action == 'READ'){if(i.recordId!=null && i.recordId.getSObjectType()==Schema.Quote.SObjectType)return P10_ReviewService.readQuote(i.recordId,false);Output out=view(i.recordId,sell && !FeatureManagement.checkPermission('P10_Supervise'));out.mode=sell?'OPPORTUNITY':'READ_ONLY';return out;}
         require(sell, 'P10: acción reservada a comercial.');
         require(new Set<String>{'CREATE_OPP','ADD_OPP','CREATE_QUOTE','SAVE_LINE','REFRESH'}.contains(i.action), 'P10: acción no disponible.');
         require(!String.isBlank(i.requestKey) && i.requestKey.length() <= 120, 'P10: clave de solicitud obligatoria, hasta 120 caracteres.');
@@ -54,8 +60,10 @@ public with sharing class P10_CommercialService {
                 require(i.recordId.getSObjectType() == Schema.Quote.SObjectType, 'P10: tipo de registro incompatible.');
                 quote = [SELECT Id, OpportunityId, Opportunity.OwnerId, P10_Managed__c, P10_Version__c, Status, Pricebook2Id FROM Quote WHERE Id=:i.recordId WITH USER_MODE];
                 require(quote.Opportunity.OwnerId == UserInfo.getUserId() && quote.P10_Managed__c, 'P10: borrador propio requerido.');
+                Opportunity parentLock=[SELECT Id,OwnerId FROM Opportunity WHERE Id=:quote.OpportunityId WITH SYSTEM_MODE FOR UPDATE];
+                require(parentLock.OwnerId==UserInfo.getUserId(),'P10: propietario cambiado; recargue.');
                 quote = [SELECT Id, OpportunityId, Opportunity.OwnerId, P10_Managed__c, P10_Version__c, Status, Pricebook2Id FROM Quote WHERE Id=:i.recordId WITH SYSTEM_MODE FOR UPDATE];
-                require(quote.Opportunity.OwnerId == UserInfo.getUserId() && quote.P10_Managed__c && quote.Status == 'Draft', 'P10: borrador propio requerido; recargue.');
+                require(quote.Opportunity.OwnerId == UserInfo.getUserId() && quote.P10_Managed__c, 'P10: borrador propio requerido; recargue.');
                 require(i.action == 'SAVE_LINE' || i.action == 'REFRESH', 'P10: acción incompatible con presupuesto.');
                 require(Schema.sObjectType.Quote.isUpdateable(), 'P10: falta permiso de edición de presupuestos.');
             }
@@ -71,6 +79,7 @@ public with sharing class P10_CommercialService {
         }
         Decimal current = opp != null ? opp.P10_Version__c : quote != null ? quote.P10_Version__c : null;
         if(i.action != 'CREATE_OPP') require(i.expectedVersion != null && current == i.expectedVersion, 'P10: información obsoleta. Recargue antes de guardar.');
+        if(quote!=null)require(P10_ReviewService.isDraft(quote.Status),'P10: el contenido enviado es inmutable; cree una nueva revisión.');
         writing = true;
         Id result;
         if(i.action == 'CREATE_OPP') {
@@ -94,7 +103,7 @@ public with sharing class P10_CommercialService {
             require(!source.isEmpty(), 'P10: incorpore productos primero.');
             Set<Id> ids=new Set<Id>(); for(OpportunityLineItem l:source) ids.add(l.PricebookEntryId);
             Map<Id,PricebookEntry> catalog=entries(ids,opp.Pricebook2Id);
-            Quote q=new Quote(Name=opp.Name,OpportunityId=opp.Id,Pricebook2Id=opp.Pricebook2Id,Status='Draft',P10_Managed__c=true,P10_Version__c=1);
+            Quote q=new Quote(Name=opp.Name,OpportunityId=opp.Id,Pricebook2Id=opp.Pricebook2Id,Status=P10_ReviewService.draftStatus(),P10_Managed__c=true,P10_Version__c=1);
             insert as system q;
             List<QuoteLineItem> lines=new List<QuoteLineItem>();
             for(OpportunityLineItem l:source) {
@@ -130,7 +139,7 @@ public with sharing class P10_CommercialService {
         }
         writing=false;
         Output response=view(result,true);
-        insert as system new P10_Request__c(P10_Key__c=key,P10_Hash__c=payload,P10_Result__c=String.valueOf(result),P10_Response__c=JSON.serialize(response));
+        persistRequest(new P10_Request__c(P10_Key__c=key,P10_Hash__c=payload,P10_Result__c=String.valueOf(result),P10_Response__c=JSON.serialize(response)));
         return response;
     }
     public static void validate(Decimal quantity,Decimal discount,String reason) {
@@ -167,6 +176,14 @@ public with sharing class P10_CommercialService {
             out.detail+='\nEl total estándar agrega valores antes del redondeo. La suma de importes visibles de línea puede diferir en céntimos. La edición no modifica la oportunidad.';
         }return out;
     }
+    public static Output describeDraft(Id id){
+        require(FeatureManagement.checkPermission('P10_Sell') || FeatureManagement.checkPermission('P10_Supervise'),'P10: función comercial necesaria.');
+        Quote q=[SELECT Status FROM Quote WHERE Id=:id WITH USER_MODE];require(P10_ReviewService.isDraft(q.Status),'P10: utilice la consulta del contenido enviado.');
+        return view(id,FeatureManagement.checkPermission('P10_Sell') && !FeatureManagement.checkPermission('P10_Supervise'));
+    }
+    private static P10_Request__c requestPermit;
+    private static void persistRequest(P10_Request__c row){requestPermit=row;try{insert as system row;}finally{requestPermit=null;}}
+    public static Boolean requestAllowed(P10_Request__c row){return requestPermit!=null && row.Id==null && row.P10_Key__c==requestPermit.P10_Key__c && row.P10_Hash__c==requestPermit.P10_Hash__c && row.P10_Result__c==requestPermit.P10_Result__c && row.P10_Response__c==requestPermit.P10_Response__c;}
     private static String canonicalNumber(Decimal value){
         if(value==null)return null;String plain=value.toPlainString();
         if(plain.contains('.')){while(plain.endsWith('0'))plain=plain.left(plain.length()-1);if(plain.endsWith('.'))plain=plain.left(plain.length()-1);}

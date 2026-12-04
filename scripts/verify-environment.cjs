@@ -1,0 +1,1 @@
+const connect=require('./connect.cjs');(async()=>{const c=await connect('p10-dev');const pin=await connect.verify(c);for(const alias of Object.keys(pin.actors))await connect.verifyActor(c,alias);console.log(JSON.stringify({verified:true,expiration:pin.expiration,actors:Object.keys(pin.actors)}));})().catch(e=>{console.error(e.message);process.exitCode=1;});

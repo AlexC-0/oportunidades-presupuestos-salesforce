@@ -26,6 +26,22 @@
         <members>PricebookEntry.P10_Display__c</members>
         <members>Product2.P10_SeedKey__c</members>
         <members>PricebookEntry.P10_CatalogCode__c</members>
+        <members>Quote.P10_Origin__c</members>
+        <members>Quote.P10_SuccessorKey__c</members>
+        <members>Quote.P10_Revision__c</members>
+        <members>Quote.P10_Currency__c</members>
+        <members>Quote.P10_SubmittedBy__c</members>
+        <members>Quote.P10_RequesterName__c</members>
+        <members>Quote.P10_SubmittedAt__c</members>
+        <members>Quote.P10_SubmittedVersion__c</members>
+        <members>Quote.P10_OpportunityName__c</members>
+        <members>Quote.P10_ContentHash__c</members>
+        <members>Quote.P10_DecidedBy__c</members>
+        <members>Quote.P10_DeciderName__c</members>
+        <members>Quote.P10_DecidedAt__c</members>
+        <members>Quote.P10_DecisionReason__c</members>
+        <members>Quote.P10_ReviewedVersion__c</members>
+        <members>Quote.P10_InReview__c</members>
         <name>CustomField</name>
     </types>
     <types>
@@ -36,6 +52,7 @@
         <members>P10_Sell</members>
         <members>P10_Supervise</members>
         <members>P10_Catalog</members>
+        <members>P10_Review</members>
         <name>CustomPermission</name>
     </types>
     <types>
@@ -62,6 +79,7 @@
     <types>
         <members>Opportunity.P10_Mine</members>
         <members>Quote.P10_Mine</members>
+        <members>Quote.P10_Pending</members>
         <name>ListView</name>
     </types>
     <types>

@@ -1,10 +1,10 @@
-﻿# Decisiones técnicas
+# Decisiones técnicas
 
 ## Objetos e interfaz
 
 Se utiliza Quote estándar. Quotes está habilitado en la scratch org P10. La creación estándar desde la interfaz permite copiar productos de oportunidad [1]; una inserción Apex no ejecuta esa interacción visual. La copia explícita del servicio está cubierta por pruebas que comprueban dos líneas, cantidades y ausencia de duplicados. No se activa sincronización.
 
-Screen Flows ejecutan acciones específicas. Las listas propias incorporan enlaces al espacio comercial e importes estándar. No se necesita LWC para el formulario secuencial. Cada ejecución de Flow modifica una vez y permite abrir de nuevo el espacio de trabajo; su clave estable es InterviewGuid.
+Screen Flows ejecutan acciones específicas. Las listas propias incorporan enlaces al espacio comercial e importes estándar. No se necesita LWC para el formulario secuencial. Cada ejecución de Flow modifica una vez y permite abrir de nuevo el espacio de trabajo; su clave estable es InterviewGuid. La selección de acción se resuelve mediante Decision y Assignment después de la pantalla inicial. Solo después se piden datos de línea, confirmación de catálogo o motivo, según la acción. No se depende de una fórmula reactiva que combine componentes condicionales de la misma pantalla.
 
 ## Autoridad monetaria y redondeo
 
@@ -14,7 +14,7 @@ La documentación indica agregación antes del redondeo [2]. Las pruebas Apex ob
 
 ## Catálogo e historia
 
-Las líneas conservan nombre, código y descripción completos en campos almacenados y el precio en UnitPrice. No dependen exclusivamente de fórmulas sobre el catálogo actual. Cambiar catálogo no modifica borradores ni oportunidad. REFRESH compara una huella de las diferencias mostradas, exige confirmación y versión vigente y sustituye los valores de referencia explícitamente. Los campos históricos reflejan la última actualización confirmada; el registro técnico conserva la respuesta original de cada acción. La auditoría completa de todas las versiones queda pendiente.
+Las líneas conservan nombre, código y descripción completos en campos almacenados y el precio en UnitPrice. No dependen exclusivamente de fórmulas sobre el catálogo actual. Cambiar catálogo no modifica borradores ni oportunidad. REFRESH compara una huella de las diferencias mostradas, exige confirmación y versión vigente y sustituye los valores de referencia explícitamente. Los campos históricos reflejan la última actualización confirmada; el registro técnico conserva la respuesta original de cada acción. La entrega 2 añade versiones enviadas protegidas; la trazabilidad de una futura aplicación a Opportunity queda pendiente.
 
 El catálogo operativo se identifica por códigos Product2.ProductCode con prefijo P10-. La selección del Flow excluye entradas ajenas a ese ámbito y el servicio revalida el prefijo. No se admiten nuevas incorporaciones de productos, entradas o listas inactivos o incompatibles. Una línea existente del presupuesto admite cambios de cantidad o descuento aunque el catálogo esté inactivo. REFRESH exige disponibilidad actual de todas las entradas. Las cantidades de oportunidad existentes conservan el precio previo cuando se repite su incorporación.
 
@@ -24,13 +24,13 @@ Clases con contexto de compartición explícito. Lecturas comerciales WITH USER_
 
 Las oportunidades se crean con acceso privado. Quote hereda acceso del padre. El grupo público P10_Supervisors recibe lectura de oportunidades con P10_Managed__c mediante P10_Supervised. Se añaden únicamente los responsables propios al grupo. No se modifican jerarquías ni roles. Los conjuntos no conceden ViewAll ni ModifyAll. El permiso de catálogo no concede P10_Sell ni P10_Supervise. El conjunto de instalación habilita el identificador de sembrado para la cuenta técnica.
 
-Los triggers cubren inserción, actualización, eliminación y restauración en los cuatro objetos gestionados. El presupuesto también se considera gestionado cuando su oportunidad es P10 aunque una creación directa omita la marca. Las funciones P10 tampoco pueden crear registros sin marca ni escribir sobre registros ajenos al protocolo para eludirlo. Se rechazan cambios directos de padre, propietario, estado, lista, precio, claves y versiones. Opportunity.SyncedQuoteId se rechaza para oportunidades o presupuestos P10. Las acciones de estados posteriores no están disponibles.
+Los triggers cubren inserción, actualización, eliminación y restauración en los cuatro objetos gestionados. El presupuesto también se considera gestionado cuando su oportunidad es P10 aunque una creación directa omita la marca. Las funciones P10 tampoco pueden crear registros sin marca ni escribir sobre registros ajenos al protocolo para eludirlo. Se rechazan cambios directos de padre, propietario, estado, lista, precio, claves y versiones. Opportunity.SyncedQuoteId se rechaza para oportunidades o presupuestos P10. Las transiciones de revisión se permiten solo con autorizaciones internas acotadas por registro, valores y campos; el indicador de escritura del servicio de borrador no las autoriza.
 
 ## Idempotencia y concurrencia
 
 La clave SHA-256 combina actor, acción, padre y clave externa de solicitud. La huella del contenido incluye argumentos y versión esperada, con normalización decimal sin redondear ni descartar cifras significativas. Se ignoran solo ceros decimales finales; una diferencia de 0,00000001 sigue siendo otro contenido. Una clave única persistente limita las solicitudes; las líneas tienen clave única padre:entrada. La misma solicitud devuelve la respuesta original tras revalidar acceso; otro contenido con la misma clave se rechaza.
 
-Se bloquea Opportunity o Quote con FOR UPDATE. La versión agregada se incrementa junto con las líneas. Una pantalla obsoleta no sobrescribe otra. Las creaciones simultáneas sin padre se protegen mediante la clave persistente: una colisión puede devolver un error de duplicado y debe reintentarse con exactamente la misma clave y contenido. Las acciones con padre serializan reintentos sobre el bloqueo.
+Las operaciones sobre Quote bloquean primero Opportunity y después Quote con FOR UPDATE; las operaciones sobre Opportunity comienzan por ese padre. La versión agregada se incrementa junto con las líneas. Una pantalla obsoleta no sobrescribe otra. Las creaciones simultáneas sin padre se protegen mediante la clave persistente: una colisión puede devolver un error de duplicado y debe reintentarse con exactamente la misma clave y contenido. Las acciones con padre serializan reintentos sobre el bloqueo.
 
 Cada llamada establece un savepoint; cualquier fallo revierte cabecera, líneas, versión y solicitud. Se admite una acción de interfaz por transacción. La prueba masiva comprueba los triggers con 200 líneas en diez presupuestos; no equivale a una API pública de edición masiva.
 
@@ -45,4 +45,36 @@ Cada llamada establece un savepoint; cualquier fallo revierte cabecera, líneas,
 
 7. [Decimal y representación sin notación científica](https://developer.salesforce.com/docs/platform/apex-ref/references/apex-ref/apex-methods-system-decimal.html).
 
-API fijada en 66.0, compatible con la instancia 68.0 inspeccionada. Se explicita siempre el modo de acceso para evitar depender de diferencias entre versiones.
+API fijada en 66.0, compatible con la instancia 68.0 inspeccionada. Las lecturas comerciales y las escrituras sensibles explicitan el modo de acceso; los contextos de compartición están declarados. Los valores predeterminados documentados para API posteriores no se aplican por suposición a fuentes 66.0.
+
+## Revisión comercial e inmutabilidad · entrega 2
+
+El contenido es el propio Quote y sus QuoteLineItem protegidos, con nombre de oportunidad conservado, moneda, revisión, solicitante y fecha. No se sustituye por un hash ni por un resumen JSON. La descripción histórica usa LongTextArea, se copia íntegra y se consulta explícitamente con READ_REVIEW. La prueba copia la longitud completa admitida por Product2.Description, sin recortes en producción. Los importes estándar se conservan con su precisión; el texto monetario se redondea solo para presentación.
+
+La huella SHA-256 ordena cabecera, identificación, solicitante, fecha y líneas persistidas; excluye los campos que cambian mediante la decisión. Se comprueba antes de decidir, consultar o crear sucesor. El resultado idempotente es un recibo breve; la consulta completa se obtiene de los registros protegidos, evitando truncar contenido dentro de P10_Request__c.
+
+P10_ReviewService mantiene with sharing, autoriza acceso mediante USER_MODE, bloquea y revalida. La decisión necesita P10_Review, motivo, estado pendiente, versión vigente y una identidad distinta de propietario comercial, propietario del presupuesto y solicitante. Un responsable con acceso compartido solo de lectura no puede actualizar el registro desde una clase with sharing aunque use SYSTEM_MODE. Por ello una clase privada without sharing realiza exclusivamente la actualización de decisión construida internamente: exige permiso, capacidad privada del registro, transición/versión y lista fija de campos. No expone un escritor genérico, no recibe SObjects del cliente ni concede CRUD de edición al responsable [3, 8].
+
+Las capacidades de transición son privadas, limitadas a ID y valores concretos, y se retiran en finally. El guard compara todos los campos comerciales no derivados; no acepta cambios colaterales de padre, propietario, lista, marca ni claves. La protección cubre insert/update/delete/undelete de cabeceras y líneas, incluyendo cambios de padre. El registro idempotente admite únicamente inserciones exactas del servicio y queda bloqueado frente a alteración, eliminación y restauración.
+
+SUBMIT valida todas las líneas y el catálogo actual, exige resolver diferencias con REFRESH confirmado, conserva contenido/solicitante/versión y cambia estado en la misma transacción que el recibo. Una decisión posterior utiliza el contenido conservado: no necesita que el catálogo siga igual para aprobar o rechazar. Esa aprobación no aplica la propuesta a Opportunity.
+
+Los estados nativos comprobados están en castellano. El servicio reconoce valores ingleses y castellanos, elige valores activos y no modifica valores globales de Quote.Status. La interfaz ofrece acciones según función y estado; solo REFRESH exige confirmación de actualización de catálogo.
+
+NEW_REVISION exige origen aprobado o rechazado, integridad y disponibilidad actual de todas las entradas. Crea otro Quote en borrador con origen, número de revisión, precios y descripciones actuales, manteniendo cantidades y descuentos válidos. La consulta señala diferencias respecto al origen. Un producto indisponible impide toda la copia. P10_SuccessorKey__c es único por origen y se consulta bajo el mismo bloqueo: un reintento o una segunda solicitud concurrente devuelve el sucesor existente. El origen nunca se reabre ni se sobrescribe. La nueva revisión debe enviarse de nuevo.
+
+Envío, decisión y sucesor extienden el protocolo de clave por actor/acción/raíz, huella de argumentos y versión esperada. Se revalida acceso antes del replay y se resuelve una repetición legítima antes de exigir el estado nuevo. Todos los cambios y recibos comparten savepoint. El contrato sigue siendo una acción por transacción; los lotes de 200 comprueban denegación de entradas alternativas, no una API masiva permitida.
+
+## Vinculación de entorno · entrega 2
+
+La configuración privada fija IDs de organización, cuenta técnica, Dev Hub, registro scratch y actores. La sesión viva, la procedencia y la caducidad se contrastan antes de escribir. Cada actor se contrasta con la misma organización, la autenticación local y User.Id. Una discrepancia bloquea la petición antes de enviarla. El despliegue deriva el usuario técnico de esa sesión comprobada y pasa destino explícito; no depende del alias global. La prueba API cambia temporalmente el ID privado por uno sintético, comprueba el rechazo previo y restaura el archivo exacto.
+
+Solo se alternan actores vinculados y se restaura su actividad inicial en finally. Las carreras usan dos conexiones HTTP independientes de una misma función; el cambio entre comercial y responsable es sucesivo por licencias. No se presenta ese cambio de función como simultaneidad.
+
+8. [Compartición y modos de acceso](https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-security-sharing-chapter.html).
+9. [Bloqueo de registros](https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexref/langCon_apex_locking_statements.htm).
+10. [QuoteLineItem estándar](https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-quotelineitem.html).
+
+Referencias 3, 8, 9 y 10 consultadas el 4/12/2026; decisiones verificadas mediante compilación, pruebas Apex y operaciones reales en la versión fuente indicada.
+
+La demostración detectó que la fórmula de selección de la primera implementación mostraba la opción elegida pero enviaba una acción no válida. El servidor rechazó la llamada sin cambiar el borrador. Se sustituyó por asignaciones explícitas y pantallas de datos separadas, conservando el servicio y sus comprobaciones. La [documentación de visibilidad de Flow](https://help.salesforce.com/s/articleView?id=sf.flow_considerations_design_conditional_visibility.htm&language=en_US&type=5) recoge las restricciones de los recursos usados en una misma pantalla; la validación efectiva del recorrido se registra en la evidencia de entrega 2.

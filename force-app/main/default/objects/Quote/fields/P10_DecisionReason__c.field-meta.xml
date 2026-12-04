@@ -1,0 +1,8 @@
+
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>P10_DecisionReason__c</fullName>
+    <label>P10 Motivo de decisión</label>
+    <type>LongTextArea</type>
+    <length>4000</length>
+    <visibleLines>4</visibleLines>
+</CustomField>

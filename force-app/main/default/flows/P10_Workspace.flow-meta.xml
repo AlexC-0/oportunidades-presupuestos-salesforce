@@ -1,4 +1,3 @@
-
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <actionCalls>
         <name>Snapshot</name>
@@ -41,6 +40,18 @@
             <assignToReference>priceDigest</assignToReference>
             <name>priceDigest</name>
         </outputParameters>
+        <outputParameters>
+            <assignToReference>mode</assignToReference>
+            <name>mode</name>
+        </outputParameters>
+        <outputParameters>
+            <assignToReference>originId</assignToReference>
+            <name>originId</name>
+        </outputParameters>
+        <outputParameters>
+            <assignToReference>successorId</assignToReference>
+            <name>successorId</name>
+        </outputParameters>
         <nameSegment>P10_CommercialService</nameSegment>
     </actionCalls>
     <actionCalls>
@@ -59,7 +70,7 @@
         <inputParameters>
             <name>action</name>
             <value>
-                <elementReference>operation</elementReference>
+                <elementReference>SelectedAction</elementReference>
             </value>
         </inputParameters>
         <inputParameters>
@@ -116,6 +127,12 @@
                 <elementReference>confirm</elementReference>
             </value>
         </inputParameters>
+        <inputParameters>
+            <name>decisionReason</name>
+            <value>
+                <elementReference>decisionReason</elementReference>
+            </value>
+        </inputParameters>
         <outputParameters>
             <assignToReference>resultId</assignToReference>
             <name>recordId</name>
@@ -169,6 +186,46 @@
             <stringValue>REFRESH</stringValue>
         </value>
     </choices>
+    <choices>
+        <name>SUBMIT</name>
+        <choiceText>Enviar a revisión</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>SUBMIT</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>READ_REVIEW</name>
+        <choiceText>Consultar contenido enviado y decisión</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>READ_REVIEW</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>APPROVE</name>
+        <choiceText>Aprobar propuesta revisada</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>APPROVE</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>REJECT</name>
+        <choiceText>Rechazar propuesta revisada</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>REJECT</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>NEW_REVISION</name>
+        <choiceText>Crear o abrir la revisión sucesora editable</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>NEW_REVISION</stringValue>
+        </value>
+    </choices>
     <dynamicChoiceSets>
         <name>Catalog</name>
         <dataType>String</dataType>
@@ -188,14 +245,14 @@
     <processType>Flow</processType>
     <screens>
         <name>Form</name>
-        <label>P10 Borrador y productos</label>
+        <label>P10 Consulta y acción</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
-            <targetReference>Save</targetReference>
+            <targetReference>ChooseContext</targetReference>
         </connector>
         <fields>
             <name>Current</name>
@@ -203,57 +260,153 @@
             <fieldType>DisplayText</fieldType>
         </fields>
         <fields>
-            <name>operation</name>
+            <name>OriginLink</name>
+            <fieldText>&lt;p&gt;&lt;a href=&quot;/flow/P10_Workspace?recordId={!originId}&quot; target=&quot;_self&quot;&gt;Consultar revisión de origen&lt;/a&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>originId</leftValueReference>
+                    <operator>IsNull</operator>
+                    <rightValue>
+                        <booleanValue>false</booleanValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>SuccessorLink</name>
+            <fieldText>&lt;p&gt;&lt;a href=&quot;/flow/P10_Workspace?recordId={!successorId}&quot; target=&quot;_self&quot;&gt;Abrir revisión sucesora&lt;/a&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>successorId</leftValueReference>
+                    <operator>IsNull</operator>
+                    <rightValue>
+                        <booleanValue>false</booleanValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>opOpportunity</name>
             <choiceReferences>READ</choiceReferences>
             <choiceReferences>ADD_OPP</choiceReferences>
             <choiceReferences>CREATE_QUOTE</choiceReferences>
-            <choiceReferences>SAVE_LINE</choiceReferences>
-            <choiceReferences>REFRESH</choiceReferences>
             <dataType>String</dataType>
             <fieldText>Acción</fieldText>
             <fieldType>DropdownBox</fieldType>
             <isRequired>true</isRequired>
+            <visibilityRule>
+                <conditionLogic>or</conditionLogic>
+                <conditions>
+                    <leftValueReference>mode</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <stringValue>OPPORTUNITY</stringValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
         </fields>
         <fields>
-            <name>entry</name>
-            <choiceReferences>Catalog</choiceReferences>
+            <name>opDraft</name>
+            <choiceReferences>READ</choiceReferences>
+            <choiceReferences>SAVE_LINE</choiceReferences>
+            <choiceReferences>REFRESH</choiceReferences>
+            <choiceReferences>SUBMIT</choiceReferences>
             <dataType>String</dataType>
-            <fieldText>Producto del catálogo</fieldText>
+            <fieldText>Acción</fieldText>
             <fieldType>DropdownBox</fieldType>
-            <isRequired>false</isRequired>
-        </fields>
-        <fields>
-            <name>quantity</name>
-            <dataType>Number</dataType>
-            <fieldText>Cantidad final entera positiva</fieldText>
-            <fieldType>InputField</fieldType>
-            <isRequired>false</isRequired>
-            <scale>0</scale>
-        </fields>
-        <fields>
-            <name>discount</name>
-            <dataType>Number</dataType>
-            <fieldText>Descuento % (0 a 20)</fieldText>
-            <fieldType>InputField</fieldType>
-            <isRequired>false</isRequired>
-            <defaultValue>
-                <numberValue>0</numberValue>
-            </defaultValue>
-            <scale>2</scale>
-        </fields>
-        <fields>
-            <name>reason</name>
-            <dataType>String</dataType>
-            <fieldText>Justificación comercial si el descuento supera 10 %</fieldText>
-            <fieldType>InputField</fieldType>
-            <isRequired>false</isRequired>
-        </fields>
-        <fields>
-            <name>confirm</name>
-            <dataType>Boolean</dataType>
-            <fieldText>Confirmo las diferencias de catálogo mostradas y su aplicación al borrador</fieldText>
-            <fieldType>InputField</fieldType>
             <isRequired>true</isRequired>
+            <visibilityRule>
+                <conditionLogic>or</conditionLogic>
+                <conditions>
+                    <leftValueReference>mode</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <stringValue>DRAFT</stringValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>opReview</name>
+            <choiceReferences>READ</choiceReferences>
+            <choiceReferences>READ_REVIEW</choiceReferences>
+            <choiceReferences>APPROVE</choiceReferences>
+            <choiceReferences>REJECT</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Acción</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <isRequired>true</isRequired>
+            <visibilityRule>
+                <conditionLogic>or</conditionLogic>
+                <conditions>
+                    <leftValueReference>mode</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <stringValue>REVIEWER</stringValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>opDecided</name>
+            <choiceReferences>READ</choiceReferences>
+            <choiceReferences>READ_REVIEW</choiceReferences>
+            <choiceReferences>NEW_REVISION</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Acción</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <isRequired>true</isRequired>
+            <visibilityRule>
+                <conditionLogic>or</conditionLogic>
+                <conditions>
+                    <leftValueReference>mode</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <stringValue>DECIDED_OWNER</stringValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>opHistory</name>
+            <choiceReferences>READ</choiceReferences>
+            <choiceReferences>READ_REVIEW</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Acción</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <isRequired>true</isRequired>
+            <visibilityRule>
+                <conditionLogic>or</conditionLogic>
+                <conditions>
+                    <leftValueReference>mode</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <stringValue>HISTORY_READONLY</stringValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>opReadOnly</name>
+            <choiceReferences>READ</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Acción</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <isRequired>true</isRequired>
+            <visibilityRule>
+                <conditionLogic>or</conditionLogic>
+                <conditions>
+                    <leftValueReference>mode</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <stringValue>READ_ONLY</stringValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
@@ -286,6 +439,126 @@
             <name>ResultText</name>
             <fieldText>&lt;p&gt;{!detail}&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;/flow/P10_Workspace?recordId={!resultId}&quot; target=&quot;_self&quot;&gt;Abrir espacio de trabajo P10&lt;/a&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>EditDetails</name>
+        <label>P10 Producto y condiciones</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Save</targetReference>
+        </connector>
+        <fields>
+            <name>entry</name>
+            <choiceReferences>Catalog</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Producto del catálogo</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <isRequired>false</isRequired>
+        </fields>
+        <fields>
+            <name>quantity</name>
+            <dataType>Number</dataType>
+            <fieldText>Cantidad final entera positiva</fieldText>
+            <fieldType>InputField</fieldType>
+            <isRequired>false</isRequired>
+            <scale>0</scale>
+        </fields>
+        <fields>
+            <name>discount</name>
+            <dataType>Number</dataType>
+            <fieldText>Descuento % (0 a 20)</fieldText>
+            <fieldType>InputField</fieldType>
+            <isRequired>false</isRequired>
+            <defaultValue>
+                <numberValue>0</numberValue>
+            </defaultValue>
+            <scale>2</scale>
+            <visibilityRule>
+                <conditionLogic>or</conditionLogic>
+                <conditions>
+                    <leftValueReference>SelectedAction</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <stringValue>SAVE_LINE</stringValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>reason</name>
+            <dataType>String</dataType>
+            <fieldText>Justificación comercial si el descuento supera 10 %</fieldText>
+            <fieldType>InputField</fieldType>
+            <isRequired>false</isRequired>
+            <visibilityRule>
+                <conditionLogic>or</conditionLogic>
+                <conditions>
+                    <leftValueReference>SelectedAction</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <stringValue>SAVE_LINE</stringValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>CatalogConfirmation</name>
+        <label>P10 Actualización explícita de catálogo</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Save</targetReference>
+        </connector>
+        <fields>
+            <name>CatalogDifferences</name>
+            <fieldText>&lt;p&gt;{!detail}&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>confirm</name>
+            <dataType>Boolean</dataType>
+            <fieldText>Confirmo las diferencias de catálogo mostradas y su aplicación al borrador</fieldText>
+            <fieldType>InputField</fieldType>
+            <isRequired>true</isRequired>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>DecisionDetails</name>
+        <label>P10 Motivo de decisión</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Save</targetReference>
+        </connector>
+        <fields>
+            <name>DecisionSummary</name>
+            <fieldText>&lt;p&gt;{!detail}&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>decisionReason</name>
+            <dataType>String</dataType>
+            <fieldText>Motivo de decisión</fieldText>
+            <fieldType>LargeTextArea</fieldType>
+            <isRequired>true</isRequired>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
@@ -334,9 +607,287 @@
         <isInput>false</isInput>
         <isOutput>false</isOutput>
     </variables>
+    <variables>
+        <name>mode</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>originId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>successorId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>SelectedAction</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
     <formulas>
         <name>P10Error</name>
         <dataType>String</dataType>
         <expression>IF(CONTAINS({!$Flow.FaultMessage}, &quot;P10:&quot;), MID({!$Flow.FaultMessage}, FIND(&quot;P10:&quot;, {!$Flow.FaultMessage}), LEN({!$Flow.FaultMessage})), &quot;No se ha podido completar la acción. Recargue y vuelva a intentarlo.&quot;)</expression>
     </formulas>
+    <assignments>
+        <name>Select_OPPORTUNITY</name>
+        <label>Seleccionar acción OPPORTUNITY</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>SelectedAction</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>opOpportunity</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>ChooseDetails</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Select_DRAFT</name>
+        <label>Seleccionar acción DRAFT</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>SelectedAction</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>opDraft</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>ChooseDetails</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Select_REVIEWER</name>
+        <label>Seleccionar acción REVIEWER</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>SelectedAction</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>opReview</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>ChooseDetails</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Select_DECIDED_OWNER</name>
+        <label>Seleccionar acción DECIDED_OWNER</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>SelectedAction</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>opDecided</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>ChooseDetails</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Select_HISTORY_READONLY</name>
+        <label>Seleccionar acción HISTORY_READONLY</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>SelectedAction</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>opHistory</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>ChooseDetails</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Select_READ_ONLY</name>
+        <label>Seleccionar acción READ_ONLY</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>SelectedAction</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>opReadOnly</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>ChooseDetails</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>ChooseContext</name>
+        <label>Acción según función y estado</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Select_READ_ONLY</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Solo consulta</defaultConnectorLabel>
+        <rules>
+            <name>Context_OPPORTUNITY</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>mode</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>OPPORTUNITY</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Select_OPPORTUNITY</targetReference>
+            </connector>
+            <label>OPPORTUNITY</label>
+        </rules>
+        <rules>
+            <name>Context_DRAFT</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>mode</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>DRAFT</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Select_DRAFT</targetReference>
+            </connector>
+            <label>DRAFT</label>
+        </rules>
+        <rules>
+            <name>Context_REVIEWER</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>mode</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>REVIEWER</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Select_REVIEWER</targetReference>
+            </connector>
+            <label>REVIEWER</label>
+        </rules>
+        <rules>
+            <name>Context_DECIDED_OWNER</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>mode</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>DECIDED_OWNER</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Select_DECIDED_OWNER</targetReference>
+            </connector>
+            <label>DECIDED_OWNER</label>
+        </rules>
+        <rules>
+            <name>Context_HISTORY_READONLY</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>mode</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>HISTORY_READONLY</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Select_HISTORY_READONLY</targetReference>
+            </connector>
+            <label>HISTORY_READONLY</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>ChooseDetails</name>
+        <label>Datos necesarios para la acción</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Save</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Acción sin datos adicionales</defaultConnectorLabel>
+        <rules>
+            <name>Details_Edit</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>SelectedAction</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>ADD_OPP</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>SelectedAction</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>SAVE_LINE</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>EditDetails</targetReference>
+            </connector>
+            <label>Edit</label>
+        </rules>
+        <rules>
+            <name>Details_Refresh</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>SelectedAction</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>REFRESH</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>CatalogConfirmation</targetReference>
+            </connector>
+            <label>Refresh</label>
+        </rules>
+        <rules>
+            <name>Details_Decision</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>SelectedAction</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>APPROVE</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>SelectedAction</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>REJECT</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>DecisionDetails</targetReference>
+            </connector>
+            <label>Decision</label>
+        </rules>
+    </decisions>
 </Flow>

@@ -5,6 +5,10 @@
     <columns>P10_Total__c</columns>
     <columns>QUOTE.STATUS</columns>
     <columns>P10_Workspace__c</columns>
+    <columns>P10_Revision__c</columns>
+    <columns>P10_Origin__c</columns>
+    <columns>P10_RequesterName__c</columns>
+    <columns>P10_SubmittedAt__c</columns>
     <filterScope>Mine</filterScope>
     <filters>
         <field>P10_Managed__c</field>

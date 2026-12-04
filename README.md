@@ -1,18 +1,18 @@
-﻿# P10 · Oportunidades y presupuestos comerciales
+# P10 · Oportunidades y presupuestos comerciales
 
-Gestión de borradores comerciales sobre objetos estándar de Salesforce. Proyecto independiente, con catálogo exclusivamente ficticio, lista estándar y moneda EUR.
+Gestión comercial sobre objetos estándar de Salesforce, con catálogo ficticio, lista estándar y moneda EUR. Proyecto independiente en oportunidades-presupuestos-salesforce, rama main y remoto https://github.com/AlexC-0/oportunidades-presupuestos-salesforce.
 
-El recorrido crea una oportunidad, incorpora productos con cantidades finales y genera un Quote independiente. Los borradores permiten editar cantidades, descuentos y justificaciones, consultar importes estándar y actualizar precios de catálogo tras confirmar diferencias. La revisión, aprobación y aplicación a la oportunidad corresponden a siguientes entregas.
+El recorrido permite crear una oportunidad con productos y un presupuesto independiente, editar el borrador y resolver explícitamente diferencias de catálogo. La entrega 2 añade envío a revisión, aprobación o rechazo motivados por otra identidad, consulta del contenido protegido y creación de una revisión editable con precios actuales y enlace al origen. Aprobar no modifica la oportunidad.
 
-Screen Flows, acciones y listas estándar forman la interfaz. Apex concentra autorización, idempotencia persistente, bloqueo, control de versión y rechazo de escrituras directas.
+Screen Flows, acciones y listas estándar forman la interfaz. Apex concentra autorización, integridad, transacciones, idempotencia persistente y concurrencia. El responsable decide sin edición general del presupuesto ni sus líneas.
 
 - [Alcance](docs/PROJECT_BRIEF.md).
 - [Estado real y pendientes](docs/STATUS.md).
 - [Decisiones](docs/DECISIONS.md).
 - [Instalación](docs/INSTALLATION.md).
 - [Demostración](docs/DEMO.md).
-- [Evidencia de entrega](docs/evidence/delivery-1.md).
+- Evidencias: [entrega 1, 3/12/2026](docs/evidence/delivery-1.md) y [entrega 2, 4/12/2026](docs/evidence/delivery-2.md).
 
-Requisitos locales: Node.js 24, npm y Salesforce CLI. Ejecutar `npm ci`, `npm test` y `npm run convert`. Los comandos Salesforce requieren el destino aislado P10 verificado. Sesiones y resultados privados permanecen fuera de Git.
+Requisitos locales: Node.js 24, npm y Salesforce CLI. Ejecutar `npm ci`, `npm test` y `npm run convert`. Antes de escribir en Salesforce, verificar el ID vivo, su procedencia en el Dev Hub y las identidades funcionales mediante configuración privada. Consultar instalación para los comandos y la vinculación necesaria.
 
-Esta entrega no cierra la V1. Consultar STATUS antes de atribuir una comprobación al despliegue, a las pruebas API o a la demostración visual.
+Sesiones, IDs y resultados privados permanecen en .local, fuera de Git. La V1 sigue abierta: aceptación comercial y aplicación a la oportunidad corresponden a otra entrega.

@@ -1,0 +1,9 @@
+
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>P10_SubmittedBy__c</fullName>
+    <label>P10 Solicitante</label>
+    <type>Lookup</type>
+    <referenceTo>User</referenceTo>
+    <relationshipName>P10_SubmittedQuotes</relationshipName>
+    <relationshipLabel>P10 Presupuestos enviados</relationshipLabel>
+</CustomField>

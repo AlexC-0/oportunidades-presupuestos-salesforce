@@ -1,0 +1,4 @@
+
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>P10 Decidir revisiones comerciales</label>
+</CustomPermission>

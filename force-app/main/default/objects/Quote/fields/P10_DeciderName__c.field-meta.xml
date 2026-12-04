@@ -1,0 +1,7 @@
+
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>P10_DeciderName__c</fullName>
+    <label>P10 Nombre del responsable</label>
+    <type>Text</type>
+    <length>255</length>
+</CustomField>
