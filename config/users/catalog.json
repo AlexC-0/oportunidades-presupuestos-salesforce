@@ -1,0 +1,11 @@
+{
+  "LastName": "P10 Catálogo",
+  "Alias": "p10cat",
+  "Email": "p10-catalog@example.invalid",
+  "profileName": "Minimum Access - Salesforce",
+  "permsets": ["P10_CatalogAdmin"],
+  "TimeZoneSidKey": "Europe/Madrid",
+  "LocaleSidKey": "es_ES",
+  "EmailEncodingKey": "UTF-8",
+  "LanguageLocaleKey": "es"
+}

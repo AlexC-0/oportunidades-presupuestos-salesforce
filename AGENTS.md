@@ -5,7 +5,7 @@
 - Desplegar únicamente manifest/package.xml. Mantener inspecciones y resultados privados en .local, fuera de Git.
 - Usar Opportunity, Product2, Pricebook2, PricebookEntry, OpportunityLineItem, Quote y QuoteLineItem como objetos comerciales.
 - Mantener autorizaciones, bloqueos, claves persistentes y versiones en todas las entradas de escritura. Bloquear primero Opportunity y después Quote.
-- Vincular IDs de organización, cuenta técnica, registro del Dev Hub y actores en .local/environment.json; contrastarlos en vivo antes de mutar. Los alias y nombres no son autorización. No recrear recursos válidos.
+- Seleccionar explícitamente P10_ENV (development o validation), sin reasignar alias. Vincular IDs de organización, cuenta técnica, registro del Dev Hub y actores en el environment.json privado de su raíz; contrastarlos en vivo antes de mutar. Los alias y nombres no son autorización. No recrear recursos válidos.
 - Conservar inmutables contenido enviado, decisión y origen. El permiso P10_Review exige otra identidad; no conceder edición general para decidir.
 - Distinguir aprobación interna, resultado comercial y referencia aplicada vigente. La aceptación y aplicación comparten transacción; una sustitución no altera hechos históricos.
 - Aplicar UnitPrice bruto, Quantity y Discount estándar, sin escribir TotalPrice simultáneamente ni calcular un precio neto redondeado. Comparar importes persistidos.
@@ -21,3 +21,7 @@
 - No ejecutar staging, commit ni push. No publicar repositorios ni otros artefactos remotos.
 - Convención: tipo: descripción breve. Entregar título y descripción en bloques de texto separados.
 - Verificación local: npm test y conversión del manifiesto. Pruebas Apex solamente en el destino P10 verificado.
+
+- El aprovisionamiento inicial adicional se limita a validation mediante provision.cjs, con cuota, ID devuelto y procedencia comprobados. No reutilizar la vinculación de p10-dev para crear actores.
+- Mantener evidencias y configuraciones de validation en .local/validation y conservar intacto el entorno original. Repetir aprovisionamiento no debe duplicar asignaciones, identidades ni catálogo.
+- El acceso principal son listas y Flows; la demostración no depende de acciones rápidas sin colocación en diseños.

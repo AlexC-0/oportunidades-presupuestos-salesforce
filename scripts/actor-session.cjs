@@ -1,6 +1,6 @@
 const connect = require('./connect.cjs');
 module.exports = async function withActors(work) {
- const admin = await connect('p10-dev');
+ const admin = await connect(connect.alias('admin'));
  const pin = await connect.verify(admin);
  const original = new Map();
  for (const alias of Object.keys(pin.actors)) original.set(alias,(await connect.verifyActor(admin,alias)).IsActive);

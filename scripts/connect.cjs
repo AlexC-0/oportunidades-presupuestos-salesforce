@@ -2,16 +2,10 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { Org, AuthInfo, StateAggregator } = require('@salesforce/core');
 const pins = new WeakMap();
-const configPath = path.join(__dirname, '../.local/environment.json');
+const environment = require('./environment.cjs');
+const selection = environment.select();
 function readPin() {
-  const pin = JSON.parse(fs.readFileSync(configPath, 'utf8').replace(/^\uFEFF/, ''));
-  for (const key of ['orgId','adminUserId','devHubOrgId','scratchInfoId']) {
-    if (!/^[a-zA-Z0-9]{15,18}$/.test(pin[key] || '')) throw Error('Vinculación privada P10 incompleta: ' + key);
-  }
-  for(const alias of ['p10-commercial','p10-supervisor','p10-catalog']){if(!/^005[a-zA-Z0-9]{12,15}$/.test(pin.actors?.[alias]?.userId||''))throw Error('P10: vinculación de actor incompleta');}
-  const actorIds=Object.values(pin.actors).map(a=>a.userId.slice(0,15));if(new Set(actorIds).size!==actorIds.length || actorIds.includes(pin.adminUserId.slice(0,15)))throw Error('P10: identidades funcionales y técnicas no separadas');
-  if (pin.schema !== 1 || pin.adminAlias !== 'p10-dev') throw Error('Configuración privada P10 no admitida');
-  return pin;
+ return environment.validate(JSON.parse(fs.readFileSync(selection.configPath,'utf8').replace(/^\uFEFF/,'')),selection);
 }
 function equalId(actual, expected, label) {
   if (!actual || !expected || actual.slice(0,15) !== expected.slice(0,15)) throw Error('P10: discrepancia de ' + label);
@@ -110,6 +104,8 @@ async function connect(alias) {
   };
   return conn;
 }
+connect.alias = role => { const alias=selection.aliases[role];if(!alias)throw Error('P10: función de entorno no admitida');return alias; };
+connect.environment = selection;
 connect.verify = verify;
 connect.verifyActor = verifyActor;
 connect.readPin = readPin;

@@ -1,61 +1,100 @@
 # Instalación y validación P10
 
-Solo se admite el destino aislado P10 comprobado. No usar nombres, prefijos de alias ni destinos predeterminados como autorización. Los ejemplos requieren PowerShell, Node.js 24, npm y Salesforce CLI autenticada. No modificar valores predeterminados globales.
+Node.js 24, npm, Salesforce CLI y un Dev Hub propio previamente autenticado. No usar destinos predeterminados ni nombres como autorización. EUR sin multimoneda, Developer Edition gratuita, Quotes, lista estándar y Opportunity privado son requisitos. Todas las operaciones requieren destino explícito e identidad/procedencia contrastadas. No se eliminan recursos para liberar cuota.
 
-## Vinculación privada antes de escribir
+## Selección y almacenamiento
 
-La organización existente p10-dev y sus tres actores se reutilizan. No ejecutar creación de scratch org ni de usuarios para repetir esta entrega. La procedencia se contrasta con el registro concreto de ScratchOrgInfo en el Dev Hub de creación, sin modificar ese Dev Hub ni otros proyectos.
+`P10_ENV` admite únicamente `development` y `validation`; sin variable conserva development por compatibilidad. Un valor desconocido falla. No reasignar alias para cambiar de destino.
 
-Conservar en `.local/environment.json`, excluido de Git, un objeto con estos campos:
+| Selección | Cuenta técnica y actores | Vinculación privada | Evidencias |
+| --- | --- | --- | --- |
+| development | p10-dev, p10-commercial, p10-supervisor, p10-catalog | .local/environment.json | .local/P10_EVIDENCE_DIR |
+| validation | p10-validation, p10-validation-commercial, p10-validation-supervisor, p10-validation-catalog | .local/validation/environment.json | .local/validation/P10_EVIDENCE_DIR |
 
-- `schema`: 1; `adminAlias`: p10-dev.
-- `orgId`, `adminUserId`, `devHubOrgId`, `scratchInfoId`: IDs obtenidos de la creación previamente comprobada y contrastados con identidad SOAP viva y registro del Dev Hub.
-- `actors`: p10-commercial, p10-supervisor y p10-catalog; cada entrada contiene `userId`, coincidente con la autenticación local y User.Id en ese mismo destino.
-- `expiration` y `verifiedAt`: información de la última comprobación, sin sustituir la consulta viva.
+P10_EVIDENCE_DIR es una ruta relativa dentro de la raíz del entorno seleccionado. El helper rechaza salir de ella. Usar un directorio diferente para cada ejecución final que deba conservarse. Las autenticaciones pertenecen al almacén privado de Salesforce CLI; no se copian tokens ni credenciales al proyecto.
 
-No reconstruir la confianza copiando sin contraste los IDs del alias actual. Si falta la vinculación anterior, recuperar el registro privado de creación y contrastar el ID de organización con ScratchOrgInfo.ScratchOrg. No continuar ante discrepancias. Para un entorno nuevo se necesita aprovisionamiento explícito, inspección y vinculación de sus propias identidades; la automatización actual no crea recursos por suposición.
+## Instalación limpia autorizada
 
-`node scripts/verify-environment.cjs` comprueba ID vivo de organización, cuenta técnica, Dev Hub, registro activo y caducidad; comprueba también autenticación local y User de los tres actores. `connect.cjs` repite las comprobaciones antes de cada mutación REST. Solo permite alternar IsActive de actores vinculados; rechaza altas y modificaciones de otras identidades. `actor-session.cjs` conserva la actividad inicial y la restaura en finally.
+Este procedimiento crea únicamente la instalación adicional de validación. No recrea p10-dev y no necesita leer su configuración, sus actores ni sus datos. El Dev Hub autenticado se proporciona explícitamente. Si falta autenticación o cuota, detener la creación; no adoptar otra organización por su alias.
 
-## Comandos
+Desde la carpeta del proyecto:
 
-1. Revisar rama, remoto, cambios pendientes y documentación. Preservar el trabajo local.
-2. Ejecutar `npm ci`, `npm test` y `npm run convert`. La conversión no compila Apex ni acredita ejecución en Salesforce.
-3. Ejecutar `node scripts/verify-environment.cjs`. Inspeccionar edición, EUR, multimoneda, Quotes, licencias, automatizaciones y acceso. Conservar recuperaciones solo en .local.
-4. Desplegar con `node scripts/deploy.cjs`. Verifica la vinculación y utiliza el nombre de usuario técnico comprobado como destino explícito de `sf project deploy start --manifest manifest/package.xml --test-level RunSpecifiedTests --tests P10_CommercialServiceTest P10_ReviewServiceTest P10_ApplicationServiceTest --wait 10 --json`. Guarda el resultado privado en `.local/deploy-delivery-3.json`; no modifica Git.
-5. Mantener P10_Installer en la cuenta técnica: sembrado y lectura diagnóstica de campos propios; no concede P10_Review. `node scripts/create-commercial.cjs` comprueba y reutiliza el comercial ya vinculado; no crea ni sustituye usuarios.
-6. Solo si se necesitan datos de catálogo: `node scripts/seed.cjs`. Inspecciona triggers y Flows antes de cargar, utiliza claves únicas y no restablece silenciosamente precios existentes. A 100, B 50, C/D/E 19,99 y T 0,05 EUR. Repetir el sembrado no duplica productos ni entradas.
-7. En PowerShell fijar `$env:P10_EVIDENCE_DIR='delivery-3'` y ejecutar sucesivamente `node scripts/acceptance.cjs`, `node scripts/actors.cjs`, `node scripts/review-acceptance.cjs` y `node scripts/application-acceptance.cjs`. No ejecutar sesiones de actores en paralelo. Las pruebas generan fixtures separados identificados P10, conservan evidencias nuevas en .local/delivery-3 y restauran actividad y cambios temporales de catálogo. No sobrescribir archivos de las demostraciones anteriores. El helper evidence.cjs impide sacar evidencias fuera de .local. Cada repetición crea fixtures nuevos.
-8. Comprobar el resultado, actores restaurados y catálogo inicial. Para repetir pruebas, archivar antes la evidencia privada si debe conservarse el resultado anterior.
+```powershell
+npm ci
+npm test
+npm run convert
+$env:P10_ENV='validation'
+$env:P10_EVIDENCE_DIR='delivery-4'
+$p10DevHub='alias-del-dev-hub-autenticado'
+node scripts/provision.cjs create --dev-hub $p10DevHub
+node scripts/provision.cjs install
+node scripts/verify-environment.cjs
+node scripts/seed.cjs
+```
 
-## Permisos y entorno
+1. `create` consulta en vivo límites ActiveScratchOrgs y DailyScratchOrgs, identidad y acceso al Dev Hub. Exige alias nuevos sin vinculación previa, crea con config/project-scratch-def.json, duración de 30 días y seguimiento de fuente desactivado; no cambia valores predeterminados. La definición declara Developer, ES/es, ausencia de datos de ejemplo, Quotes, Lightning y Opportunity privado. ES fija EUR; se contrasta orgDefaultCurrencyIsoCode y organización sin multimoneda antes de instalar.
+2. La confianza inicial procede del ID devuelto por la creación. Se contrasta contra identidad SOAP y un registro concreto activo de ScratchOrgInfo en el Dev Hub, con caducidad. `.local/validation/provision.json` conserva procedencia y avance, sin tokens. Si ya existe, `create` verifica y reutiliza esa misma instalación; no consume otra plaza. Un alias sin este registro provoca rechazo.
+3. `install` verifica la procedencia y despliega únicamente manifest/package.xml al usuario técnico comprobado, ejecutando P10_CommercialServiceTest, P10_ReviewServiceTest y P10_ApplicationServiceTest. El resultado inicial queda en .local/validation/bootstrap-deployment.json. No modifica perfiles ni políticas compartidas.
+4. Después del despliegue asigna P10_Installer a la cuenta técnica. Este permiso permite sembrado y lectura diagnóstica, sin P10_Sell/P10_Review. El arranque utiliza un módulo separado; connect.cjs ordinario sigue exigiendo vinculación completa y sigue prohibiendo altas genéricas de usuarios.
+5. Crea sus tres actores desde config/users/commercial.json, supervisor.json y catalog.json, con perfil Minimum Access - Salesforce, nombres/identidades ficticios distintos y usuarios únicos del destino. Salesforce CLI autentica cada identidad nueva; se contrastan organización y User.Id antes de vincular el alias y asignar el permiso propio. No se guardan contraseñas.
+6. Con dos licencias efectivas, se alternan solo las identidades creadas y registradas por esta instalación. Se restaura en finally la actividad anterior; al completar una instalación nueva queda comercial activo y responsable/catálogo inactivos. No se desactivan usuarios ajenos para crear capacidad.
+7. Los permisos se asignan por existencia verificada, sin duplicados. Se verifica el grupo desplegado P10_Supervisors y se incorpora únicamente el responsable propio. La regla P10_Supervised comparte lectura de oportunidades gestionadas; Quote hereda acceso.
+8. Solo al completar y comprobar actores, autenticaciones y grupo se escribe la vinculación ordinaria .local/validation/environment.json. Si existe, se contrastan sus IDs y se conserva; no se sustituye. Los alias y .local/environment.json originales permanecen intactos.
+9. `seed` inspecciona triggers y Flows activos y rechaza automatización ajena antes de cargar. Activa inicialmente la lista estándar y crea únicamente productos/entradas ausentes mediante claves únicas: A 100, B 50, C/D/E 19,99 y T 0,05 EUR. Repetir no restablece precios, nombres, descripciones ni actividad existentes. Una lista inactiva con catálogo ya sembrado requiere revisión explícita.
 
-Comercial: CRUD comercial mínimo, catálogo de lectura, P10_Sell y acceso a la clase/Flow. Responsable: lectura comercial, P10_Supervise, P10_Review y pertenencia a P10_Supervisors; el grupo recibe lectura de oportunidades gestionadas y Quote hereda ese acceso. No recibe edición de Quote ni QuoteLineItem. Catálogo: mantenimiento de Product2, Pricebook2 y PricebookEntry sin autoridad comercial. Ninguno de estos conjuntos concede ViewAll o ModifyAll.
+Si la creación de un actor termina parcialmente, no repetirla a ciegas. El registro privado conserva el ID creado. `node scripts/provision.cjs actors` reanuda después de contrastar el despliegue inicial propio y la identidad; completa autenticación/alias y permisos comprobables sin crear otra identidad. Si existe una identidad prevista sin registro de creación suficiente, el procedimiento rechaza adoptarla y exige contrastar la operación original. No borrar archivos de procedencia para forzar otra creación.
 
-Opportunity es privado por definición de la scratch org. No se reemplazan perfiles, jerarquías ni reglas de otra organización. El manifiesto incluye Quotes habilitado, campos propios, servicios y guards, Flows, permisos, listas y acceso supervisado P10. No desplegar este manifiesto en una organización compartida.
+## Repetición y reutilización
 
-La comprobación del 4/12/2026 mantiene dos licencias Salesforce, ambas ocupadas con cuenta técnica y una función activa. Las tres funciones se validan sucesivamente con identidades distintas, preservando solicitante y decisor. La restauración devuelve la actividad anterior, sin desactivar usuarios ajenos.
+`create`, `install`, `actors` y `seed` reutilizan únicamente recursos verificados. Repetir install despliega las fuentes actuales y comprueba las asignaciones; no sustituye actores ni reinicia datos comerciales. Un despliegue posterior a correcciones se ejecuta con el destino seleccionado:
 
-El primer acceso visual puede exigir configuración de contraseña y pregunta de seguridad del actor ficticio. Usar valores aleatorios privados en memoria, sin capturar el formulario ni guardar credenciales. Reutilizar exclusivamente la ventana y las pestañas ya conectadas a Playwright. No abrir Chrome desde CLI ni conectar otra ventana durante la demostración. No versionar enlaces de acceso ni sesiones.
+```powershell
+$env:P10_ENV='validation'
+$env:P10_EVIDENCE_DIR='delivery-4'
+node scripts/verify-environment.cjs
+node scripts/deploy.cjs
+```
 
-Los valores activos nativos de Quote.Status son Borrador, En revisión, Aprobado y Rechazado. El servicio también reconoce los valores ingleses existentes; selecciona valores activos sin alterar la lista global. API fuente 66.0 e instancia inspeccionada 68.0.
+El despliegue ordinario guarda deployment.json dentro del directorio seleccionado y ejecuta las tres clases de pruebas. Antes de repetir una validación final, conservar el resultado previo o escoger otro P10_EVIDENCE_DIR. Una conversión local no compila Apex ni acredita ejecución en Salesforce.
 
-El seguimiento local de Salesforce CLI permanece desactivado tras una incidencia anterior en su índice privado. Se despliega mediante el manifiesto explícito; ese seguimiento no es el índice Git.
+Para reutilizar el entorno original, seleccionar `$env:P10_ENV='development'` y un directorio nuevo de evidencias. No ejecutar el aprovisionamiento inicial sobre él. create-commercial.cjs solo comprueba el actor comercial existente; no crea ni sustituye identidades.
 
-Resultados actuales en [STATUS](STATUS.md) y [entrega 3](evidence/delivery-3.md). Las evidencias de [entrega 1](evidence/delivery-1.md) y [entrega 2](evidence/delivery-2.md) conservan fecha y alcance históricos.
+connect.cjs contrasta identidad viva de organización/cuenta técnica, Dev Hub de creación, registro exacto activo, caducidad y vinculación de actores. Repite esas comprobaciones antes de mutar REST; las modificaciones User ordinarias se limitan a IsActive de actores propios comprobados. actor-session.cjs restaura actividad en finally. Un alias de otro entorno, aunque esté autenticado, no satisface esta vinculación.
 
-## Resultado comercial y aplicación
+## Validación reproducible
 
-El manifiesto incorpora P10_ApplicationService, los guards de evidencia, campos de resultado y vigencia, evidencia técnica con acceso heredado de Opportunity, listas de resultados/pendientes y P10_ApplicationHistory. No se conceden permisos de edición de evidencia. P10_Installer declara lectura del maestro Opportunity para satisfacer la dependencia de los objetos técnicos controlados por él; sigue sin permisos de función comercial.
+Con P10_ENV y P10_EVIDENCE_DIR fijados, ejecutar sucesivamente:
 
-Los conjuntos de comercial y responsable incluyen lectura de Discount, TotalPrice, Description y ServiceDate de OpportunityLineItem y de la procedencia aplicada. La aplicación controlada escribe Quantity, UnitPrice bruto y Discount estándar en SYSTEM_MODE después de autorización y validaciones; no necesita permitir edición directa de los campos técnicos ni borrado general de líneas.
+```powershell
+node scripts/acceptance.cjs
+node scripts/actors.cjs
+node scripts/review-acceptance.cjs
+node scripts/application-acceptance.cjs
+node scripts/limit-acceptance.cjs
+```
 
-La aplicación exige una oportunidad abierta, lista estándar compatible, EUR sin multimoneda y productos/entradas disponibles. No habilitar impuestos, gastos adicionales ni calendarios para usar esta V1. Los datos incompatibles provocan rechazo, sin limpiar condiciones silenciosamente. La etapa no cambia por registrar el resultado.
+No solapar sesiones que alternan usuarios. Las cuatro primeras pruebas crean fixtures nuevos identificados P10 en cada ejecución y conservan sus evidencias por entorno. El lote de límite se ejecuta solo en validation: crea catálogo ficticio propio y prepara 200 líneas mediante acciones ordinarias; sus pasos persistidos permiten reanudar la misma ejecución tras una interrupción. Para una repetición independiente usar otro directorio de evidencias. `--prepare-only` permite preparar la oportunidad; no acredita aplicación ni sustitución.
 
-Las fórmulas presentan un resultado vacío anterior como Pendiente y lo incluyen en la vista correspondiente, sin actualizar hechos ni fechas anteriores. La primera aceptación puede partir de una propuesta aprobada existente; para pruebas se preparan fixtures nuevos, conservando las demostraciones anteriores.
+El lote debe demostrar aplicación y sustitución de 200 líneas objetivo y 200 previas, cambios, incorporaciones y retiradas, importes/procedencia íntegros, descripciones extensas y recuperación de todas las páginas de evidencia. Los resultados efectivos se registran en STATUS; una preparación o un rechazo masivo no equivalen a aplicación permitida.
 
-El servicio admite una acción por transacción, hasta 200 líneas de presupuesto y 200 previas. La evidencia se consulta en páginas de 20 con enlace Siguiente página; el límite no trunca descripciones ni decimales. Los lotes de prueba permitidos y denegados se documentan aparte de las peticiones API individuales.
+## Acceso operativo y demostración
 
-Conservar la ventana y las pestañas ya conectadas a Playwright. La autenticación, si necesita renovarse al alternar actores, debe utilizar esa pestaña sin abrir otro navegador; no mostrar ni guardar enlaces de sesión. El resultado efectivo de la demostración y sus límites se registra en STATUS.
+El acceso principal tras instalar son las listas y los Screen Flows. Abrir la organización autenticada en Chrome y acceder a `/flow/P10_Start` para crear una oportunidad. Las vistas P10 Mis oportunidades, P10 Mis presupuestos, P10 Pendientes de revisión, P10 Aprobados pendientes de resultado y P10 Resultados comerciales incluyen enlace Abrir P10. También se admite `/flow/P10_Workspace?recordId=<id-propio>`. La evidencia paginada continúa por P10_ApplicationHistory. No se depende de colocar acciones rápidas en diseños estándar.
 
-La validación de instalación aislada y cierre de V1 es una revisión posterior; esta entrega reutiliza p10-dev comprobado y no recrea la organización.
+Para alternar funciones durante una demostración, ejecutar `node scripts/demo-session.cjs` con el entorno seleccionado. Escribir commercial, supervisor o catalog; solo activa identidades vinculadas a ese destino. Mantener el proceso abierto durante la demostración y terminar con close o interrupción normal para restaurar la actividad inicial en finally. No cerrar el proceso por fuerza. La sesión no abre navegadores ni imprime enlaces de acceso.
+
+La autenticación de los actores ya está registrada por Salesforce CLI. Para renovar SSO sin lanzar navegador, la operación oficial `sf org open --target-org <alias-del-actor> --url-only --path /flow/P10_Start` puede consumirse en memoria y navegar exclusivamente en la pestaña conectada. La URL es privada y temporal: no redirigirla a archivos, capturas ni logs. Si se usa acceso manual, completar la autenticación propia del actor y el primer formulario de seguridad en esa misma pestaña; el resultado esperado es el Flow autorizado.
+
+Comercial crea, revisa borradores propios, envía y registra resultados sobre sus presupuestos y oportunidades. Responsable consulta dentro del ámbito y decide con P10_Review, siendo otra identidad; no recibe edición general de Quote/QuoteLineItem ni aceptación comercial. Catálogo mantiene sus objetos sin autoridad comercial. Ninguno de estos conjuntos concede ViewAll o ModifyAll.
+
+El primer acceso de un actor nuevo puede exigir contraseña y pregunta de seguridad. Es un paso manual de Salesforce en la pestaña autenticada: configurar valores privados y continuar hasta el Flow. No capturar el formulario cumplimentado ni guardar valores. Si ya existe conexión de Playwright, utilizar exclusivamente su ventana y pestaña actuales, sin lanzar Chrome desde CLI. La renovación de sesión no debe mostrar ni guardar enlaces de acceso.
+
+Consultar DEMO para el recorrido y STATUS para separar interfaz, Apex y API realmente ejecutados. Nunca enviar comunicaciones reales ni atribuir aceptación a clientes reales.
+
+## Límites
+
+El selector declarativo de catálogo muestra hasta 200 opciones nativas por consulta. La instalación base contiene seis productos; los ensayos de límite añaden catálogo ficticio propio y se ejecutan por API. No se acredita selección visual completa de catálogos de más de 200 entradas. Esta limitación del selector es distinta del límite de 200 líneas aplicadas, que se comprueba por Apex y API.
+
+Una acción por transacción, EUR sin multimoneda y lista estándar. Hasta 200 líneas por presupuesto y oportunidad; la aplicación comprueba de nuevo hasta 200 previas/objetivo. La evidencia admite hasta 400 filas por aplicación, en páginas de 20, sin truncar descripciones ni decimales. Los excesos ordinarios se rechazan antes del DML. Impuestos, gastos, calendarios y sincronización continua incompatibles provocan rechazo, sin limpiar datos silenciosamente. La etapa de la oportunidad no cambia por registrar el resultado.
+
+Fuera de alcance: CPQ, Revenue Cloud, firma, facturación, comunicaciones, infraestructura externa, licencias de pago y uso productivo. El cierre técnico y las comprobaciones actuales se registran en STATUS y en las evidencias fechadas, separados de commits y publicación.

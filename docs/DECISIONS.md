@@ -14,7 +14,7 @@ La documentación indica agregación antes del redondeo [2]. Las pruebas Apex ob
 
 ## Catálogo e historia
 
-Las líneas conservan nombre, código y descripción completos en campos almacenados y el precio en UnitPrice. No dependen exclusivamente de fórmulas sobre el catálogo actual. Cambiar catálogo no modifica borradores ni oportunidad. REFRESH compara una huella de las diferencias mostradas, exige confirmación y versión vigente y sustituye los valores de referencia explícitamente. Los campos históricos reflejan la última actualización confirmada; el registro técnico conserva la respuesta original de cada acción. La entrega 2 añade versiones enviadas protegidas; la trazabilidad de una futura aplicación a Opportunity queda pendiente.
+Las líneas conservan nombre, código y descripción completos en campos almacenados y el precio en UnitPrice. No dependen exclusivamente de fórmulas sobre el catálogo actual. Cambiar catálogo no modifica borradores ni oportunidad. REFRESH compara una huella de las diferencias mostradas, exige confirmación y versión vigente y sustituye los valores de referencia explícitamente. Los campos históricos reflejan la última actualización confirmada; el registro técnico conserva la respuesta original de cada acción. La entrega 2 añade versiones enviadas protegidas; la entrega 3 incorpora evidencia y procedencia de la aplicación transaccional a Opportunity.
 
 El catálogo operativo se identifica por códigos Product2.ProductCode con prefijo P10-. La selección del Flow excluye entradas ajenas a ese ámbito y el servicio revalida el prefijo. No se admiten nuevas incorporaciones de productos, entradas o listas inactivos o incompatibles. Una línea existente del presupuesto admite cambios de cantidad o descuento aunque el catálogo esté inactivo. REFRESH exige disponibilidad actual de todas las entradas. Las cantidades de oportunidad existentes conservan el precio previo cuando se repite su incorporación.
 
@@ -118,3 +118,26 @@ Aceptación, productos, evidencia, resultado, versiones, referencia vigente y re
 13. [Moneda predeterminada y organización con multimoneda](https://developer.salesforce.com/docs/platform/apex-ref/references/apex-ref/apex-methods-system-userinfo.html).
 
 Referencias de esta entrega consultadas el 4/12/2026. La prueba monetaria temporal se conserva en .local/monetary-probe-delivery-3.json; resultados completos y límites efectivos en la evidencia de entrega 3.
+## Instalación aislada y límite · entrega 4
+
+P10_ENV selecciona development o validation con alias, vínculo y raíz de evidencias distintos. Un valor desconocido o una configuración de otro entorno se rechazan. La selección no reasigna alias existentes. La comprobación negativa que altera temporalmente un vínculo utiliza únicamente el archivo seleccionado y lo restaura en finally.
+
+El aprovisionamiento inicial utiliza provision.cjs, separado de connect.cjs. Antes de existir actores, la confianza se obtiene del ID devuelto por la creación, contrastado con identidad SOAP y registro activo concreto del Dev Hub. Solo después de comprobar los tres actores propios se crea el vínculo completo ordinario. Las operaciones ordinarias conservan sus controles y no habilitan altas genéricas de usuarios. No se copian datos ni configuración privada del entorno anterior.
+
+La cuota se consulta antes de crear; una instalación ya vinculada se verifica y reutiliza. No se eliminan recursos para liberar cuota. La creación del actor y su autenticación/asignación son pasos distintos: se conserva el ID creado para completar postcondiciones comprobables tras una respuesta parcial, sin crear otra identidad. Se refresca la caché local de alias después de una operación CLI externa. Los permisos y la pertenencia al grupo se comprueban antes de insertar, y el sembrado solo crea productos/entradas ausentes sin reiniciar cambios existentes.
+
+El límite de 200 líneas se expresa también en las entradas ordinarias: una incorporación número 201 y una copia de más de 200 líneas se rechazan antes del DML. La aplicación conserva su revalidación independiente de 200 objetivo y 200 previas. La prueba Apex permitida de 200 y la prueba API persistida se diferencian de los lotes denegados y de la preparación de fixtures; sus resultados efectivos se registran en la evidencia final.
+
+Las fechas de consulta se presentan en la zona del actor de forma consistente. Un descuento nativo ausente se presenta como cero en la comparación, preservando el valor original en las huellas y evidencia. La oportunidad muestra el nombre de la propuesta vigente además del enlace. Estos ajustes de presentación no reescriben hechos históricos.
+
+El acceso operativo principal utiliza listas y Screen Flows. Las acciones rápidas desplegadas no son una dependencia del procedimiento ni se presupone su colocación en diseños estándar. La validación visual conserva la ventana/pestaña ya conectadas y evita almacenar enlaces de sesión.
+
+Referencias oficiales de aprovisionamiento consultadas el 4/12/2026:
+
+- [Definición de scratch org](https://developer.salesforce.com/docs/platform/sfdx-dev/guide/sfdx-dev-scratch-orgs-def-file.html).
+- [Usuarios y licencias de scratch org](https://developer.salesforce.com/docs/platform/sfdx-dev/guide/sfdx-dev-scratch-orgs-users.html).
+- [Definiciones de usuario](https://developer.salesforce.com/docs/platform/sfdx-dev/guide/sfdx-dev-scratch-orgs-users-def-file.html).
+
+El cierre técnico depende de los nueve criterios y de la instalación limpia realmente comprobada. No equivale a commit, publicación, CI ni despliegue público. La ficha de evidencia profesional describe un proyecto propio de validación con datos ficticios.
+
+El selector de catálogo usa FlowDynamicChoiceSet, con máximo nativo de 200 opciones por consulta. La demostración operativa usa los seis productos base; el lote con catálogo adicional se prepara y comprueba por API. No se atribuye a esa prueba selección visual íntegra de más de 200 entradas ni se reduce el límite de aplicación de 200 líneas. Referencia: [FlowDynamicChoiceSet y su límite](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/metadata-flow.html), consultada el 4/12/2026.

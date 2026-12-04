@@ -46,4 +46,20 @@ Las vistas P10 Mis presupuestos, P10 Pendientes de revisión, P10 Aprobados pend
 
 Las carreras reproducibles de aplicación están en `node scripts/application-acceptance.cjs`: aceptaciones idénticas, aceptación contra no aceptación, dos propuestas sobre la misma oportunidad, aplicación contra modificación admitida y disponibilidad concurrente. Son solicitudes independientes; el cambio entre comercial y responsable es sucesivo por licencias.
 
-La verificación de instalación aislada y el cierre de V1 quedan para una revisión posterior. Facturación, firma y comunicaciones permanecen fuera del recorrido.
+La instalación aislada y el cierre técnico de V1 se documentan en la entrega 4 y en la matriz final. Facturación, firma y comunicaciones permanecen fuera del recorrido.
+## Demostración final en instalación nueva
+
+Seleccionar P10_ENV=validation y comprobar la vinculación nueva. Los datos y las identidades de p10-dev permanecen separados. El acceso principal es `/flow/P10_Start`, las listas P10 y sus enlaces Abrir P10; no requiere colocar acciones rápidas en diseños estándar.
+
+Para una repetición manual con dos licencias, mantener `node scripts/demo-session.cjs` abierto. Los comandos commercial, supervisor y catalog alternan solo actores propios; close restaura la actividad inicial. Autenticar la función activa en la misma pestaña Chrome. El primer acceso puede exigir seguridad personal del actor ficticio; no registrar valores ni capturar el formulario cumplimentado.
+
+A. Comercial crea una oportunidad ficticia, añade A×2 y B×1 y crea el presupuesto. Edita A al 10 % y envía a revisión. Debe conservar Opportunity a 250 y Quote a 230.
+B. Supervisor abre la propuesta enviada, consulta su contenido y aprueba con motivo ficticio. No debe mostrar edición ordinaria ni acciones comerciales.
+C. Comercial previsualiza la aprobación, confirma productos/importes concretos y registra aceptación. Un catálogo A posterior a 125 no revaloriza el precio aprobado 100.
+D. La oportunidad conserva etapa y queda a 230 con descuento nativo, enlace a la vigente y menú sin incorporación/copia contradictorias.
+E. Supervisor consulta aprobación, resultado, identidades, fechas y evidencia separados; abre las listas de resultados y pendientes pertinentes.
+F. Comercial crea la sucesora, modifica una cantidad y vuelve a enviarla. Otra identidad la aprueba. Comercial confirma y sustituye la propuesta vigente. El origen mantiene aceptación, contenido y evidencia.
+G. Otro fixture aprobado registra No aceptado mediante el comercial y conserva productos e importe de Opportunity.
+H. En el fixture de 200 líneas, consultar la evidencia y usar Siguiente página y Volver al presupuesto. Consultar el historial de la oportunidad y navegar por origen/sucesor. Las 20 páginas completas de cada aplicación se verifican además por API.
+
+Al terminar, restaurar catálogo y actividad inicial, contrastar preservación del entorno original y consultar la matriz final. STATUS y la evidencia de entrega 4 distinguen pasos realmente demostrados por interfaz de los comprobados por Apex/API.

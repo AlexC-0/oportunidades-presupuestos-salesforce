@@ -1,5 +1,6 @@
 public with sharing class P10_CommercialService {
     public class CommercialException extends Exception {}
+    public static final Integer MAX_LINES = 200;
     @TestVisible private static Boolean writing = false;
     public static Boolean isControlledWrite() { return writing; }
     public class Input {
@@ -112,12 +113,12 @@ public with sharing class P10_CommercialService {
             PricebookEntry p = entry(i.entryId,opp.Pricebook2Id);
             List<OpportunityLineItem> lines = [SELECT Id,UnitPrice FROM OpportunityLineItem WHERE OpportunityId=:opp.Id AND PricebookEntryId=:p.Id WITH USER_MODE];
             OpportunityLineItem l = new OpportunityLineItem(OpportunityId=opp.Id,PricebookEntryId=p.Id,Quantity=i.quantity,UnitPrice=p.UnitPrice,P10_Key__c=opp.Id+':'+p.Id);
-            if(lines.isEmpty()) { insert as system l; } else { l.Id=lines[0].Id; l.UnitPrice=lines[0].UnitPrice; update as system l; }
+            if(lines.isEmpty()) { require([SELECT COUNT() FROM OpportunityLineItem WHERE OpportunityId=:opp.Id WITH USER_MODE] < MAX_LINES,'P10: máximo de 200 líneas de oportunidad.'); insert as system l; } else { l.Id=lines[0].Id; l.UnitPrice=lines[0].UnitPrice; update as system l; }
             opp.P10_Version__c++; update as system opp; result=opp.Id;
         } else if(i.action == 'CREATE_QUOTE') {
             require(Schema.sObjectType.Quote.isCreateable() && Schema.sObjectType.QuoteLineItem.isCreateable(), 'P10: permiso de creación de presupuesto y líneas necesario.');
             List<OpportunityLineItem> source = [SELECT PricebookEntryId,Quantity,UnitPrice,Discount,P10_Justification__c FROM OpportunityLineItem WHERE OpportunityId=:opp.Id WITH USER_MODE];
-            require(!source.isEmpty(), 'P10: incorpore productos primero.');
+            require(!source.isEmpty(), 'P10: incorpore productos primero.'); require(source.size()<=MAX_LINES,'P10: máximo de 200 líneas para crear un presupuesto.');
             Set<Id> ids=new Set<Id>(); for(OpportunityLineItem l:source) ids.add(l.PricebookEntryId);
             Map<Id,PricebookEntry> catalog=entries(ids,opp.Pricebook2Id);
             Quote q=new Quote(Name=opp.Name,OpportunityId=opp.Id,Pricebook2Id=opp.Pricebook2Id,Status=P10_ReviewService.draftStatus(),P10_Managed__c=true,P10_Version__c=1);
@@ -134,6 +135,7 @@ public with sharing class P10_CommercialService {
             validate(i.quantity,i.discount,i.justification);
             List<QuoteLineItem> lines=[SELECT Id,UnitPrice FROM QuoteLineItem WHERE QuoteId=:quote.Id AND PricebookEntryId=:i.entryId WITH USER_MODE];
             if(lines.isEmpty()) {
+                require([SELECT COUNT() FROM QuoteLineItem WHERE QuoteId=:quote.Id WITH USER_MODE] < MAX_LINES,'P10: máximo de 200 líneas de presupuesto.');
                 PricebookEntry p=entry(i.entryId,quote.Pricebook2Id);
                 QuoteLineItem l=new QuoteLineItem(QuoteId=quote.Id,PricebookEntryId=p.Id,Quantity=i.quantity,Discount=i.discount,UnitPrice=p.UnitPrice,P10_Justification__c=i.justification,P10_Key__c=quote.Id+':'+p.Id);
                 snapshot(l,p); insert as system l;

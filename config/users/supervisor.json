@@ -1,0 +1,11 @@
+{
+  "LastName": "P10 Responsable",
+  "Alias": "p10rev",
+  "Email": "p10-supervisor@example.invalid",
+  "profileName": "Minimum Access - Salesforce",
+  "permsets": ["P10_Supervisor"],
+  "TimeZoneSidKey": "Europe/Madrid",
+  "LocaleSidKey": "es_ES",
+  "EmailEncodingKey": "UTF-8",
+  "LanguageLocaleKey": "es"
+}
