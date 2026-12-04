@@ -1,0 +1,7 @@
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>P10_SortOrder__c</fullName>
+    <label>P10 Orden conservado</label>
+    <type>Number</type>
+    <precision>9</precision>
+    <scale>0</scale>
+</CustomField>

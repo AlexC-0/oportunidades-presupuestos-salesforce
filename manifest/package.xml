@@ -42,10 +42,26 @@
         <members>Quote.P10_DecisionReason__c</members>
         <members>Quote.P10_ReviewedVersion__c</members>
         <members>Quote.P10_InReview__c</members>
+        <members>Opportunity.P10_CurrentQuote__c</members>
+        <members>Opportunity.P10_CurrentApplication__c</members>
+        <members>OpportunityLineItem.P10_SourceLine__c</members>
+        <members>OpportunityLineItem.P10_Application__c</members>
+        <members>OpportunityLineItem.P10_Justification__c</members>
+        <members>Quote.P10_Outcome__c</members>
+        <members>Quote.P10_OutcomeBy__c</members>
+        <members>Quote.P10_OutcomeName__c</members>
+        <members>Quote.P10_OutcomeAt__c</members>
+        <members>Quote.P10_OutcomeReason__c</members>
+        <members>Quote.P10_Application__c</members>
+        <members>Quote.P10_IsCurrent__c</members>
+        <members>Quote.P10_OutcomeDisplay__c</members>
+        <members>Quote.P10_OutcomePending__c</members>
         <name>CustomField</name>
     </types>
     <types>
         <members>P10_Request__c</members>
+        <members>P10_Application__c</members>
+        <members>P10_ApplicationItem__c</members>
         <name>CustomObject</name>
     </types>
     <types>
@@ -65,6 +81,7 @@
     <types>
         <members>P10_Start</members>
         <members>P10_Workspace</members>
+        <members>P10_ApplicationHistory</members>
         <name>Flow</name>
     </types>
     <types>
@@ -80,6 +97,8 @@
         <members>Opportunity.P10_Mine</members>
         <members>Quote.P10_Mine</members>
         <members>Quote.P10_Pending</members>
+        <members>Quote.P10_Results</members>
+        <members>Quote.P10_OutcomePending</members>
         <name>ListView</name>
     </types>
     <types>

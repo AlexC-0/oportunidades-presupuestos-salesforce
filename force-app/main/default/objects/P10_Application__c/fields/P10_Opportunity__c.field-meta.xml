@@ -1,0 +1,10 @@
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>P10_Opportunity__c</fullName>
+    <label>P10 Oportunidad</label>
+    <type>MasterDetail</type>
+    <referenceTo>Opportunity</referenceTo>
+    <relationshipName>P10_Applications</relationshipName>
+    <relationshipLabel>P10 Aplicaciones</relationshipLabel>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

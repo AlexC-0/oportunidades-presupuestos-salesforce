@@ -81,7 +81,7 @@ public with sharing class P10_ReviewService {
             P10_CommercialService.Output out=P10_CommercialService.describeDraft(id);
             flags(out,q);out.detail+='\nRevisión comercial: '+(q.P10_Revision__c==null?1:q.P10_Revision__c);
             if(q.P10_Origin__c!=null){Quote origin=quote(q.P10_Origin__c,AccessLevel.USER_MODE,false);authorizeRead(origin);List<QuoteLineItem> oldLines=lines(origin.Id);integrity(origin,oldLines);Map<Id,QuoteLineItem> oldByEntry=new Map<Id,QuoteLineItem>();for(QuoteLineItem l:oldLines)oldByEntry.put(l.PricebookEntryId,l);out.detail+='\nOrigen: '+origin.Name+' · '+statusLabel(origin.Status)+' · revisión '+origin.P10_Revision__c;for(QuoteLineItem l:lines(q.Id)){QuoteLineItem previous=oldByEntry.get(l.PricebookEntryId);if(previous!=null && (l.UnitPrice!=previous.UnitPrice || l.P10_ProductName__c!=previous.P10_ProductName__c || l.P10_ProductCode__c!=previous.P10_ProductCode__c || l.P10_Description__c!=previous.P10_Description__c))out.detail+='\nDIFERENCIA CON ORIGEN · '+l.P10_ProductCode__c+': precio '+previous.UnitPrice+' → '+l.UnitPrice+'; nombre, código o descripción conservados en el origen y consultables en su contenido enviado.';}}
-            return out;
+            P10_ApplicationService.decorate(out,id);return out;
         }
         List<QuoteLineItem> source=lines(id);integrity(q,source);
         P10_CommercialService.Output out=new P10_CommercialService.Output();out.recordId=id;out.version=q.P10_Version__c;flags(out,q);out.detail=summary(q);
@@ -91,8 +91,9 @@ public with sharing class P10_ReviewService {
         if(q.P10_DecidedBy__c!=null)out.detail+='\nDecisión: '+statusLabel(q.Status)+' por '+q.P10_DeciderName__c+' el '+q.P10_DecidedAt__c.format('dd/MM/yyyy HH:mm:ss')+' sobre versión '+q.P10_ReviewedVersion__c+'\nMotivo de decisión: '+q.P10_DecisionReason__c;
         List<Quote> successors=[SELECT Id,Name FROM Quote WHERE P10_Origin__c=:id WITH USER_MODE];if(!successors.isEmpty()){out.successorId=successors[0].Id;out.detail+='\nRevisión sucesora: '+successors[0].Name;}
         out.detail+='\nContenido conservado e integridad comprobada. Las variaciones posteriores del catálogo no modifican esta revisión. La aprobación no aplica cambios a la oportunidad.';
-        return out;
+        P10_ApplicationService.decorate(out,id);return out;
     }
+    public static void verifyReviewed(Id id){Quote q=quote(id,AccessLevel.USER_MODE,false);authorizeRead(q);require(!isDraft(q.Status),'P10: contenido enviado necesario.');integrity(q,lines(id));}
     public static P10_CommercialService.Output perform(P10_CommercialService.Input input) {
         Savepoint sp=Database.setSavepoint();
         try{P10_CommercialService.Output out=dispatch(input);Database.releaseSavepoint(sp);return out;}
@@ -141,8 +142,8 @@ public with sharing class P10_ReviewService {
             if(!successors.isEmpty())result=successors[0].Id;
             else {
                 Map<Id,PricebookEntry> prices=catalog(source,q.Pricebook2Id);
-                Quote successor=new Quote(Name='P10 Revisión '+(q.P10_Revision__c+1)+' · '+q.P10_OpportunityName__c,OpportunityId=q.OpportunityId,Pricebook2Id=q.Pricebook2Id,Description=q.Description,ExpirationDate=q.ExpirationDate,Tax=q.Tax,ShippingHandling=q.ShippingHandling,Status=draftStatus(),P10_Managed__c=true,P10_Version__c=1,P10_Origin__c=q.Id,P10_SuccessorKey__c=String.valueOf(q.Id),P10_Revision__c=q.P10_Revision__c+1,P10_Currency__c='EUR');
-                newQuotePermit=successor;newQuoteFields=values(successor,new Set<String>{'Name','OpportunityId','Pricebook2Id','Description','ExpirationDate','Tax','ShippingHandling','Status','P10_Managed__c','P10_Version__c','P10_Origin__c','P10_SuccessorKey__c','P10_Revision__c','P10_Currency__c'});
+                Quote successor=new Quote(Name='P10 Revisión '+(q.P10_Revision__c+1)+' · '+q.P10_OpportunityName__c,OpportunityId=q.OpportunityId,Pricebook2Id=q.Pricebook2Id,Description=q.Description,ExpirationDate=q.ExpirationDate,Tax=q.Tax,ShippingHandling=q.ShippingHandling,Status=draftStatus(),P10_Managed__c=true,P10_Version__c=1,P10_Origin__c=q.Id,P10_SuccessorKey__c=String.valueOf(q.Id),P10_Revision__c=q.P10_Revision__c+1,P10_Currency__c='EUR',P10_Outcome__c='Pendiente');
+                newQuotePermit=successor;newQuoteFields=values(successor,new Set<String>{'Name','OpportunityId','Pricebook2Id','Description','ExpirationDate','Tax','ShippingHandling','Status','P10_Managed__c','P10_Version__c','P10_Origin__c','P10_SuccessorKey__c','P10_Revision__c','P10_Currency__c','P10_Outcome__c'});
                 try{insert as system successor;derivedRoots.add(successor.Id);}finally{newQuotePermit=null;newQuoteFields=null;}
                 List<QuoteLineItem> copies=new List<QuoteLineItem>();
                 for(QuoteLineItem l:source){PricebookEntry p=prices.get(l.PricebookEntryId);QuoteLineItem copy=new QuoteLineItem(QuoteId=successor.Id,PricebookEntryId=p.Id,Quantity=l.Quantity,UnitPrice=p.UnitPrice,Discount=l.Discount,P10_Justification__c=l.P10_Justification__c,P10_Key__c=successor.Id+':'+p.Id,P10_ProductName__c=p.Product2.Name,P10_ProductCode__c=p.Product2.ProductCode,P10_Description__c=p.Product2.Description);copies.add(copy);linePermits.put(p.Id,values(copy,new Set<String>{'QuoteId','PricebookEntryId','Quantity','UnitPrice','Discount','P10_Justification__c','P10_Key__c','P10_ProductName__c','P10_ProductCode__c','P10_Description__c'}));}

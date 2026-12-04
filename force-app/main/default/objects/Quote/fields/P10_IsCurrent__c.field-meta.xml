@@ -1,0 +1,6 @@
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>P10_IsCurrent__c</fullName>
+    <label>P10 Aplicación vigente</label>
+    <type>Checkbox</type>
+    <formula>AND(NOT(ISBLANK(P10_Application__c)), Opportunity.P10_CurrentQuote__c = Id)</formula>
+</CustomField>

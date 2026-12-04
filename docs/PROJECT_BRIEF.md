@@ -1,17 +1,21 @@
 # Alcance P10
 
-La entrega 1 cubrió catálogo ficticio → oportunidad con productos → presupuesto vinculado en borrador → edición controlada → consulta de importes. La entrega 2 completa borrador → envío a revisión → aprobación o rechazo motivados → consulta histórica → nueva revisión editable.
+Recorrido: catálogo ficticio → oportunidad con productos → presupuesto independiente → revisión por otra identidad → resultado comercial → aceptación y aplicación transaccional → consulta de propuesta vigente e historial.
 
-Los objetos comerciales son Opportunity, OpportunityLineItem, Product2, Pricebook2, PricebookEntry, Quote y QuoteLineItem. P10_Request__c conserva resultados idempotentes; no sustituye objetos comerciales. El contenido sometido a revisión permanece en Quote y QuoteLineItem protegidos, con metadatos técnicos de solicitante, fechas, versión, decisión, origen e integridad.
+Los objetos comerciales son Opportunity, OpportunityLineItem, Product2, Pricebook2, PricebookEntry, Quote y QuoteLineItem. P10_Request__c conserva recibos idempotentes. P10_Application__c y sus líneas son evidencia técnica inmutable del antes/después; no forman otro modelo de venta ni calculan importes comerciales.
 
-Una línea por entrada de precio y padre. Cantidad final entera y positiva, precio positivo y descuento entre 0 y 20 %, con dos decimales como máximo. Por encima del 10 % se exige justificación. La edición comercial solo se permite en borrador. El catálogo debe estar vigente al enviar; sus diferencias requieren actualización explícita antes del envío.
+Una línea por entrada de precio y padre. Cantidad final entera y positiva, precio positivo y descuento entre 0 y 20 %, con dos decimales como máximo. Por encima del 10 % se exige justificación. La edición y retirada de líneas se permiten únicamente en borrador mediante acciones controladas. Enviar exige disponibilidad y resolver explícitamente las diferencias de catálogo.
 
-Comercial trabaja sobre presupuestos propios y crea revisiones desde un origen finalizado. Responsable consulta su ámbito compartido y decide con permiso específico; se impide decidir una propuesta propia o solicitada por la misma identidad, incluso acumulando permisos. Administración de catálogo mantiene productos y precios sin autoridad de revisión. La cuenta técnica instala y diagnostica sin recibir automáticamente el permiso de decisión.
+Quote.Status conserva la revisión interna. El resultado comercial es Pendiente, Aceptado o No aceptado en campos específicos. Una aprobación anterior no inventa identidad, fecha ni aceptación comercial. Comercial propietario registra el resultado con una referencia ficticia. Responsable consulta dentro del ámbito compartido y revisa sin edición general. Catálogo y cuenta técnica no reciben automáticamente autoridad comercial.
 
-El envío bloquea contenido comercial, cabecera y líneas. La consulta utiliza valores persistidos, incluyendo descripciones completas e importes estándar precisos. La nueva revisión usa disponibilidad y precios actuales, conserva descuentos válidos y enlaza su origen. Se admite un único sucesor por origen; los reintentos y carreras no duplican ese borrador. Cada sucesor debe enviarse de nuevo a revisión.
+Registrar aceptación y aplicar exige propuesta aprobada íntegra, resultado pendiente, oportunidad abierta, destino correcto, EUR sin multimoneda, lista estándar compatible, disponibilidad actual y caducidad válida cuando exista. Impuestos, gastos y calendarios no se eliminan silenciosamente: los datos incompatibles impiden aplicar. Los precios aprobados se mantienen aunque cambie el catálogo.
 
-Incluye versiones agregadas, bloqueo transaccional, repetición segura, rechazo de escrituras directas, vista de pendientes y opciones de interfaz según función y estado. Una aprobación no cambia productos ni Amount de Opportunity. No hay sincronización continua.
+La previsualización compara productos e importes actuales y resultantes, altas, retiradas y cambios. La confirmación vincula versiones del presupuesto y oportunidad, referencia vigente y huella de datos concretos. Los productos, importes, evidencia, resultado, referencia y recibo se confirman juntos o se revierten por completo.
 
-Pendiente para otra entrega: aceptación comercial, aplicación transaccional de una revisión aprobada, controles de disponibilidad en ese momento y trazabilidad de la aplicación. La V1 no queda cerrada.
+Una oportunidad tiene una sola propuesta aplicada vigente. Se actualizan líneas coincidentes, se incorporan las nuevas y se retiran solo las ausentes en el objetivo. La sustitución exige una revisión aprobada descendiente de la vigente y nueva confirmación. No altera las aceptaciones anteriores ni la etapa de Opportunity. Un recibo histórico nunca vuelve a establecer la propuesta anterior como vigente.
 
-Fuera de alcance: CPQ, Revenue Cloud, impuestos complejos, multimoneda, comunicaciones, firma, facturación, ERP, infraestructura externa, datos personales y uso productivo.
+Después de aplicar, ADD_OPP y CREATE_QUOTE se encauzan a abrir la propuesta vigente y preparar una revisión sucesora. No se permite reiniciar descuentos al copiar productos aplicados. No aceptado registra identidad, fecha y motivo sin modificar productos, importe, versión ni referencia de Opportunity.
+
+La operación admite hasta 200 líneas de presupuesto y hasta 200 líneas previas de oportunidad. La consulta de evidencia se pagina en bloques de 20, conservando descripciones y decimales completos. El servicio mantiene una acción por transacción; la aplicación de varias líneas no constituye una API masiva de acciones.
+
+La V1 sigue abierta hasta su revisión final de instalación aislada y cierre. Fuera de alcance: CPQ, Revenue Cloud, impuestos complejos, multimoneda, comunicaciones, firma, facturación, contabilidad, ERP, infraestructura externa, datos personales y uso productivo. No hay sincronización continua.

@@ -1,0 +1,8 @@
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>P10_Application__c</fullName>
+    <label>P10 Registro de aplicación</label>
+    <type>Lookup</type>
+    <referenceTo>P10_Application__c</referenceTo>
+    <relationshipName>P10_Quotes</relationshipName>
+    <relationshipLabel>P10 Registro de aplicación</relationshipLabel>
+</CustomField>

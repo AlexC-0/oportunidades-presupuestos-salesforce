@@ -1,0 +1,6 @@
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>P10_OutcomeDisplay__c</fullName>
+    <label>P10 Resultado comercial visible</label>
+    <type>Text</type>
+    <formula>IF(ISBLANK(TEXT(P10_Outcome__c)), &quot;Pendiente&quot;, TEXT(P10_Outcome__c))</formula>
+</CustomField>

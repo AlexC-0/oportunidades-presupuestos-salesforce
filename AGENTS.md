@@ -7,6 +7,11 @@
 - Mantener autorizaciones, bloqueos, claves persistentes y versiones en todas las entradas de escritura. Bloquear primero Opportunity y después Quote.
 - Vincular IDs de organización, cuenta técnica, registro del Dev Hub y actores en .local/environment.json; contrastarlos en vivo antes de mutar. Los alias y nombres no son autorización. No recrear recursos válidos.
 - Conservar inmutables contenido enviado, decisión y origen. El permiso P10_Review exige otra identidad; no conceder edición general para decidir.
+- Distinguir aprobación interna, resultado comercial y referencia aplicada vigente. La aceptación y aplicación comparten transacción; una sustitución no altera hechos históricos.
+- Aplicar UnitPrice bruto, Quantity y Discount estándar, sin escribir TotalPrice simultáneamente ni calcular un precio neto redondeado. Comparar importes persistidos.
+- Confirmar versiones de presupuesto y oportunidad, propuesta vigente esperada y huella de previsualización. Bloquear disponibilidad de catálogo necesaria antes de mutar.
+- No habilitar borrado genérico mediante isControlledWrite. Solo admitir retiradas exactas de la operación o una línea de borrador autorizada; evidencia y recibos permanecen inmutables.
+- Conservar evidencias anteriores. Usar P10_EVIDENCE_DIR para separar nuevas regresiones en .local.
 - Alternar únicamente actores P10 vinculados, con restauración garantizada por actor-session. Las pruebas sucesivas no acreditan simultaneidad.
 - No enviar comunicaciones reales, modificar entornos compartidos ni actores ajenos.
 - Si Playwright ya está conectado, utilizar exclusivamente su ventana y pestañas actuales. No abrir Chrome desde CLI ni conectar otras ventanas. Conservar esa conexión al continuar la demostración.

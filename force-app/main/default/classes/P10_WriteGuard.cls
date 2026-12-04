@@ -6,9 +6,9 @@ public without sharing class P10_WriteGuard {
         Set<Id> parents=new Set<Id>();Set<Id> quotesToSync=new Set<Id>();
         String parentField=kind==Schema.QuoteLineItem.SObjectType?'QuoteId':(kind==Schema.OpportunityLineItem.SObjectType || kind==Schema.Quote.SObjectType)?'OpportunityId':null;
         if(parentField!=null)for(SObject row:rows){parents.add((Id)row.get(parentField));if(oldRows!=null)parents.add((Id)oldRows.get((Id)row.get('Id')).get(parentField));}
-        Set<Id> managedParents=new Set<Id>();Map<Id,String> parentStates=new Map<Id,String>();
+        Set<Id> managedParents=new Set<Id>();Map<Id,String> parentStates=new Map<Id,String>();Set<Id> appliedParents=new Set<Id>();
         if(kind==Schema.QuoteLineItem.SObjectType)for(Quote q:[SELECT Id,Status FROM Quote WHERE Id IN :parents AND P10_Managed__c=true WITH SYSTEM_MODE]){managedParents.add(q.Id);parentStates.put(q.Id,q.Status);}
-        if(kind==Schema.OpportunityLineItem.SObjectType || kind==Schema.Quote.SObjectType)for(Opportunity o:[SELECT Id FROM Opportunity WHERE Id IN :parents AND P10_Managed__c=true WITH SYSTEM_MODE])managedParents.add(o.Id);
+        if(kind==Schema.OpportunityLineItem.SObjectType || kind==Schema.Quote.SObjectType)for(Opportunity o:[SELECT Id,P10_CurrentQuote__c FROM Opportunity WHERE Id IN :parents AND P10_Managed__c=true WITH SYSTEM_MODE]){managedParents.add(o.Id);if(o.P10_CurrentQuote__c!=null)appliedParents.add(o.Id);}
         if(kind==Schema.Opportunity.SObjectType)for(SObject row:rows)if(row.get('SyncedQuoteId')!=null)quotesToSync.add((Id)row.get('SyncedQuoteId'));
         Set<Id> managedQuotes=new Set<Id>();if(!quotesToSync.isEmpty())for(Quote q:[SELECT Id FROM Quote WHERE Id IN :quotesToSync AND P10_Managed__c=true WITH SYSTEM_MODE])managedQuotes.add(q.Id);
         for(SObject row:rows){
@@ -16,10 +16,15 @@ public without sharing class P10_WriteGuard {
             Boolean managed=parentField==null?(row.get('P10_Managed__c')==true || (old!=null && old.get('P10_Managed__c')==true)):managedParents.contains((Id)row.get(parentField)) || (old!=null && managedParents.contains((Id)old.get(parentField)));
             if(kind==Schema.Opportunity.SObjectType && row.get('SyncedQuoteId')!=null && (managed || managedQuotes.contains((Id)row.get('SyncedQuoteId')))){row.addError('P10: sincronización continua no permitida.');continue;}
             if(kind==Schema.Quote.SObjectType){managed=managed || row.get('P10_Managed__c')==true || (old!=null && old.get('P10_Managed__c')==true);if(managed && row.get('IsSyncing')==true){row.addError('P10: sincronización continua no permitida.');continue;}}
-            Boolean scoped=!deleting && !restoring && (P10_ReviewService.headerAllowed(row,old) || P10_ReviewService.lineAllowed(row,old));
+            Boolean application=P10_ApplicationService.allowed(row,old,deleting,restoring);
+            Boolean draftRemoval=deleting && !restoring && P10_CommercialService.draftDeletionAllowed(row);
+            Boolean scoped=draftRemoval || application || !deleting && !restoring && (P10_ReviewService.headerAllowed(row,old) || P10_ReviewService.lineAllowed(row,old));
             if(functional && !P10_CommercialService.isControlledWrite() && !scoped){row.addError('P10: utilice las acciones controladas; no se admiten registros fuera del protocolo.');continue;}
             if(!managed)continue;
-            if(deleting || restoring){row.addError('P10: eliminación y restauración no disponibles.');continue;}
+            if((deleting || restoring) && !application && !draftRemoval){row.addError('P10: eliminación y restauración no disponibles.');continue;}
+            if(!scoped && P10_ApplicationService.protectedChange(row,old)){row.addError('P10: resultado, evidencia y referencias requieren su acción específica.');continue;}
+            Boolean applied=kind==Schema.Opportunity.SObjectType?(row.get('P10_CurrentQuote__c')!=null || old!=null && old.get('P10_CurrentQuote__c')!=null):kind==Schema.OpportunityLineItem.SObjectType&&(appliedParents.contains((Id)row.get('OpportunityId')) || old!=null&&appliedParents.contains((Id)old.get('OpportunityId')));
+            if(applied&&!scoped){row.addError('P10: productos y propuesta aplicada protegidos; prepare una revisión sucesora.');continue;}
             if(kind==Schema.QuoteLineItem.SObjectType){
                 String current=parentStates.get((Id)row.get('QuoteId'));String before=old==null?null:parentStates.get((Id)old.get('QuoteId'));
                 if((current!=null && !P10_ReviewService.isDraft(current)) || (before!=null && !P10_ReviewService.isDraft(before))){row.addError('P10: las líneas de una revisión enviada son inmutables.');continue;}

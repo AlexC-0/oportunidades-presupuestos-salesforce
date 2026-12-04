@@ -1,0 +1,8 @@
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>P10_Actor__c</fullName>
+    <label>P10 Identidad del resultado</label>
+    <type>Lookup</type>
+    <referenceTo>User</referenceTo>
+    <relationshipName>P10_Applications</relationshipName>
+    <relationshipLabel>P10 Identidad del resultado</relationshipLabel>
+</CustomField>

@@ -9,6 +9,8 @@
     <columns>P10_Origin__c</columns>
     <columns>P10_RequesterName__c</columns>
     <columns>P10_SubmittedAt__c</columns>
+    <columns>P10_OutcomeDisplay__c</columns>
+    <columns>P10_IsCurrent__c</columns>
     <filterScope>Mine</filterScope>
     <filters>
         <field>P10_Managed__c</field>

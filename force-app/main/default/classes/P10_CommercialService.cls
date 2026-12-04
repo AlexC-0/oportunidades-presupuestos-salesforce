@@ -16,6 +16,12 @@ public with sharing class P10_CommercialService {
         @InvocableVariable public String priceDigest;
         @InvocableVariable public Boolean confirmed;
         @InvocableVariable public String decisionReason;
+        @InvocableVariable public Id targetOpportunityId;
+        @InvocableVariable public Decimal expectedOpportunityVersion;
+        @InvocableVariable public Id expectedCurrentQuoteId;
+        @InvocableVariable public String previewDigest;
+        @InvocableVariable public String outcomeReason;
+        @InvocableVariable public Decimal applicationPage;
     }
     public class Output {
         @InvocableVariable public Id recordId;
@@ -26,33 +32,43 @@ public with sharing class P10_CommercialService {
         @InvocableVariable public String mode;
         @InvocableVariable public Id originId;
         @InvocableVariable public Id successorId;
+        @InvocableVariable public Id opportunityId;
+        @InvocableVariable public Decimal opportunityVersion;
+        @InvocableVariable public Id currentQuoteId;
+        @InvocableVariable public Id applicationId;
+        @InvocableVariable public String previewDigest;
+        @InvocableVariable public String outcome;
+        @InvocableVariable public Boolean historicalReceipt;
+        @InvocableVariable public Decimal nextApplicationPage;
+        @InvocableVariable public Decimal applicationRows;
     }
-    @InvocableMethod(label='P10 Acción comercial controlada' description='Opera sobre oportunidades propias y borradores con versión y repetición segura.')
+    @InvocableMethod(label='P10 Acción comercial controlada' description='Gestiona oportunidades, revisión y resultados comerciales con autorización, versión y repetición segura.')
     public static List<Output> execute(List<Input> inputs) {
         require(inputs != null && inputs.size() == 1, 'P10: ejecute una acción comercial por transacción.');
         Savepoint sp = Database.setSavepoint();
         try { List<Output> result = new List<Output>{dispatch(inputs[0])}; Database.releaseSavepoint(sp); return result; }
         catch (Exception ex) { Database.rollback(sp); Database.releaseSavepoint(sp); throw ex; }
-        finally { writing = false; }
+        finally { writing = false;draftRemoval=null; }
     }
     private static Output dispatch(Input i) {
         require(i != null, 'P10: solicitud vacía.');
         Boolean sell = FeatureManagement.checkPermission('P10_Sell');
         Boolean read = sell || FeatureManagement.checkPermission('P10_Supervise');
         require(read, 'P10: función comercial necesaria.');
+        if(new Set<String>{'PREVIEW_APPLY','ACCEPT_AND_APPLY','NO_ACCEPT','READ_APPLICATION','READ_APPLICATIONS'}.contains(i.action))return P10_ApplicationService.perform(i);
         if(new Set<String>{'SUBMIT','APPROVE','REJECT','NEW_REVISION','READ_REVIEW'}.contains(i.action))return P10_ReviewService.perform(i);
-        if(i.action == 'READ'){if(i.recordId!=null && i.recordId.getSObjectType()==Schema.Quote.SObjectType)return P10_ReviewService.readQuote(i.recordId,false);Output out=view(i.recordId,sell && !FeatureManagement.checkPermission('P10_Supervise'));out.mode=sell?'OPPORTUNITY':'READ_ONLY';return out;}
+        if(i.action == 'READ'){if(i.recordId!=null && i.recordId.getSObjectType()==Schema.Quote.SObjectType)return P10_ReviewService.readQuote(i.recordId,false);Output out=view(i.recordId,sell && !FeatureManagement.checkPermission('P10_Supervise'));out.mode=sell?'OPPORTUNITY':'READ_ONLY';P10_ApplicationService.decorateOpportunity(out,i.recordId);return out;}
         require(sell, 'P10: acción reservada a comercial.');
-        require(new Set<String>{'CREATE_OPP','ADD_OPP','CREATE_QUOTE','SAVE_LINE','REFRESH'}.contains(i.action), 'P10: acción no disponible.');
+        require(new Set<String>{'CREATE_OPP','ADD_OPP','CREATE_QUOTE','SAVE_LINE','REFRESH','REMOVE_LINE'}.contains(i.action), 'P10: acción no disponible.');
         require(!String.isBlank(i.requestKey) && i.requestKey.length() <= 120, 'P10: clave de solicitud obligatoria, hasta 120 caracteres.');
         Opportunity opp; Quote quote;
         if(i.action != 'CREATE_OPP') {
             require(i.recordId != null, 'P10: seleccione un registro.');
             // USER_MODE autoriza el registro antes del bloqueo privilegiado de sus campos técnicos.
             if(i.recordId.getSObjectType() == Schema.Opportunity.SObjectType) {
-                opp = [SELECT Id, OwnerId, P10_Managed__c, P10_Version__c, Pricebook2Id, Name FROM Opportunity WHERE Id=:i.recordId WITH USER_MODE];
+                opp = [SELECT Id, OwnerId, P10_Managed__c, P10_Version__c, Pricebook2Id, P10_CurrentQuote__c, Name FROM Opportunity WHERE Id=:i.recordId WITH USER_MODE];
                 require(opp.OwnerId == UserInfo.getUserId() && opp.P10_Managed__c, 'P10: oportunidad propia requerida.');
-                opp = [SELECT Id, OwnerId, P10_Managed__c, P10_Version__c, Pricebook2Id, Name FROM Opportunity WHERE Id=:i.recordId WITH SYSTEM_MODE FOR UPDATE];
+                opp = [SELECT Id, OwnerId, P10_Managed__c, P10_Version__c, Pricebook2Id, P10_CurrentQuote__c, Name FROM Opportunity WHERE Id=:i.recordId WITH SYSTEM_MODE FOR UPDATE];
                 require(opp.OwnerId == UserInfo.getUserId() && opp.P10_Managed__c, 'P10: propietario cambiado; recargue.');
                 require(i.action == 'ADD_OPP' || i.action == 'CREATE_QUOTE', 'P10: acción incompatible con oportunidad.');
                 require(Schema.sObjectType.Opportunity.isUpdateable(), 'P10: falta permiso de edición de oportunidades.');
@@ -64,7 +80,7 @@ public with sharing class P10_CommercialService {
                 require(parentLock.OwnerId==UserInfo.getUserId(),'P10: propietario cambiado; recargue.');
                 quote = [SELECT Id, OpportunityId, Opportunity.OwnerId, P10_Managed__c, P10_Version__c, Status, Pricebook2Id FROM Quote WHERE Id=:i.recordId WITH SYSTEM_MODE FOR UPDATE];
                 require(quote.Opportunity.OwnerId == UserInfo.getUserId() && quote.P10_Managed__c, 'P10: borrador propio requerido; recargue.');
-                require(i.action == 'SAVE_LINE' || i.action == 'REFRESH', 'P10: acción incompatible con presupuesto.');
+                require(i.action == 'SAVE_LINE' || i.action == 'REFRESH' || i.action == 'REMOVE_LINE', 'P10: acción incompatible con presupuesto.');
                 require(Schema.sObjectType.Quote.isUpdateable(), 'P10: falta permiso de edición de presupuestos.');
             }
         }
@@ -79,6 +95,7 @@ public with sharing class P10_CommercialService {
         }
         Decimal current = opp != null ? opp.P10_Version__c : quote != null ? quote.P10_Version__c : null;
         if(i.action != 'CREATE_OPP') require(i.expectedVersion != null && current == i.expectedVersion, 'P10: información obsoleta. Recargue antes de guardar.');
+        if(opp!=null)require(opp.P10_CurrentQuote__c==null,'P10: hay una propuesta aplicada. Abra la propuesta vigente y cree una revisión sucesora; no se copian productos descontados como un presupuesto nuevo.');
         if(quote!=null)require(P10_ReviewService.isDraft(quote.Status),'P10: el contenido enviado es inmutable; cree una nueva revisión.');
         writing = true;
         Id result;
@@ -99,7 +116,7 @@ public with sharing class P10_CommercialService {
             opp.P10_Version__c++; update as system opp; result=opp.Id;
         } else if(i.action == 'CREATE_QUOTE') {
             require(Schema.sObjectType.Quote.isCreateable() && Schema.sObjectType.QuoteLineItem.isCreateable(), 'P10: permiso de creación de presupuesto y líneas necesario.');
-            List<OpportunityLineItem> source = [SELECT PricebookEntryId,Quantity,UnitPrice FROM OpportunityLineItem WHERE OpportunityId=:opp.Id WITH USER_MODE];
+            List<OpportunityLineItem> source = [SELECT PricebookEntryId,Quantity,UnitPrice,Discount,P10_Justification__c FROM OpportunityLineItem WHERE OpportunityId=:opp.Id WITH USER_MODE];
             require(!source.isEmpty(), 'P10: incorpore productos primero.');
             Set<Id> ids=new Set<Id>(); for(OpportunityLineItem l:source) ids.add(l.PricebookEntryId);
             Map<Id,PricebookEntry> catalog=entries(ids,opp.Pricebook2Id);
@@ -107,8 +124,8 @@ public with sharing class P10_CommercialService {
             insert as system q;
             List<QuoteLineItem> lines=new List<QuoteLineItem>();
             for(OpportunityLineItem l:source) {
-                validate(l.Quantity,0,null); PricebookEntry p=catalog.get(l.PricebookEntryId); require(p!=null,'P10: producto no disponible.');
-                QuoteLineItem ql=new QuoteLineItem(QuoteId=q.Id,PricebookEntryId=p.Id,Quantity=l.Quantity,UnitPrice=l.UnitPrice,Discount=0,P10_Key__c=q.Id+':'+p.Id);
+                validate(l.Quantity,l.Discount==null?0:l.Discount,l.P10_Justification__c); PricebookEntry p=catalog.get(l.PricebookEntryId); require(p!=null,'P10: producto no disponible.');
+                QuoteLineItem ql=new QuoteLineItem(QuoteId=q.Id,PricebookEntryId=p.Id,Quantity=l.Quantity,UnitPrice=l.UnitPrice,Discount=l.Discount==null?0:l.Discount,P10_Justification__c=l.P10_Justification__c,P10_Key__c=q.Id+':'+p.Id);
                 snapshot(ql,p);lines.add(ql);
             }
             insert as system lines; opp.P10_Version__c++; update as system opp; result=q.Id;
@@ -127,6 +144,8 @@ public with sharing class P10_CommercialService {
                 update as system l;
             }
             quote.P10_Version__c++;update as system quote;result=quote.Id;
+        } else if(i.action == 'REMOVE_LINE') {
+            List<QuoteLineItem> selected=[SELECT Id,QuoteId,PricebookEntryId FROM QuoteLineItem WHERE QuoteId=:quote.Id AND PricebookEntryId=:i.entryId WITH USER_MODE];require(selected.size()==1,'P10: línea de borrador no disponible.');draftRemoval=selected[0];try{delete as system selected[0];}finally{draftRemoval=null;}quote.P10_Version__c++;update as system quote;result=quote.Id;
         } else {
             require(Schema.sObjectType.QuoteLineItem.isUpdateable(), 'P10: falta permiso de líneas.');
             require(i.confirmed == true && !String.isBlank(i.priceDigest), 'P10: confirme las diferencias antes de actualizar precios.');
@@ -161,7 +180,8 @@ public with sharing class P10_CommercialService {
         if(id.getSObjectType()==Schema.Opportunity.SObjectType){
             Opportunity o=[SELECT Id,OwnerId,Name,Amount,P10_Version__c,P10_Managed__c FROM Opportunity WHERE Id=:id WITH USER_MODE];
             require(o.P10_Managed__c && (!own || o.OwnerId==UserInfo.getUserId()),'P10: oportunidad fuera de ámbito.');out.version=o.P10_Version__c;out.detail=o.Name+' | Importe oportunidad: '+(o.Amount==null?0:o.Amount).setScale(2,RoundingMode.HALF_UP)+' EUR'+' | Versión: '+out.version;
-            for(OpportunityLineItem l:[SELECT PricebookEntryId,Quantity,UnitPrice,Product2.Name FROM OpportunityLineItem WHERE OpportunityId=:id WITH USER_MODE ORDER BY Id])out.detail+='\n'+l.Product2.Name+' | cantidad '+l.Quantity.setScale(0)+' | precio '+l.UnitPrice;
+            List<OpportunityLineItem> products=Database.queryWithBinds('SELECT PricebookEntryId,Quantity,UnitPrice,Discount,TotalPrice,Product2.Name FROM OpportunityLineItem WHERE OpportunityId=:parentId ORDER BY Id',new Map<String,Object>{'parentId'=>id},AccessLevel.USER_MODE);
+            for(OpportunityLineItem l:products)out.detail+='\n'+l.Product2.Name+' | cantidad '+l.Quantity.setScale(0)+' | precio bruto '+l.UnitPrice+' | descuento '+l.Discount+' % | neto estándar '+l.TotalPrice;
         } else {
             require(id.getSObjectType()==Schema.Quote.SObjectType,'P10: registro incompatible.');
             Quote q=[SELECT Id,Opportunity.OwnerId,Name,TotalPrice,Status,P10_Version__c,P10_Managed__c FROM Quote WHERE Id=:id WITH USER_MODE];
@@ -181,6 +201,8 @@ public with sharing class P10_CommercialService {
         Quote q=[SELECT Status FROM Quote WHERE Id=:id WITH USER_MODE];require(P10_ReviewService.isDraft(q.Status),'P10: utilice la consulta del contenido enviado.');
         return view(id,FeatureManagement.checkPermission('P10_Sell') && !FeatureManagement.checkPermission('P10_Supervise'));
     }
+    private static QuoteLineItem draftRemoval;
+    public static Boolean draftDeletionAllowed(SObject row){return draftRemoval!=null && row.getSObjectType()==Schema.QuoteLineItem.SObjectType && row.get('Id')==draftRemoval.Id && row.get('QuoteId')==draftRemoval.QuoteId && row.get('PricebookEntryId')==draftRemoval.PricebookEntryId;}
     private static P10_Request__c requestPermit;
     private static void persistRequest(P10_Request__c row){requestPermit=row;try{insert as system row;}finally{requestPermit=null;}}
     public static Boolean requestAllowed(P10_Request__c row){return requestPermit!=null && row.Id==null && row.P10_Key__c==requestPermit.P10_Key__c && row.P10_Hash__c==requestPermit.P10_Hash__c && row.P10_Result__c==requestPermit.P10_Result__c && row.P10_Response__c==requestPermit.P10_Response__c;}

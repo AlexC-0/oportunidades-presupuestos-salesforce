@@ -52,6 +52,22 @@
             <assignToReference>successorId</assignToReference>
             <name>successorId</name>
         </outputParameters>
+        <outputParameters>
+            <assignToReference>opportunityId</assignToReference>
+            <name>opportunityId</name>
+        </outputParameters>
+        <outputParameters>
+            <assignToReference>opportunityVersion</assignToReference>
+            <name>opportunityVersion</name>
+        </outputParameters>
+        <outputParameters>
+            <assignToReference>currentQuoteId</assignToReference>
+            <name>currentQuoteId</name>
+        </outputParameters>
+        <outputParameters>
+            <assignToReference>applicationId</assignToReference>
+            <name>applicationId</name>
+        </outputParameters>
         <nameSegment>P10_CommercialService</nameSegment>
     </actionCalls>
     <actionCalls>
@@ -131,6 +147,235 @@
             <name>decisionReason</name>
             <value>
                 <elementReference>decisionReason</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>targetOpportunityId</name>
+            <value>
+                <elementReference>opportunityId</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>outcomeReason</name>
+            <value>
+                <elementReference>noAcceptReason</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>applicationPage</name>
+            <value>
+                <elementReference>applicationPage</elementReference>
+            </value>
+        </inputParameters>
+        <outputParameters>
+            <assignToReference>resultId</assignToReference>
+            <name>recordId</name>
+        </outputParameters>
+        <outputParameters>
+            <assignToReference>detail</assignToReference>
+            <name>detail</name>
+        </outputParameters>
+        <outputParameters>
+            <assignToReference>currentQuoteId</assignToReference>
+            <name>currentQuoteId</name>
+        </outputParameters>
+        <outputParameters>
+            <assignToReference>applicationId</assignToReference>
+            <name>applicationId</name>
+        </outputParameters>
+        <outputParameters>
+            <assignToReference>nextApplicationPage</assignToReference>
+            <name>nextApplicationPage</name>
+        </outputParameters>
+        <nameSegment>P10_CommercialService</nameSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>PreviewApplication</name>
+        <label>Previsualización de aplicación</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>P10_CommercialService</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>ApplyConfirmation</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Error</targetReference>
+        </faultConnector>
+        <inputParameters>
+            <name>action</name>
+            <value>
+                <stringValue>PREVIEW_APPLY</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>recordId</name>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </inputParameters>
+        <outputParameters>
+            <assignToReference>resultId</assignToReference>
+            <name>recordId</name>
+        </outputParameters>
+        <outputParameters>
+            <assignToReference>detail</assignToReference>
+            <name>detail</name>
+        </outputParameters>
+        <outputParameters>
+            <assignToReference>version</assignToReference>
+            <name>version</name>
+        </outputParameters>
+        <outputParameters>
+            <assignToReference>opportunityId</assignToReference>
+            <name>opportunityId</name>
+        </outputParameters>
+        <outputParameters>
+            <assignToReference>opportunityVersion</assignToReference>
+            <name>opportunityVersion</name>
+        </outputParameters>
+        <outputParameters>
+            <assignToReference>currentQuoteId</assignToReference>
+            <name>currentQuoteId</name>
+        </outputParameters>
+        <outputParameters>
+            <assignToReference>previewDigest</assignToReference>
+            <name>previewDigest</name>
+        </outputParameters>
+        <nameSegment>P10_CommercialService</nameSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>ApplySave</name>
+        <label>Registrar aceptación y aplicar</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>P10_CommercialService</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>Result</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Error</targetReference>
+        </faultConnector>
+        <inputParameters>
+            <name>action</name>
+            <value>
+                <stringValue>ACCEPT_AND_APPLY</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>recordId</name>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>targetOpportunityId</name>
+            <value>
+                <elementReference>opportunityId</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>expectedVersion</name>
+            <value>
+                <elementReference>version</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>expectedOpportunityVersion</name>
+            <value>
+                <elementReference>opportunityVersion</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>expectedCurrentQuoteId</name>
+            <value>
+                <elementReference>currentQuoteId</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>previewDigest</name>
+            <value>
+                <elementReference>previewDigest</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>confirmed</name>
+            <value>
+                <elementReference>applyConfirmed</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>outcomeReason</name>
+            <value>
+                <elementReference>acceptReason</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>requestKey</name>
+            <value>
+                <elementReference>$Flow.InterviewGuid</elementReference>
+            </value>
+        </inputParameters>
+        <outputParameters>
+            <assignToReference>resultId</assignToReference>
+            <name>recordId</name>
+        </outputParameters>
+        <outputParameters>
+            <assignToReference>detail</assignToReference>
+            <name>detail</name>
+        </outputParameters>
+        <outputParameters>
+            <assignToReference>currentQuoteId</assignToReference>
+            <name>currentQuoteId</name>
+        </outputParameters>
+        <outputParameters>
+            <assignToReference>applicationId</assignToReference>
+            <name>applicationId</name>
+        </outputParameters>
+        <nameSegment>P10_CommercialService</nameSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>RemoveSave</name>
+        <label>Retirar línea controlada</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>P10_CommercialService</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>Result</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Error</targetReference>
+        </faultConnector>
+        <inputParameters>
+            <name>action</name>
+            <value>
+                <stringValue>REMOVE_LINE</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>recordId</name>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>entryId</name>
+            <value>
+                <elementReference>removeEntry</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>expectedVersion</name>
+            <value>
+                <elementReference>version</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>requestKey</name>
+            <value>
+                <elementReference>$Flow.InterviewGuid</elementReference>
             </value>
         </inputParameters>
         <outputParameters>
@@ -226,6 +471,46 @@
             <stringValue>NEW_REVISION</stringValue>
         </value>
     </choices>
+    <choices>
+        <name>PREVIEW_APPLY</name>
+        <choiceText>Previsualizar aceptación y aplicación</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>PREVIEW_APPLY</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>NO_ACCEPT</name>
+        <choiceText>Registrar resultado no aceptado</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>NO_ACCEPT</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>READ_APPLICATION</name>
+        <choiceText>Consultar resultado y evidencia de aplicación</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>READ_APPLICATION</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>READ_APPLICATIONS</name>
+        <choiceText>Consultar historial comercial de la oportunidad</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>READ_APPLICATIONS</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>REMOVE_LINE</name>
+        <choiceText>Retirar una línea del borrador</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>REMOVE_LINE</stringValue>
+        </value>
+    </choices>
     <dynamicChoiceSets>
         <name>Catalog</name>
         <dataType>String</dataType>
@@ -240,6 +525,20 @@
                 <stringValue>P10-</stringValue>
             </value>
         </filters>
+    </dynamicChoiceSets>
+    <dynamicChoiceSets>
+        <name>DraftLines</name>
+        <dataType>String</dataType>
+        <displayField>P10_ProductName__c</displayField>
+        <filters>
+            <field>QuoteId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <object>QuoteLineItem</object>
+        <valueField>PricebookEntryId</valueField>
     </dynamicChoiceSets>
     <label>P10 Espacio comercial</label>
     <processType>Flow</processType>
@@ -290,10 +589,26 @@
             </visibilityRule>
         </fields>
         <fields>
+            <name>CurrentAppliedLink</name>
+            <fieldText>&lt;p&gt;&lt;a href=&quot;/flow/P10_Workspace?recordId={!currentQuoteId}&quot; target=&quot;_self&quot;&gt;Abrir propuesta aplicada vigente&lt;/a&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>currentQuoteId</leftValueReference>
+                    <operator>IsNull</operator>
+                    <rightValue>
+                        <booleanValue>false</booleanValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
             <name>opOpportunity</name>
             <choiceReferences>READ</choiceReferences>
             <choiceReferences>ADD_OPP</choiceReferences>
             <choiceReferences>CREATE_QUOTE</choiceReferences>
+            <choiceReferences>READ_APPLICATIONS</choiceReferences>
             <dataType>String</dataType>
             <fieldText>Acción</fieldText>
             <fieldType>DropdownBox</fieldType>
@@ -315,6 +630,7 @@
             <choiceReferences>SAVE_LINE</choiceReferences>
             <choiceReferences>REFRESH</choiceReferences>
             <choiceReferences>SUBMIT</choiceReferences>
+            <choiceReferences>REMOVE_LINE</choiceReferences>
             <dataType>String</dataType>
             <fieldText>Acción</fieldText>
             <fieldType>DropdownBox</fieldType>
@@ -356,6 +672,7 @@
             <choiceReferences>READ</choiceReferences>
             <choiceReferences>READ_REVIEW</choiceReferences>
             <choiceReferences>NEW_REVISION</choiceReferences>
+            <choiceReferences>READ_APPLICATION</choiceReferences>
             <dataType>String</dataType>
             <fieldText>Acción</fieldText>
             <fieldType>DropdownBox</fieldType>
@@ -375,6 +692,7 @@
             <name>opHistory</name>
             <choiceReferences>READ</choiceReferences>
             <choiceReferences>READ_REVIEW</choiceReferences>
+            <choiceReferences>READ_APPLICATION</choiceReferences>
             <dataType>String</dataType>
             <fieldText>Acción</fieldText>
             <fieldType>DropdownBox</fieldType>
@@ -404,6 +722,48 @@
                     <operator>EqualTo</operator>
                     <rightValue>
                         <stringValue>READ_ONLY</stringValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>opApproved</name>
+            <choiceReferences>READ</choiceReferences>
+            <choiceReferences>READ_REVIEW</choiceReferences>
+            <choiceReferences>PREVIEW_APPLY</choiceReferences>
+            <choiceReferences>NO_ACCEPT</choiceReferences>
+            <choiceReferences>NEW_REVISION</choiceReferences>
+            <choiceReferences>READ_APPLICATION</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Acción</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <isRequired>true</isRequired>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>mode</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <stringValue>APPROVED_OWNER</stringValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>opApplied</name>
+            <choiceReferences>READ</choiceReferences>
+            <choiceReferences>READ_APPLICATIONS</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Acción</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <isRequired>true</isRequired>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>mode</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <stringValue>APPLIED_OPPORTUNITY</stringValue>
                     </rightValue>
                 </conditions>
             </visibilityRule>
@@ -439,6 +799,36 @@
             <name>ResultText</name>
             <fieldText>&lt;p&gt;{!detail}&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;/flow/P10_Workspace?recordId={!resultId}&quot; target=&quot;_self&quot;&gt;Abrir espacio de trabajo P10&lt;/a&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>ResultCurrentAppliedLink</name>
+            <fieldText>&lt;p&gt;&lt;a href=&quot;/flow/P10_Workspace?recordId={!currentQuoteId}&quot; target=&quot;_self&quot;&gt;Abrir propuesta aplicada vigente&lt;/a&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>currentQuoteId</leftValueReference>
+                    <operator>IsNull</operator>
+                    <rightValue>
+                        <booleanValue>false</booleanValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>NextEvidencePage</name>
+            <fieldText>&lt;p&gt;&lt;a href=&quot;/flow/P10_ApplicationHistory?recordId={!resultId}&amp;amp;applicationPage={!nextApplicationPage}&quot; target=&quot;_self&quot;&gt;Siguiente página de evidencia&lt;/a&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>nextApplicationPage</leftValueReference>
+                    <operator>IsNull</operator>
+                    <rightValue>
+                        <booleanValue>false</booleanValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
@@ -563,6 +953,87 @@
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
     </screens>
+    <screens>
+        <name>NoAcceptance</name>
+        <label>P10 Resultado no aceptado</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Save</targetReference>
+        </connector>
+        <fields>
+            <name>NoAcceptanceInfo</name>
+            <fieldText>&lt;p&gt;{!detail}&lt;/p&gt;&lt;p&gt;El resultado no aceptado conserva la aprobación y no modifica la oportunidad.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>noAcceptReason</name>
+            <dataType>String</dataType>
+            <fieldText>Motivo o referencia ficticios del resultado</fieldText>
+            <fieldType>LargeTextArea</fieldType>
+            <isRequired>true</isRequired>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>ApplyConfirmation</name>
+        <label>P10 Confirmar aceptación y aplicación</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>ApplySave</targetReference>
+        </connector>
+        <fields>
+            <name>ApplyPreview</name>
+            <fieldText>&lt;p&gt;{!detail}&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>acceptReason</name>
+            <dataType>String</dataType>
+            <fieldText>Motivo o referencia ficticios de aceptación</fieldText>
+            <fieldType>LargeTextArea</fieldType>
+            <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>applyConfirmed</name>
+            <dataType>Boolean</dataType>
+            <fieldText>Confirmo estos productos, importes y sustitución de la propuesta vigente mostrados</fieldText>
+            <fieldType>InputField</fieldType>
+            <isRequired>true</isRequired>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>RemoveDetails</name>
+        <label>P10 Retirar línea del borrador</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>RemoveSave</targetReference>
+        </connector>
+        <fields>
+            <name>removeEntry</name>
+            <choiceReferences>DraftLines</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Línea que se retira de esta revisión editable</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <isRequired>true</isRequired>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
     <start>
         <locationX>0</locationX>
         <locationY>0</locationY>
@@ -631,6 +1102,58 @@
     <variables>
         <name>SelectedAction</name>
         <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>opportunityId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>opportunityVersion</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>0</scale>
+    </variables>
+    <variables>
+        <name>currentQuoteId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>applicationId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>previewDigest</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>applicationPage</name>
+        <dataType>Number</dataType>
+        <scale>0</scale>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>nextApplicationPage</name>
+        <dataType>Number</dataType>
+        <scale>0</scale>
         <isCollection>false</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
@@ -736,6 +1259,38 @@
             <targetReference>ChooseDetails</targetReference>
         </connector>
     </assignments>
+    <assignments>
+        <name>Select_APPROVED_OWNER</name>
+        <label>Seleccionar acción APPROVED_OWNER</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>SelectedAction</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>opApproved</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>ChooseDetails</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Select_APPLIED_OPPORTUNITY</name>
+        <label>Seleccionar acción APPLIED_OPPORTUNITY</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>SelectedAction</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>opApplied</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>ChooseDetails</targetReference>
+        </connector>
+    </assignments>
     <decisions>
         <name>ChooseContext</name>
         <label>Acción según función y estado</label>
@@ -820,6 +1375,36 @@
             </connector>
             <label>HISTORY_READONLY</label>
         </rules>
+        <rules>
+            <name>Context_APPROVED_OWNER</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>mode</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>APPROVED_OWNER</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Select_APPROVED_OWNER</targetReference>
+            </connector>
+            <label>APPROVED_OWNER</label>
+        </rules>
+        <rules>
+            <name>Context_APPLIED_OPPORTUNITY</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>mode</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>APPLIED_OPPORTUNITY</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Select_APPLIED_OPPORTUNITY</targetReference>
+            </connector>
+            <label>APPLIED_OPPORTUNITY</label>
+        </rules>
     </decisions>
     <decisions>
         <name>ChooseDetails</name>
@@ -888,6 +1473,51 @@
                 <targetReference>DecisionDetails</targetReference>
             </connector>
             <label>Decision</label>
+        </rules>
+        <rules>
+            <name>Details_Acceptance</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>SelectedAction</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>PREVIEW_APPLY</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>PreviewApplication</targetReference>
+            </connector>
+            <label>Acceptance</label>
+        </rules>
+        <rules>
+            <name>Details_NegativeResult</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>SelectedAction</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>NO_ACCEPT</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>NoAcceptance</targetReference>
+            </connector>
+            <label>NegativeResult</label>
+        </rules>
+        <rules>
+            <name>Details_Removal</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>SelectedAction</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>REMOVE_LINE</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>RemoveDetails</targetReference>
+            </connector>
+            <label>Removal</label>
         </rules>
     </decisions>
 </Flow>

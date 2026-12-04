@@ -5,6 +5,7 @@
     <columns>OPPORTUNITY.AMOUNT</columns>
     <columns>OPPORTUNITY.STAGE_NAME</columns>
     <columns>P10_Workspace__c</columns>
+    <columns>P10_CurrentQuote__c</columns>
     <filterScope>Mine</filterScope>
     <filters>
         <field>P10_Managed__c</field>

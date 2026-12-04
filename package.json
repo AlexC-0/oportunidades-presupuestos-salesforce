@@ -2,7 +2,7 @@
   "name": "p10-oportunidades-presupuestos",
   "private": true,
   "version": "0.1.0",
-  "description": "P10: borradores comerciales sobre objetos estándar de Salesforce",
+  "description": "P10: revisión, resultado comercial y aplicación transaccional sobre Salesforce",
   "scripts": {
     "test": "node --test test/*.test.mjs",
     "convert": "sf project convert source --manifest manifest/package.xml --output-dir .local/mdapi"

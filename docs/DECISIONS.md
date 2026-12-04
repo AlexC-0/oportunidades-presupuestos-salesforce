@@ -78,3 +78,43 @@ Solo se alternan actores vinculados y se restaura su actividad inicial en finall
 Referencias 3, 8, 9 y 10 consultadas el 4/12/2026; decisiones verificadas mediante compilación, pruebas Apex y operaciones reales en la versión fuente indicada.
 
 La demostración detectó que la fórmula de selección de la primera implementación mostraba la opción elegida pero enviaba una acción no válida. El servidor rechazó la llamada sin cambiar el borrador. Se sustituyó por asignaciones explícitas y pantallas de datos separadas, conservando el servicio y sus comprobaciones. La [documentación de visibilidad de Flow](https://help.salesforce.com/s/articleView?id=sf.flow_considerations_design_conditional_visibility.htm&language=en_US&type=5) recoge las restricciones de los recursos usados en una misma pantalla; la validación efectiva del recorrido se registra en la evidencia de entrega 2.
+
+## Resultado comercial y aplicación · entrega 3
+
+Quote.Status sigue representando revisión interna. P10_Outcome__c registra Pendiente, Aceptado o No aceptado, con identidad, nombre conservado, fecha y motivo propios. Un valor anterior vacío se presenta como pendiente mediante fórmulas, sin rellenar identidades ni alterar la aprobación. Las listas distinguen revisión, resultado y vigencia.
+
+P10_ApplicationService conserva with sharing, autoriza acceso mediante USER_MODE, exige P10_Sell y propiedad tanto de Quote como de Opportunity. Registrar el resultado es una acción específica; los campos técnicos permanecen de lectura. Para aplicar exige además permisos comerciales de oportunidad y productos. Supervisor consulta evidencia heredando el acceso de la oportunidad, sin recibir escritura general.
+
+OpportunityLineItem.Discount figuraba en FieldDefinition, pero no era accesible en la sesión técnica. Conceder lectura en los conjuntos propios hizo disponible el campo en Apex/REST. Se declaró también lectura de TotalPrice, Description y ServiceDate para los actores que consultan el antes/después. No se modifican perfiles.
+
+Una prueba real con rollback verificó UnitPrice 100, Quantity 2, Discount 10 → TotalPrice 180; con B 50, Amount 230. Tres líneas a 19,99 y Discount 20 conservan 15,992 por línea y Amount 47,976. La aplicación escribe precio bruto, cantidad y descuento estándar; nunca escribe TotalPrice junto con UnitPrice, ni usa un precio neto previamente redondeado. Después del DML compara cada línea, sus referencias y Opportunity.Amount con el neto estándar aprobado [11, 12].
+
+La disponibilidad actual no cambia la autoridad del precio aprobado. La operación revalida producto, entrada y lista activos y compatibles, EUR y organización sin multimoneda, caducidad, oportunidad abierta y ausencia de sincronización. Detecta impuestos, gastos y calendarios incompatibles. Conserva StageName y comprueba su valor tras el DML.
+
+## Confirmación, bloqueo y sustitución
+
+El orden comienza por Opportunity y después Quote. Se comprueba acceso antes de bloquear y se revalidan propiedad y estado. La confirmación recibe versión de Quote, versión de Opportunity, propuesta vigente esperada y SHA-256 de los datos previsualizados, incluyendo líneas actuales y huella aprobada. Un cambio relevante obliga a recargar; la operación no reemplaza silenciosamente lo confirmado.
+
+Para disponibilidad se comprueba lectura y luego se bloquean Pricebook2, Product2 y PricebookEntry necesarios, volviendo a consultar los productos actuales antes de comprobar la huella. Los bloqueos de esos registros impiden cambios de disponibilidad durante la transacción. No garantizan disponibilidad permanente después del commit: una desactivación posterior no borra una aceptación histórica. Una contención de bloqueo puede producir un error y exigir reintento; no se afirma ausencia universal de interbloqueos de operaciones externas [9].
+
+Se conservan los IDs de las líneas coincidentes, se actualizan sus datos y procedencia, se incorporan las nuevas y se retiran solo las ausentes en el objetivo. Las capacidades privadas comparan IDs y valores calculados de la operación; el indicador de escritura ordinaria no autoriza borrados. Los totales derivados nativos se verifican después de persistir, sin sustituirlos por una fórmula propia.
+
+P10_CurrentQuote__c y P10_CurrentApplication__c definen la única propuesta vigente. Una sustitución requiere que la nueva propuesta aprobada descienda de la vigente en la cadena de revisiones. Se admiten revisiones intermedias no aplicadas; no se puede regresar a un antecesor. La confirmación vincula la referencia vigente concreta. Las anteriores conservan resultado, actor, fecha, motivo y aplicación.
+
+ADD_OPP y CREATE_QUOTE quedan bloqueados después de aplicar y el Flow ofrece abrir la propuesta vigente y preparar su revisión. Antes de aplicar, CREATE_QUOTE copia también el descuento y justificación disponibles, evitando reiniciarlos a cero. REMOVE_LINE permite retirar una línea de un borrador propio con versión, bloqueo y clave persistente; no habilita eliminación directa ni de líneas revisadas.
+
+## Evidencia y recibos
+
+P10_Application__c registra presupuesto/versión y huella aplicados, oportunidad, propuesta vigente anterior, identidad, fecha, motivo e importes precisos anterior/posterior. Sus registros hijos conservan cada línea Antes y Después, ID de línea resultante y de origen, entrada, nombres, códigos, descripción íntegra, cantidad, precio bruto, descuento, neto, justificación, descripción estándar, fecha y orden. Los decimales de evidencia se representan como texto canónico sin pérdida de cifras; son evidencia, no otro motor monetario.
+
+Ambos objetos heredan acceso de Opportunity mediante relaciones maestro-detalle y solo conceden lectura a las funciones comerciales y técnicas pertinentes. Sus guards permiten únicamente inserciones exactas del servicio y bloquean cambios, eliminación y restauración. Se conserva el antes de la primera sustitución sin depender de recuperar registros borrados.
+
+La consulta se pagina en bloques de 20 líneas; no corta descripciones ni omite silenciosamente el resto. P10_ApplicationHistory permite continuar y volver al presupuesto. La operación mantiene un límite explícito de 200 líneas objetivo y 200 previas, acorde con el ámbito del presupuesto; la evidencia puede contener hasta 400 filas. Un lote representativo permitido no convierte la interfaz en una API masiva de acciones.
+
+Aceptación, productos, evidencia, resultado, versiones, referencia vigente y recibo comparten savepoint. No aceptado solo modifica el resultado del presupuesto y su versión, preservando Opportunity. Los reintentos se resuelven tras revalidar permiso/acceso y antes de exigir el estado nuevo. El recibo conserva su aplicación original; en una repetición se etiqueta como histórico y se consulta por separado la referencia vigente actual. Nunca vuelve a aplicar ni deshace sustituciones.
+
+11. [OpportunityLineItem y reglas de UnitPrice, TotalPrice y Discount](https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-opportunitylineitem.html).
+12. [Agregación de Amount y TotalPrice antes de redondear](https://help.salesforce.com/s/articleView?id=000385918&language=en_US&type=1).
+13. [Moneda predeterminada y organización con multimoneda](https://developer.salesforce.com/docs/platform/apex-ref/references/apex-ref/apex-methods-system-userinfo.html).
+
+Referencias de esta entrega consultadas el 4/12/2026. La prueba monetaria temporal se conserva en .local/monetary-probe-delivery-3.json; resultados completos y límites efectivos en la evidencia de entrega 3.
