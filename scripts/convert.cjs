@@ -98,7 +98,7 @@ function validatePackage(packageRoot,projectRoot=path.resolve(__dirname,'..')){
  return {files:actual.length,classes:counts.ApexClass,triggers:counts.ApexTrigger,flows:counts.Flow,objects,permissionSets:counts.PermissionSet,customPermissions:counts.CustomPermission,customFields,listViews:counts.ListView};
 }
 
-function convert({projectRoot=path.resolve(__dirname,'..'),run=args=>require('./salesforce-cli.cjs')(args),temporaryRoot=os.tmpdir(),promote=fs.renameSync}={}){
+function convert({projectRoot=path.resolve(__dirname,'..'),run=args=>require('./conversion-cli.cjs')(args,{cwd:projectRoot}),temporaryRoot=os.tmpdir(),promote=fs.renameSync}={}){
  const workspace=path.resolve(projectRoot);const local=path.join(workspace,'.local');const destination=contained(workspace,path.join(local,'mdapi'));
  const temporaryParent=path.resolve(temporaryRoot);
  assert.ok(temporaryParent!==workspace&&!temporaryParent.startsWith(workspace+path.sep),'La conversión requiere una carpeta temporal externa');

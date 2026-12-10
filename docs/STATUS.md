@@ -70,12 +70,12 @@ Compilación y despliegue en Salesforce: no se ejecutaron en aquella revisión l
 
 ## Corrección local de conversión, errores y procedencia
 
-Comprobación del 10/12/2026 desde 735b8944a457f63cc27286694ec8104f1794423b. Carpeta oportunidades-presupuestos-salesforce, rama main y remoto esperado contrastados; árbol inicialmente limpio. La intervención permanece local, sin staging, commit ni push.
+La comprobación del 10/12/2026 partió de 735b8944a457f63cc27286694ec8104f1794423b. Se contrastaron carpeta oportunidades-presupuestos-salesforce, rama main y remoto esperado; el árbol estaba inicialmente limpio. Aquella corrección se preparó en local antes de su publicación en [2027c697e77ddbab76482ac3b473150ad241d558](https://github.com/AlexC-0/oportunidades-presupuestos-salesforce/commit/2027c697e77ddbab76482ac3b473150ad241d558).
 
-| Comprobación | Resultado local |
+| Comprobación | Resultado observado antes de publicar 2027c697 |
 | --- | --- |
-| Capturas versionadas | 43 copiadas fuera del repositorio y 43/43 coincidencias SHA-256 comprobadas antes de retirar; 43 bajas preparadas en el árbol de trabajo |
-| Exclusión de capturas | Directorio excluido por .gitignore; captura futura ignorada. Se conservan 36 archivos locales adicionales sin seguimiento |
+| Capturas versionadas | 43 copiadas fuera del repositorio y 43/43 coincidencias SHA-256 comprobadas antes de retirar; las 43 bajas quedaron preparadas para su publicación posterior |
+| Exclusión de capturas | Directorio excluido por .gitignore; captura futura ignorada. Se conservaron 36 archivos locales adicionales sin seguimiento |
 | Node.js y npm | v24.13.0 y 11.6.2 |
 | npm ci | Correcto; 185 paquetes instalados, 186 auditados y cero vulnerabilidades notificadas |
 | npm test | 32 aprobadas, cero fallos; incluye errores de los tres Flows, primera petición real con transporte simulado, procedencia de interfaz y fallos de conversión |
@@ -87,8 +87,31 @@ Comprobación del 10/12/2026 desde 735b8944a457f63cc27286694ec8104f1794423b. Car
 | Procedencia y enlaces | Pasajes de interfaz idénticos a los originales de 21279c9; etiquetas actuales documentadas por separado. Enlaces y anclas locales comprobados |
 | git diff --check | Correcto, sin errores de espacios |
 
-La exclusión .local/** de .forceignore se conserva. El conversor rechaza componentes ausentes, descriptores incorrectos, campos incompletos y permisos alterados; no da por válido un código de salida 0. La expansión de miembros del manifiesto se comprueba contra las fuentes permitidas. Los resultados privados permanecen en .local/correction-review; de las capturas solo se documentan cantidades y verificaciones.
+Aquella comprobación conservó la exclusión .local/** de .forceignore y verificó el rechazo de componentes ausentes, descriptores incorrectos, campos incompletos y permisos alterados. El contenido se contrastó con las fuentes permitidas, sin dar por válido únicamente un código de salida 0. Se ejecutó en Windows con rutas sin espacios; no acreditaba Linux ni rutas con espacios. Los resultados privados de aquella ejecución permanecen en .local/correction-review; de las capturas solo se documentaron cantidades y verificaciones.
 
-Compilación, acceso a organizaciones, despliegues, pruebas Apex, regresiones API y demostración en Salesforce: no ejecutados. La prueba local de fórmulas evalúa las expresiones de las fuentes con las funciones de texto utilizadas; no sustituye su ejecución en Salesforce. La matriz de nueve criterios, sus cifras, fechas y recibos históricos permanecen intactos. No se reescribe el historial Git.
+En aquella comprobación no se ejecutaron compilación, acceso a organizaciones, despliegues, pruebas Apex, regresiones API ni demostración en Salesforce. La prueba local de fórmulas evaluó las expresiones de las fuentes con las funciones de texto utilizadas; no sustituyó su ejecución en Salesforce. La matriz de nueve criterios, sus cifras, fechas y recibos históricos permanecieron intactos. No se reescribió el historial Git.
+
+## Lanzamiento local de Salesforce CLI con rutas con espacios
+
+Validación realizada el 10/12/2026 desde 2027c697e77ddbab76482ac3b473150ad241d558. Se comprobaron carpeta, rama main, remoto y HEAD antes de editar; el árbol estaba limpio. La corrección afectó únicamente al lanzador de la conversión local y a sus regresiones y registro. El helper de comandos de organización scripts/salesforce-cli.cjs conservó íntegramente sus restricciones.
+
+La conversión pasó a usar scripts/conversion-cli.cjs. En Windows, el lanzador resolvió la entrada Node declarada por la instalación npm y la ejecutó directamente; también se cubrieron mediante pruebas las disposiciones del instalador Windows y del ejecutable nativo. En Linux se comprobó mediante simulación el lanzamiento directo de sf. Todos los argumentos se transmitieron como elementos separados, con shell desactivado; no se concatenó una orden. El lanzador local solo admitió project convert source con sus opciones de manifiesto y salida.
+
+| Comprobación | Resultado de esta ejecución |
+| --- | --- |
+| Plataforma ejecutada realmente | Windows win32-x64; Linux no ejecutado |
+| Versiones | Node.js v24.13.0, npm 11.6.2 y Salesforce CLI 2.158.7 |
+| npm ci en el repositorio | Correcto; 185 paquetes instalados, 186 auditados y cero vulnerabilidades notificadas |
+| npm test | 39 aprobadas, cero fallos; incluyó npm run convert con CLI simulada y rutas de repositorio, instalación y temporal con espacios |
+| Lanzadores simulados | Windows npm, instalador y ejecutable nativo; Linux sf directo; argumentos separados y shell:false comprobados |
+| npm ci en copia limpia externa | Correcto; copia de fuentes sin .git, configuración privada, node_modules ni salida de conversión previa; dependencias instaladas desde el lockfile |
+| npm run convert literal con CLI real | Correcto en Windows desde esa copia, con repositorio y directorio temporal externos con espacios |
+| Paquete generado y vuelto a validar | 55 archivos: 7 clases y 7 triggers con sus 14 descriptores; 3 Flows, 9 objetos con 82 campos y 5 listas, 4 conjuntos de permisos, 4 permisos personalizados, 2 acciones, 1 pestaña, 1 grupo, 1 configuración, 1 archivo de compartición y package.xml |
+| Conservación del conversor | Permanecieron la conversión temporal externa, la validación del manifiesto y las pruebas de recuperación de la última salida válida |
+| git diff --check | Correcto, sin errores de espacios |
+
+Los comandos de comprobación fueron npm ci, npm test, git diff --check y npm run convert. Para la ejecución con CLI real se preparó una copia externa limpia con las fuentes actualizadas y se fijaron TEMP, TMP y TMPDIR al mismo directorio externo con espacios antes de invocar el comando literal. El contenido de .local/mdapi se verificó contra manifest/package.xml y las fuentes de esa copia, incluidos los tres Flows, los descriptores Apex, los objetos y los permisos. Los registros privados de esta ejecución quedaron en .local/launcher-validation.
+
+No se ejecutó Salesforce CLI en Linux; esa plataforma quedó cubierta por pruebas del lanzamiento y transmisión de argumentos, no por una conversión real. No se accedió a organizaciones, no se desplegó ni se ejecutaron pruebas Apex. Las capturas, los Flows, los datos, las evidencias históricas y las reglas de negocio quedaron fuera de esta corrección. No se ejecutaron staging, commit ni push durante la comprobación.
 
 Una migración de nombres o identificadores instalados, cualquier despliegue y toda intervención en una org requieren una decisión expresa posterior. Las cargas nuevas conservan las claves existentes; repetir el sembrado no renombra registros instalados ni restablece precios, descripciones o estados mantenidos. Consultar [nombres y compatibilidad](NAMING.md).

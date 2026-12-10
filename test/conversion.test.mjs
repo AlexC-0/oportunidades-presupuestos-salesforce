@@ -13,7 +13,7 @@ const namespace='http://soap.sforce.com/2006/04/metadata';
 const xml=(root,value)=>builder.build({[root]:{'@_xmlns':namespace,...value}});
 
 function fixture(t){
- const parent=fs.mkdtempSync(path.join(os.tmpdir(),'commercial-package-test-'));
+ const parent=fs.mkdtempSync(path.join(os.tmpdir(),'commercial-package-test- with spaces '));
  t.after(()=>{assert.equal(path.dirname(parent),path.resolve(os.tmpdir()));assert.ok(path.basename(parent).startsWith('commercial-package-test-'));fs.rmSync(parent,{recursive:true,force:true});});
  const project=path.join(parent,'project');const packaged=path.join(parent,'fixture');
  const write=(relative,content)=>{const target=path.resolve(parent,relative);assert.ok(target.startsWith(parent+path.sep));fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,content);};
@@ -85,4 +85,30 @@ test('El punto de entrada normal usa el conversor validado y las capturas futura
  assert.match(fs.readFileSync('.forceignore','utf8'),/^\.local\/\*\*/m);
  const result=spawnSync('git',['check-ignore','--stdin'],{input:'.playwright-mcp/future-capture.png\n',encoding:'utf8'});
  assert.equal(result.status,0);assert.equal(result.stdout.trim(),'.playwright-mcp/future-capture.png');
+});
+
+test('npm run convert conserva las rutas con espacios al lanzar la CLI sin shell',t=>{
+ const f=fixture(t);const projectPackage=JSON.parse(fs.readFileSync('package.json','utf8'));
+ f.write('project/package.json',JSON.stringify(projectPackage));
+ for(const name of ['convert.cjs','conversion-cli.cjs'])f.write('project/scripts/'+name,fs.readFileSync('scripts/'+name,'utf8'));
+ const cliDirectory=path.join(f.parent,'CLI installation with spaces');const temporary=path.join(f.parent,'temporary directory with spaces');
+ fs.mkdirSync(cliDirectory);fs.mkdirSync(temporary);
+ const receipt=path.join(f.parent,'arguments.json');
+ const program=`const fs=require('node:fs');const args=process.argv.slice(2);fs.writeFileSync(process.env.CONVERSION_TEST_RECEIPT,JSON.stringify(args));fs.cpSync(process.env.CONVERSION_TEST_PACKAGE,args[args.indexOf('--output-dir')+1],{recursive:true});console.log(JSON.stringify({status:0}));`;
+ if(process.platform==='win32'){
+  const packageRoot=path.join(cliDirectory,'node_modules/@salesforce/cli');fs.mkdirSync(path.join(packageRoot,'bin'),{recursive:true});
+  fs.writeFileSync(path.join(cliDirectory,'sf.cmd'),'@exit /b 99');
+  fs.writeFileSync(path.join(packageRoot,'package.json'),JSON.stringify({name:'@salesforce/cli',bin:{sf:'./bin/run.js'}}));
+  fs.writeFileSync(path.join(packageRoot,'bin/run.js'),program);
+ }else{const entry=path.join(cliDirectory,'sf');fs.writeFileSync(entry,'#!/usr/bin/env node\n'+program);fs.chmodSync(entry,0o755);}
+ const inherited=Object.fromEntries(Object.entries(process.env).filter(([key])=>key.toLowerCase()!=='path'));
+ const env={...inherited,PATH:cliDirectory+path.delimiter+process.env.PATH,NODE_PATH:path.resolve('node_modules'),TEMP:temporary,TMP:temporary,TMPDIR:temporary,CONVERSION_TEST_PACKAGE:f.packaged,CONVERSION_TEST_RECEIPT:receipt};
+ const npmCli=process.env.npm_execpath||path.join(path.dirname(process.execPath),'node_modules/npm/bin/npm-cli.js');
+ const result=spawnSync(process.execPath,[npmCli,'run','convert'],{cwd:f.project,env,shell:false,encoding:'utf8',windowsHide:true});
+ assert.equal(result.status,0,result.stdout+result.stderr);assert.match(result.stdout,/Conversión comercial validada/);
+ const args=JSON.parse(fs.readFileSync(receipt,'utf8'));
+ assert.deepEqual(args.slice(0,4),['project','convert','source','--manifest']);assert.equal(args.length,8);
+ assert.equal(args[4],path.join(f.project,'manifest/package.xml'));assert.equal(args[5],'--output-dir');assert.equal(args[7],'--json');
+ assert.ok(args[6].startsWith(temporary+path.sep));assert.ok(args[4].includes(' '));assert.ok(args[6].includes(' '));
+ assert.deepEqual(snapshot(f.destination),snapshot(f.packaged));
 });
