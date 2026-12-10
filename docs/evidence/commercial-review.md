@@ -1,14 +1,14 @@
-# Evidencia de entrega 2
+# Evidencia de revisión comercial
 
-Fecha: 4 de diciembre de 2026. Documento de validación de revisión comercial; la [entrega 1](delivery-1.md) conserva separadamente sus resultados del 3/12/2026. IDs, identidades, sesiones y respuestas individuales permanecen exclusivamente en .local, excluidos de Git.
+Fecha: 4 de diciembre de 2026. Documento de validación de revisión comercial; la [oportunidad y presupuesto](opportunity-and-quote.md) conserva separadamente sus resultados del 3/12/2026. IDs, identidades, sesiones y respuestas individuales permanecen exclusivamente en .local, excluidos de Git.
 
 ## Repositorio y destino
 
-Ruta oportunidades-presupuestos-salesforce, rama main y remoto https://github.com/AlexC-0/oportunidades-presupuestos-salesforce.git. HEAD local y remoto comprobados: d4264708ef645d6aa874d19def0ce86d0b475642. El repositorio ya está publicado; la inicialización sin remoto ni commits de la evidencia anterior es histórica. Se conserva .forceignore modificado previamente. No se modifica P09, no se recrean recursos válidos y no se ejecuta staging, commit, push, PR ni publicación de materiales.
+Ruta oportunidades-presupuestos-salesforce, rama main y remoto https://github.com/AlexC-0/oportunidades-presupuestos-salesforce.git. HEAD local y remoto comprobados: d4264708ef645d6aa874d19def0ce86d0b475642. El repositorio ya está publicado; la inicialización sin remoto ni commits de la evidencia anterior es histórica. Se conserva .forceignore modificado previamente. No se modifican proyectos ajenos, no se recrean recursos válidos y no se ejecuta staging, commit, push, PR ni publicación de materiales.
 
 Se contrasta p10-dev mediante identidad SOAP viva, ID esperado de organización/cuenta técnica, Dev Hub de procedencia, registro exacto de ScratchOrgInfo activo y caducidad. Los actores se contrastan con sus IDs autenticados y registros User en el mismo destino. Configuración de confianza solo en .local/environment.json; caducidad viva 2/1/2027. EUR, multimoneda desactivada, Developer Edition, Quotes habilitado, instancia API 68 y fuentes 66.
 
-La inspección previa solo encuentra automatizaciones propias P10 activas. La consulta UserLicense devuelve dos licencias Salesforce y dos ocupadas. Los actores son los existentes y se alternan con restauración de la actividad inicial en finally, sin desactivar identidades ajenas.
+La inspección previa solo encuentra automatizaciones propias con prefijo técnico P10_ activas. La consulta UserLicense devuelve dos licencias Salesforce y dos ocupadas. Los actores son los existentes y se alternan con restauración de la actividad inicial en finally, sin desactivar identidades ajenas.
 
 ## Comandos y resultados
 
@@ -73,7 +73,7 @@ Se ha demostrado en Chrome conectado, con funciones sucesivas e identidades dist
 1. Responsable consulta borrador de otro propietario y solo dispone de Consultar.
 2. Comercial envía el borrador de 230 EUR a revisión; no se exige confirmación de catálogo. Tras enviar desaparecen las acciones de edición y solo quedan consultas.
 3. La consulta completa muestra cabecera, líneas, descripciones históricas, solicitante, fecha y versión sometida.
-4. La lista P10 Pendientes de revisión muestra estado, importe, solicitante, fecha, revisión, origen y Abrir P10. Su enlace abre el Flow correcto.
+4. La lista Pendientes de revisión muestra estado, importe, solicitante, fecha, revisión, origen y Abrir espacio comercial. Su enlace abre el Flow correcto.
 5. Responsable dispone de Aprobar propuesta revisada y Rechazar propuesta revisada. Aprobar abre una pantalla de motivo obligatorio, sin confirmación de catálogo ni edición de líneas. La operación confirma Aprobado en versión 4.
 6. Tras cambiar A a 125, la consulta mantiene el precio enviado 100, total 230, contenido y motivo de decisión. No reconstruye la revisión a partir del catálogo actual.
 7. Comercial crea y abre un sucesor en borrador, revisión 2 y total 275. Se muestra diferencia 100 → 125 y enlace al origen aprobado.
@@ -102,4 +102,4 @@ Las acciones rápidas están desplegadas, pero no se ha configurado su colocaci�
 
 La revisión editorial cubre archivos propios afectados, instrucciones, documentación, scripts, metadatos y propuestas de cambios. No modifica historial, dependencias legítimas ni materiales externos. No se publica portfolio, CV ni redes.
 
-La entrega no cierra la V1. La aceptación comercial y la aplicación a Opportunity requieren otra entrega con controles de versión, disponibilidad, autorización, idempotencia y trazabilidad de aplicación. No se implementan facturación, firma ni comunicaciones.
+Esta fase no cierra la V1. La aceptación comercial y la aplicación a Opportunity requieren una fase posterior con controles de versión, disponibilidad, autorización, idempotencia y trazabilidad de aplicación. No se implementan facturación, firma ni comunicaciones.

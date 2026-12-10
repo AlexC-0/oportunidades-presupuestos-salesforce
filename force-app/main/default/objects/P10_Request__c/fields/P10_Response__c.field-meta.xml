@@ -1,7 +1,7 @@
 
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>P10_Response__c</fullName>
-    <label>P10 Resultado original</label>
+    <label>Resultado original</label>
     <length>131072</length>
     <type>LongTextArea</type>
     <visibleLines>3</visibleLines>

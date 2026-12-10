@@ -1,6 +1,6 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>P10_Discount__c</fullName>
-    <label>P10 Descuento preciso</label>
+    <label>Descuento preciso</label>
     <type>Text</type>
     <length>80</length>
 </CustomField>

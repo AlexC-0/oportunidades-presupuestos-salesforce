@@ -1,8 +1,8 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>P10_SourceLine__c</fullName>
-    <label>P10 Línea aprobada de origen</label>
+    <label>Línea aprobada de origen</label>
     <type>Lookup</type>
     <referenceTo>QuoteLineItem</referenceTo>
     <relationshipName>P10_AppliedLines</relationshipName>
-    <relationshipLabel>P10 Línea aprobada de origen</relationshipLabel>
+    <relationshipLabel>Línea aprobada de origen</relationshipLabel>
 </CustomField>

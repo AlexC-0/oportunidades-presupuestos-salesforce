@@ -1,0 +1,23 @@
+- generic:
+  - generic [ref=f88e2]:
+    - generic [ref=f88e3]:
+      - link "Skip to Navigation" [ref=f88e4] [cursor=pointer]:
+        - /url: javascript:void(0);
+      - link "Skip to Main Content" [ref=f88e5] [cursor=pointer]:
+        - /url: javascript:void(0);
+      - navigation "Global Header" [ref=f88e9]:
+        - list [ref=f88e10]:
+          - listitem [ref=f88e11]
+    - generic [ref=f88e15]:
+      - generic:
+        - generic [ref=f88e16]:
+          - generic [ref=f88e19]:
+            - navigation "App" [ref=f88e20]:
+              - button "App Launcher" [ref=f88e22] [cursor=pointer]
+            - generic "Setup" [ref=f88e35]
+          - navigation "Workspaces" [ref=f88e37]:
+            - tablist [aria-hidden] [ref=f88e38]:
+              - generic [ref=f88e40]: Press Spacebar to reorder tabs.
+        - main [ref=f88e49]
+  - generic:
+    - status

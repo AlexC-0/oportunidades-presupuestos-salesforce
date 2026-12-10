@@ -8,52 +8,52 @@ function readPin() {
  return environment.validate(JSON.parse(fs.readFileSync(selection.configPath,'utf8').replace(/^\uFEFF/,'')),selection);
 }
 function equalId(actual, expected, label) {
-  if (!actual || !expected || actual.slice(0,15) !== expected.slice(0,15)) throw Error('P10: discrepancia de ' + label);
+  if (!actual || !expected || actual.slice(0,15) !== expected.slice(0,15)) throw Error('Comercial: discrepancia de ' + label);
 }
 function registration(row, pin) {
-  if (!row || row.Status !== 'Active') throw Error('P10: registro scratch no activo');
+  if (!row || row.Status !== 'Active') throw Error('Comercial: registro scratch no activo');
   equalId(row.Id, pin.scratchInfoId, 'registro del Dev Hub');
   equalId(row.ScratchOrg, pin.orgId, 'organización registrada');
-  if (Date.parse(row.ExpirationDate + 'T23:59:59Z') < Date.now()) throw Error('P10: organización caducada');
+  if (Date.parse(row.ExpirationDate + 'T23:59:59Z') < Date.now()) throw Error('Comercial: organización caducada');
 }
 async function provenance(root, admin, pin) {
   const current = readPin();
   for (const key of ['orgId','adminUserId','devHubOrgId','scratchInfoId']) equalId(current[key], pin[key], 'configuración cambiada');
-  if(Object.keys(current.actors).sort().join('|')!==Object.keys(pin.actors).sort().join('|'))throw Error('P10: vinculación de actores cambiada');
+  if(Object.keys(current.actors).sort().join('|')!==Object.keys(pin.actors).sort().join('|'))throw Error('Comercial: vinculación de actores cambiada');
   for(const alias of Object.keys(pin.actors))equalId(current.actors[alias].userId,pin.actors[alias].userId,'actor configurado');
   const identity = await admin.soap.getUserInfo();
   equalId(identity.organizationId, pin.orgId, 'organización viva');
   equalId(identity.userId, pin.adminUserId, 'cuenta técnica');
   const hub = await root.getDevHubOrg();
-  if (!hub) throw Error('P10: Dev Hub de procedencia no disponible');
+  if (!hub) throw Error('Comercial: Dev Hub de procedencia no disponible');
   const hc = hub.getConnection('66.0');
   const hi = await hc.soap.getUserInfo();
   equalId(hi.organizationId, pin.devHubOrgId, 'Dev Hub vivo');
   const r = await hc.query("SELECT Id,ScratchOrg,Status,ExpirationDate FROM ScratchOrgInfo WHERE Id='" + pin.scratchInfoId + "'");
-  if (r.totalSize !== 1) throw Error('P10: procedencia scratch no comprobada');
+  if (r.totalSize !== 1) throw Error('Comercial: procedencia scratch no comprobada');
   registration(r.records[0], pin);
   return identity;
 }
 async function verifyActor(admin, alias) {
   const binding = pins.get(admin);
-  if (!binding || binding.alias !== binding.pin.adminAlias) throw Error('P10: conexión técnica verificada necesaria');
+  if (!binding || binding.alias !== binding.pin.adminAlias) throw Error('Comercial: conexión técnica verificada necesaria');
   await provenance(binding.root, admin, binding.pin);
   const actor = binding.pin.actors[alias];
-  if (!actor) throw Error('P10: actor sin vinculación privada: ' + alias);
+  if (!actor) throw Error('Comercial: actor sin vinculación privada: ' + alias);
   const state = await StateAggregator.getInstance();
   const username = state.aliases.getValue(alias);
-  if (!username) throw Error('P10: alias del actor no disponible: ' + alias);
+  if (!username) throw Error('Comercial: alias del actor no disponible: ' + alias);
   const auth = await AuthInfo.create({username});
   const fields = auth.getFields();
   equalId(fields.orgId, binding.pin.orgId, 'entorno del actor');
   equalId(fields.userId, actor.userId, 'identidad del actor');
   const u = await admin.query("SELECT Id,Username,LastName,IsActive FROM User WHERE Id='" + actor.userId + "'");
-  if (u.totalSize !== 1 || u.records[0].Username !== username) throw Error('P10: actor no pertenece al destino comprobado');
+  if (u.totalSize !== 1 || u.records[0].Username !== username) throw Error('Comercial: actor no pertenece al destino comprobado');
   return u.records[0];
 }
 async function verify(conn) {
   const b = pins.get(conn);
-  if (!b) throw Error('P10: conexión no verificada');
+  if (!b) throw Error('Comercial: conexión no verificada');
   await provenance(b.root, b.admin, b.pin);
   const identity = await conn.soap.getUserInfo();
   equalId(identity.organizationId, b.pin.orgId, 'entorno de sesión');
@@ -63,7 +63,7 @@ async function verify(conn) {
 async function connect(alias) {
   const pin = readPin();
   const expectedUser = alias === pin.adminAlias ? pin.adminUserId : pin.actors[alias]?.userId;
-  if (!expectedUser) throw Error('P10: alias sin vinculación privada');
+  if (!expectedUser) throw Error('Comercial: alias sin vinculación privada');
   const root = await Org.create({aliasOrUsername:pin.adminAlias});
   const admin = root.getConnection('66.0');
   await provenance(root, admin, pin);
@@ -83,28 +83,28 @@ async function connect(alias) {
     if (['POST','PATCH','PUT','DELETE'].includes(method) && !url.includes('/services/Soap/')) {
       await verify(conn);
       if (/\/sobjects\/User(?:\/|$)/i.test(url)) {
-        if (alias !== pin.adminAlias || method !== 'PATCH') throw Error('P10: alta o modificación de actor no admitida');
+        if (alias !== pin.adminAlias || method !== 'PATCH') throw Error('Comercial: alta o modificación de actor no admitida');
         const userId = url.split('/').pop();
         const entry = Object.entries(pin.actors).find(([,a]) => a.userId.slice(0,15) === userId.slice(0,15));
-        if (!entry) throw Error('P10: identidad ajena a la vinculación privada');
+        if (!entry) throw Error('Comercial: identidad ajena a la vinculación privada');
         await verifyActor(conn, entry[0]);
         const body = typeof request.body === 'string' ? JSON.parse(request.body) : request.body;
-        if (Object.keys(body).some(k => !['IsActive','attributes'].includes(k))) throw Error('P10: solo se permite alternar actividad del actor comprobado');
+        if (Object.keys(body).some(k => !['IsActive','attributes'].includes(k))) throw Error('Comercial: solo se permite alternar actividad del actor comprobado');
       }
     }
     return originalRequest(request,...args);
   };
   const setPassword = conn.soap.setPassword?.bind(conn.soap);
   if (setPassword) conn.soap.setPassword = async (id,password) => {
-    if (alias !== pin.adminAlias) throw Error('P10: cuenta técnica necesaria');
+    if (alias !== pin.adminAlias) throw Error('Comercial: cuenta técnica necesaria');
     const entry = Object.entries(pin.actors).find(([,a]) => a.userId.slice(0,15) === id.slice(0,15));
-    if (!entry) throw Error('P10: identidad de seguridad ajena');
+    if (!entry) throw Error('Comercial: identidad de seguridad ajena');
     await verifyActor(conn,entry[0]);
     return setPassword(id,password);
   };
   return conn;
 }
-connect.alias = role => { const alias=selection.aliases[role];if(!alias)throw Error('P10: función de entorno no admitida');return alias; };
+connect.alias = role => { const alias=selection.aliases[role];if(!alias)throw Error('Comercial: función de entorno no admitida');return alias; };
 connect.environment = selection;
 connect.verify = verify;
 connect.verifyActor = verifyActor;

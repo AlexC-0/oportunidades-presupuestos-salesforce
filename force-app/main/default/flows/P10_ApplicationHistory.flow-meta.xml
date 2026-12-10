@@ -46,12 +46,12 @@
     </actionCalls>
     <apiVersion>66</apiVersion>
     <environments>Default</environments>
-    <interviewLabel>P10 Evidencia {!$Flow.CurrentDateTime}</interviewLabel>
-    <label>P10 Evidencia de aplicación</label>
+    <interviewLabel>Historial de aplicación del presupuesto {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Historial de aplicación del presupuesto</label>
     <processType>Flow</processType>
     <screens>
         <name>Evidence</name>
-        <label>P10 Evidencia conservada</label>
+        <label>Evidencia conservada</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <allowBack>false</allowBack>
@@ -82,7 +82,7 @@
     </screens>
     <screens>
         <name>Error</name>
-        <label>P10 No se pudo consultar</label>
+        <label>No se pudo consultar</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <allowBack>false</allowBack>

@@ -25,6 +25,6 @@
         <operation>equals</operation>
         <value>No aceptado</value>
     </filters>
-    <label>P10 Resultados comerciales</label>
+    <label>Resultados comerciales</label>
     <booleanFilter>1 AND (2 OR 3)</booleanFilter>
 </ListView>

@@ -1,4 +1,4 @@
-# Instalación y validación P10
+# Instalación y validación comercial
 
 Node.js 24, npm, Salesforce CLI y un Dev Hub propio previamente autenticado. No usar destinos predeterminados ni nombres como autorización. EUR sin multimoneda, Developer Edition gratuita, Quotes, lista estándar y Opportunity privado son requisitos. Todas las operaciones requieren destino explícito e identidad/procedencia contrastadas. No se eliminan recursos para liberar cuota.
 
@@ -13,18 +13,20 @@ Node.js 24, npm, Salesforce CLI y un Dev Hub propio previamente autenticado. No 
 
 P10_EVIDENCE_DIR es una ruta relativa dentro de la raíz del entorno seleccionado. El helper rechaza salir de ella. Usar un directorio diferente para cada ejecución final que deba conservarse. Las autenticaciones pertenecen al almacén privado de Salesforce CLI; no se copian tokens ni credenciales al proyecto.
 
-## Instalación limpia autorizada
+## Instalación limpia en validation
 
 Este procedimiento crea únicamente la instalación adicional de validación. No recrea p10-dev y no necesita leer su configuración, sus actores ni sus datos. El Dev Hub autenticado se proporciona explícitamente. Si falta autenticación o cuota, detener la creación; no adoptar otra organización por su alias.
 
-Desde la carpeta del proyecto:
+Este procedimiento documenta una operación sobre Salesforce que requiere autorización expresa. La revisión editorial local no la ejecuta. Para nuevas evidencias se utiliza un directorio funcional distinto de los recibos históricos.
+
+Desde la carpeta del proyecto, una vez autorizada la instalación:
 
 ```powershell
 npm ci
 npm test
 npm run convert
 $env:P10_ENV='validation'
-$env:P10_EVIDENCE_DIR='delivery-4'
+$env:P10_EVIDENCE_DIR='installation-validation-2026-12-10'
 $p10DevHub='alias-del-dev-hub-autenticado'
 node scripts/provision.cjs create --dev-hub $p10DevHub
 node scripts/provision.cjs install
@@ -50,7 +52,7 @@ Si la creación de un actor termina parcialmente, no repetirla a ciegas. El regi
 
 ```powershell
 $env:P10_ENV='validation'
-$env:P10_EVIDENCE_DIR='delivery-4'
+$env:P10_EVIDENCE_DIR='installation-recheck-2026-12-10'
 node scripts/verify-environment.cjs
 node scripts/deploy.cjs
 ```
@@ -73,13 +75,13 @@ node scripts/application-acceptance.cjs
 node scripts/limit-acceptance.cjs
 ```
 
-No solapar sesiones que alternan usuarios. Las cuatro primeras pruebas crean fixtures nuevos identificados P10 en cada ejecución y conservan sus evidencias por entorno. El lote de límite se ejecuta solo en validation: crea catálogo ficticio propio y prepara 200 líneas mediante acciones ordinarias; sus pasos persistidos permiten reanudar la misma ejecución tras una interrupción. Para una repetición independiente usar otro directorio de evidencias. `--prepare-only` permite preparar la oportunidad; no acredita aplicación ni sustitución.
+No solapar sesiones que alternan usuarios. Las cuatro primeras pruebas crean fixtures comerciales nuevos en cada ejecución y conservan sus evidencias por entorno. El lote de límite se ejecuta solo en validation: crea catálogo ficticio propio y prepara 200 líneas mediante acciones ordinarias; sus pasos persistidos permiten reanudar la misma ejecución tras una interrupción. Para una repetición independiente usar otro directorio de evidencias. `--prepare-only` permite preparar la oportunidad; no acredita aplicación ni sustitución.
 
 El lote debe demostrar aplicación y sustitución de 200 líneas objetivo y 200 previas, cambios, incorporaciones y retiradas, importes/procedencia íntegros, descripciones extensas y recuperación de todas las páginas de evidencia. Los resultados efectivos se registran en STATUS; una preparación o un rechazo masivo no equivalen a aplicación permitida.
 
 ## Acceso operativo y demostración
 
-El acceso principal tras instalar son las listas y los Screen Flows. Abrir la organización autenticada en Chrome y acceder a `/flow/P10_Start` para crear una oportunidad. Las vistas P10 Mis oportunidades, P10 Mis presupuestos, P10 Pendientes de revisión, P10 Aprobados pendientes de resultado y P10 Resultados comerciales incluyen enlace Abrir P10. También se admite `/flow/P10_Workspace?recordId=<id-propio>`. La evidencia paginada continúa por P10_ApplicationHistory. No se depende de colocar acciones rápidas en diseños estándar.
+El acceso principal tras instalar son las listas y los Screen Flows. Abrir la organización autenticada en Chrome y acceder a `/flow/P10_Start` para crear una oportunidad. Las vistas Mis oportunidades, Mis presupuestos, Pendientes de revisión, Aprobados pendientes de resultado y Resultados comerciales incluyen enlace Abrir espacio comercial. También se admite `/flow/P10_Workspace?recordId=<id-propio>`. La evidencia paginada continúa por P10_ApplicationHistory. No se depende de colocar acciones rápidas en diseños estándar.
 
 Para alternar funciones durante una demostración, ejecutar `node scripts/demo-session.cjs` con el entorno seleccionado. Escribir commercial, supervisor o catalog; solo activa identidades vinculadas a ese destino. Mantener el proceso abierto durante la demostración y terminar con close o interrupción normal para restaurar la actividad inicial en finally. No cerrar el proceso por fuerza. La sesión no abre navegadores ni imprime enlaces de acceso.
 

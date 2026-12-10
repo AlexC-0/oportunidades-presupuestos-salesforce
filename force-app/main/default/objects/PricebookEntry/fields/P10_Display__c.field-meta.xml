@@ -2,6 +2,6 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>P10_Display__c</fullName>
     <formula>Product2.Name &amp; &quot; | &quot; &amp; TEXT(UnitPrice) &amp; &quot; EUR | &quot; &amp; IF(AND(IsActive, Product2.IsActive, Pricebook2.IsActive), &quot;Disponible&quot;, &quot;No disponible&quot;)</formula>
-    <label>P10 Producto y precio</label>
+    <label>Producto y precio</label>
     <type>Text</type>
 </CustomField>

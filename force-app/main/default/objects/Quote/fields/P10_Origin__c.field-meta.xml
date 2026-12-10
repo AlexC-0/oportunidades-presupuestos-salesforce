@@ -1,9 +1,9 @@
 
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>P10_Origin__c</fullName>
-    <label>P10 Presupuesto de origen</label>
+    <label>Presupuesto de origen</label>
     <type>Lookup</type>
     <referenceTo>Quote</referenceTo>
-    <relationshipLabel>P10 Revisiones sucesoras</relationshipLabel>
+    <relationshipLabel>Revisiones sucesoras</relationshipLabel>
     <relationshipName>P10_Successors</relationshipName>
 </CustomField>

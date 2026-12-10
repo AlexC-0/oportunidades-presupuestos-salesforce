@@ -1,12 +1,12 @@
-# Evidencia de entrega 3
+# Evidencia de aplicación del presupuesto
 
-Fecha: 4 de diciembre de 2026. Resultado comercial y aplicación transaccional. Las evidencias de [entrega 1](delivery-1.md) y [entrega 2](delivery-2.md) conservan sus resultados históricos. Respuestas, IDs, identidades y estados privados se conservan en .local, fuera de Git; no se guardan enlaces de sesión.
+Fecha: 4 de diciembre de 2026. Resultado comercial y aplicación transaccional. Las evidencias de [oportunidad y presupuesto](opportunity-and-quote.md) y [revisión comercial](commercial-review.md) conservan sus resultados históricos. Respuestas, IDs, identidades y estados privados se conservan en .local, fuera de Git; no se guardan enlaces de sesión.
 
 ## Repositorio y entorno
 
-Ruta `C:\Users\kaosk\source\repos\oportunidades-presupuestos-salesforce`, rama main, remoto https://github.com/AlexC-0/oportunidades-presupuestos-salesforce.git. Referencia inicial local y remota contrastada: ea0515ad69959233361a26bd637b5451a3353c59. La implementación posterior permanece local, sin staging, commit, push, PR ni publicación. .forceignore se conserva sin cambios.
+Ruta `oportunidades-presupuestos-salesforce`, rama main, remoto https://github.com/AlexC-0/oportunidades-presupuestos-salesforce.git. Referencia inicial local y remota contrastada: ea0515ad69959233361a26bd637b5451a3353c59. La implementación posterior permanece local, sin staging, commit, push, PR ni publicación. .forceignore se conserva sin cambios.
 
-p10-dev se contrasta mediante identidad SOAP, ID de organización/cuenta técnica, Dev Hub de procedencia, registro exacto activo de ScratchOrgInfo y caducidad 2/1/2027. Los tres actores existentes se contrastan con sus IDs autenticados y registros User. Solo se encuentran automatizaciones propias P10 relevantes. Developer Edition, EUR, multimoneda desactivada, Quotes habilitado, instancia 68 y fuentes 66. Dos licencias Salesforce y dos ocupadas obligan a alternar funciones; no se presenta esa alternancia como concurrencia.
+p10-dev se contrasta mediante identidad SOAP, ID de organización/cuenta técnica, Dev Hub de procedencia, registro exacto activo de ScratchOrgInfo y caducidad 2/1/2027. Los tres actores existentes se contrastan con sus IDs autenticados y registros User. Solo se encuentran automatizaciones propias con prefijo técnico P10_ relevantes. Developer Edition, EUR, multimoneda desactivada, Quotes habilitado, instancia 68 y fuentes 66. Dos licencias Salesforce y dos ocupadas obligan a alternar funciones; no se presenta esa alternancia como concurrencia.
 
 ## Comandos y resultados
 
@@ -84,7 +84,7 @@ Los bloqueos de catálogo protegen la disponibilidad durante la aplicación. No 
 
 ## Interfaz demostrada y límites
 
-En la pestaña Chrome ya conectada se preparan fixtures independientes, se previsualiza 250 → 230, se confirma con motivo ficticio y se consulta resultado/evidencia. La oportunidad muestra precios brutos, descuentos, netos y enlace a la vigente; su menú ya no ofrece añadir productos ni crear un presupuesto contradictorio. Otro fixture registra No aceptado y conserva Opportunity a 250. Responsable consulta los mismos hechos con menú de lectura, sin aceptar ni registrar resultados, y abre P10 Resultados comerciales con columnas separadas de estado interno, resultado, importe, identidad, fecha y vigencia. Se comprueba acceso a P10 Aprobados pendientes de resultado.
+En la pestaña Chrome ya conectada se preparan fixtures independientes, se previsualiza 250 → 230, se confirma con motivo ficticio y se consulta resultado/evidencia. La oportunidad muestra precios brutos, descuentos, netos y enlace a la vigente; su menú ya no ofrece añadir productos ni crear un presupuesto contradictorio. Otro fixture registra No aceptado y conserva Opportunity a 250. Responsable consulta los mismos hechos con menú de lectura, sin aceptar ni registrar resultados, y abre Resultados comerciales con columnas separadas de estado interno, resultado, importe, identidad, fecha y vigencia. Se comprueba acceso a Aprobados pendientes de resultado.
 
 Se abre P10_ApplicationHistory con cuatro filas y enlace de retorno. La navegación completa de cinco páginas y 100 filas del lote se acredita por Apex; no se atribuye esa paginación completa a la demostración visual. La sustitución se acredita por Apex/API. La interacción utiliza DOM, formularios y accesibilidad; documento con visibilidad oculta no acredita puntero en primer plano. Se mantienen las seis pestañas preexistentes, sin crear otra ventana ni pestaña.
 
@@ -102,4 +102,4 @@ Actores y catálogo se restauran: comercial activo, responsable/catálogo inacti
 
 La revisión editorial cubre los materiales actuales accesibles del proyecto; los documentos históricos conservan su contexto, y el historial Git y los materiales externos no se reescriben.
 
-No quedan bloqueos técnicos del alcance. La V1 continúa abierta: revisión final de instalación en otro entorno aislado y cierre posteriores. Este despliegue reutiliza el entorno P10 contrastado y no acredita una instalación nueva desde cero.
+No quedan bloqueos técnicos del alcance. La V1 continúa abierta: revisión final de instalación en otro entorno aislado y cierre posteriores. Este despliegue reutiliza el entorno comercial contrastado y no acredita una instalación nueva desde cero.

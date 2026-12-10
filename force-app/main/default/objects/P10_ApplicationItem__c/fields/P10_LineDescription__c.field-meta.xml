@@ -1,6 +1,6 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>P10_LineDescription__c</fullName>
-    <label>P10 Descripción de línea estándar</label>
+    <label>Descripción de línea estándar</label>
     <type>Text</type>
     <length>255</length>
 </CustomField>

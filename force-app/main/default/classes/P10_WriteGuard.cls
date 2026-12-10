@@ -14,31 +14,31 @@ public without sharing class P10_WriteGuard {
         for(SObject row:rows){
             SObject old=oldRows==null?null:oldRows.get((Id)row.get('Id'));
             Boolean managed=parentField==null?(row.get('P10_Managed__c')==true || (old!=null && old.get('P10_Managed__c')==true)):managedParents.contains((Id)row.get(parentField)) || (old!=null && managedParents.contains((Id)old.get(parentField)));
-            if(kind==Schema.Opportunity.SObjectType && row.get('SyncedQuoteId')!=null && (managed || managedQuotes.contains((Id)row.get('SyncedQuoteId')))){row.addError('P10: sincronización continua no permitida.');continue;}
-            if(kind==Schema.Quote.SObjectType){managed=managed || row.get('P10_Managed__c')==true || (old!=null && old.get('P10_Managed__c')==true);if(managed && row.get('IsSyncing')==true){row.addError('P10: sincronización continua no permitida.');continue;}}
+            if(kind==Schema.Opportunity.SObjectType && row.get('SyncedQuoteId')!=null && (managed || managedQuotes.contains((Id)row.get('SyncedQuoteId')))){row.addError('Comercial: sincronización continua no permitida.');continue;}
+            if(kind==Schema.Quote.SObjectType){managed=managed || row.get('P10_Managed__c')==true || (old!=null && old.get('P10_Managed__c')==true);if(managed && row.get('IsSyncing')==true){row.addError('Comercial: sincronización continua no permitida.');continue;}}
             Boolean application=P10_ApplicationService.allowed(row,old,deleting,restoring);
             Boolean draftRemoval=deleting && !restoring && P10_CommercialService.draftDeletionAllowed(row);
             Boolean scoped=draftRemoval || application || !deleting && !restoring && (P10_ReviewService.headerAllowed(row,old) || P10_ReviewService.lineAllowed(row,old));
-            if(functional && !P10_CommercialService.isControlledWrite() && !scoped){row.addError('P10: utilice las acciones controladas; no se admiten registros fuera del protocolo.');continue;}
+            if(functional && !P10_CommercialService.isControlledWrite() && !scoped){row.addError('Comercial: utilice las acciones controladas; no se admiten registros fuera del protocolo.');continue;}
             if(!managed)continue;
-            if((deleting || restoring) && !application && !draftRemoval){row.addError('P10: eliminación y restauración no disponibles.');continue;}
-            if(!scoped && P10_ApplicationService.protectedChange(row,old)){row.addError('P10: resultado, evidencia y referencias requieren su acción específica.');continue;}
+            if((deleting || restoring) && !application && !draftRemoval){row.addError('Comercial: eliminación y restauración no disponibles.');continue;}
+            if(!scoped && P10_ApplicationService.protectedChange(row,old)){row.addError('Comercial: resultado, evidencia y referencias requieren su acción específica.');continue;}
             Boolean applied=kind==Schema.Opportunity.SObjectType?(row.get('P10_CurrentQuote__c')!=null || old!=null && old.get('P10_CurrentQuote__c')!=null):kind==Schema.OpportunityLineItem.SObjectType&&(appliedParents.contains((Id)row.get('OpportunityId')) || old!=null&&appliedParents.contains((Id)old.get('OpportunityId')));
-            if(applied&&!scoped){row.addError('P10: productos y propuesta aplicada protegidos; prepare una revisión sucesora.');continue;}
+            if(applied&&!scoped){row.addError('Comercial: productos y propuesta aplicada protegidos; prepare una revisión sucesora.');continue;}
             if(kind==Schema.QuoteLineItem.SObjectType){
                 String current=parentStates.get((Id)row.get('QuoteId'));String before=old==null?null:parentStates.get((Id)old.get('QuoteId'));
-                if((current!=null && !P10_ReviewService.isDraft(current)) || (before!=null && !P10_ReviewService.isDraft(before))){row.addError('P10: las líneas de una revisión enviada son inmutables.');continue;}
+                if((current!=null && !P10_ReviewService.isDraft(current)) || (before!=null && !P10_ReviewService.isDraft(before))){row.addError('Comercial: las líneas de una revisión enviada son inmutables.');continue;}
             }
             if(kind==Schema.Quote.SObjectType && !scoped){
-                if(!P10_ReviewService.isDraft((String)row.get('Status')) || (old!=null && !P10_ReviewService.isDraft((String)old.get('Status')))){row.addError('P10: transición o modificación de contenido enviado no permitida.');continue;}
+                if(!P10_ReviewService.isDraft((String)row.get('Status')) || (old!=null && !P10_ReviewService.isDraft((String)old.get('Status')))){row.addError('Comercial: transición o modificación de contenido enviado no permitida.');continue;}
                 Boolean technical=false;for(String f:REVIEW_FIELDS){if(old!=null && row.get(f)!=old.get(f))technical=true;if(old==null && !new Set<String>{'P10_Revision__c','P10_Currency__c'}.contains(f) && row.get(f)!=null)technical=true;}
-                if(technical){row.addError('P10: los datos de revisión requieren su acción específica.');continue;}
+                if(technical){row.addError('Comercial: los datos de revisión requieren su acción específica.');continue;}
             }
-            if(!P10_CommercialService.isControlledWrite() && !scoped){row.addError('P10: utilice las acciones controladas; la escritura directa no está permitida.');continue;}
+            if(!P10_CommercialService.isControlledWrite() && !scoped){row.addError('Comercial: utilice las acciones controladas; la escritura directa no está permitida.');continue;}
             if(kind==Schema.QuoteLineItem.SObjectType){
                 try{P10_CommercialService.validate((Decimal)row.get('Quantity'),(Decimal)row.get('Discount'),(String)row.get('P10_Justification__c'));}
                 catch(Exception ex){row.addError(ex.getMessage());}
-                if((Decimal)row.get('UnitPrice')<=0)row.addError('P10: precio positivo requerido.');
+                if((Decimal)row.get('UnitPrice')<=0)row.addError('Comercial: precio positivo requerido.');
             }
         }
     }

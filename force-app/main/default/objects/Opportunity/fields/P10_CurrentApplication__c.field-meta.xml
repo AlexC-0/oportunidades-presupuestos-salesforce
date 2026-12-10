@@ -1,8 +1,8 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>P10_CurrentApplication__c</fullName>
-    <label>P10 Aplicación vigente</label>
+    <label>Aplicación vigente</label>
     <type>Lookup</type>
     <referenceTo>P10_Application__c</referenceTo>
     <relationshipName>P10_CurrentOpportunities</relationshipName>
-    <relationshipLabel>P10 Aplicación vigente</relationshipLabel>
+    <relationshipLabel>Aplicación vigente</relationshipLabel>
 </CustomField>

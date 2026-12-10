@@ -1,4 +1,4 @@
-# P10 · Oportunidades y presupuestos comerciales
+# Gestión de oportunidades, productos y presupuestos comerciales en Salesforce
 
 Gestión comercial sobre objetos estándar de Salesforce, con catálogo ficticio, lista estándar y moneda EUR. Proyecto independiente en oportunidades-presupuestos-salesforce, rama main y remoto https://github.com/AlexC-0/oportunidades-presupuestos-salesforce.
 
@@ -14,8 +14,10 @@ Screen Flows, acciones y listas estándar forman la interfaz. Apex concentra aut
 - [Instalación](docs/INSTALLATION.md).
 - [Demostración](docs/DEMO.md).
 - [Ficha de evidencia técnica](docs/PROFESSIONAL_EVIDENCE.md).
-- Evidencias: [entrega 1](docs/evidence/delivery-1.md), [entrega 2](docs/evidence/delivery-2.md), [entrega 3](docs/evidence/delivery-3.md) y [entrega 4](docs/evidence/delivery-4.md).
+- Evidencias: [oportunidad y presupuesto](docs/evidence/opportunity-and-quote.md), [revisión comercial](docs/evidence/commercial-review.md), [aplicación del presupuesto](docs/evidence/quote-application.md) y [instalación aislada](docs/evidence/isolated-installation.md).
 
 Requisitos locales: Node.js 24, npm y Salesforce CLI. Ejecutar `npm ci`, `npm test` y `npm run convert`. Antes de escribir en Salesforce, verificar el ID vivo, su procedencia en el Dev Hub y las identidades funcionales mediante configuración privada. Consultar instalación para comandos y vinculación.
 
-Sesiones, IDs y resultados privados permanecen en .local, fuera de Git. La V1 está técnicamente cerrada tras la instalación aislada y la comprobación de los nueve criterios el 4/12/2026. El cierre y los cambios de esta entrega permanecen locales; no equivalen a publicación. Consultar la [matriz final](docs/evidence/acceptance-v1.md). No incluye facturación, firma ni comunicaciones.
+Sesiones, IDs y resultados privados permanecen en .local, fuera de Git. El cierre técnico de V1 corresponde al 4 de diciembre de 2026 y a la [matriz de nueve criterios](docs/evidence/acceptance-v1.md). La publicación posterior en GitHub está identificada por [21279c9](https://github.com/AlexC-0/oportunidades-presupuestos-salesforce/commit/21279c9f5c85bd9c12b389dd253ebc784dbc9b7e), commit del mismo día; su fecha de commit no prueba la hora de publicación.
+
+La revisión editorial del 10 de diciembre de 2026 se realiza en local. Sus comprobaciones se registran separadamente en [STATUS](docs/STATUS.md#comprobaciones-locales-del-10-de-diciembre-de-2026). Las 38 pruebas Apex del cierre histórico conservan su fecha y procedencia; no se han vuelto a ejecutar para esta revisión. No incluye facturación, firma ni comunicaciones. Los identificadores compatibles y las referencias históricas se explican en [nombres y compatibilidad](docs/NAMING.md).

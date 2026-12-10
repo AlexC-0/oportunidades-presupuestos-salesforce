@@ -492,7 +492,7 @@
         <field>Quote.P10_OutcomePending__c</field>
         <readable>true</readable>
     </fieldPermissions>
-    <label>P10 Comercial</label>
+    <label>Comercial</label>
     <objectPermissions>
         <allowCreate>true</allowCreate>
         <allowDelete>false</allowDelete>

@@ -23,7 +23,7 @@
         <field>PricebookEntry.P10_CatalogCode__c</field>
         <readable>true</readable>
     </fieldPermissions>
-    <label>P10 Administración de catálogo</label>
+    <label>Administración de catálogo</label>
     <objectPermissions>
         <allowCreate>true</allowCreate>
         <allowDelete>false</allowDelete>

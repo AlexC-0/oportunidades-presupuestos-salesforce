@@ -1,10 +1,10 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>P10_Application__c</fullName>
-    <label>P10 Aplicación</label>
+    <label>Aplicación del presupuesto</label>
     <type>MasterDetail</type>
     <referenceTo>P10_Application__c</referenceTo>
     <relationshipName>P10_Items</relationshipName>
-    <relationshipLabel>P10 Evidencia de líneas</relationshipLabel>
+    <relationshipLabel>Evidencia de líneas</relationshipLabel>
     <reparentableMasterDetail>false</reparentableMasterDetail>
     <writeRequiresMasterRead>false</writeRequiresMasterRead>
 </CustomField>

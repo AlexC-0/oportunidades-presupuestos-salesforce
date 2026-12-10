@@ -2,7 +2,7 @@
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <actionCalls>
         <name>Create</name>
-        <label>Create</label>
+        <label>Crear oportunidad</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <actionName>P10_CommercialService</actionName>
@@ -49,12 +49,12 @@
     </actionCalls>
     <apiVersion>66.0</apiVersion>
     <environments>Default</environments>
-    <interviewLabel>P10 {!$Flow.CurrentDateTime}</interviewLabel>
-    <label>P10 Nueva oportunidad ficticia</label>
+    <interviewLabel>Nueva oportunidad {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Nueva oportunidad</label>
     <processType>Flow</processType>
     <screens>
         <name>Form</name>
-        <label>P10 Nueva oportunidad</label>
+        <label>Nueva oportunidad</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <allowBack>false</allowBack>
@@ -82,7 +82,7 @@
     </screens>
     <screens>
         <name>Error</name>
-        <label>P10 No se pudo completar</label>
+        <label>No se pudo completar</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <allowBack>false</allowBack>
@@ -98,7 +98,7 @@
     </screens>
     <screens>
         <name>Result</name>
-        <label>P10 Resultado</label>
+        <label>Resultado</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <allowBack>false</allowBack>
@@ -106,7 +106,7 @@
         <allowPause>false</allowPause>
         <fields>
             <name>ResultText</name>
-            <fieldText>&lt;p&gt;{!detail}&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;/flow/P10_Workspace?recordId={!resultId}&quot; target=&quot;_self&quot;&gt;Abrir espacio de trabajo P10&lt;/a&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p&gt;{!detail}&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;/flow/P10_Workspace?recordId={!resultId}&quot; target=&quot;_self&quot;&gt;Abrir espacio comercial&lt;/a&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <showFooter>true</showFooter>

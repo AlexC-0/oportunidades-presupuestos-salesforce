@@ -1,0 +1,73 @@
+- generic:
+  - generic [ref=f72e2]:
+    - generic [ref=f72e3]:
+      - link "Skip to Navigation" [ref=f72e4] [cursor=pointer]:
+        - /url: javascript:void(0);
+      - link "Skip to Main Content" [ref=f72e5] [cursor=pointer]:
+        - /url: javascript:void(0);
+      - generic [ref=f72e6]:
+        - button "Search" [ref=f72e13]: Search...
+        - navigation "Global Header" [ref=f72e18]:
+          - list [ref=f72e20]:
+            - listitem [ref=f72e21]:
+              - group [ref=f72e22]:
+                - button "Add favorite" [ref=f72e24] [cursor=pointer]:
+                  - generic [ref=f72e25]:
+                    - tooltip "Add favorite"
+                - button [ref=f72e33] [cursor=pointer]:
+                  - generic [ref=f72e34]:
+                    - tooltip "Favorites list"
+            - listitem [ref=f72e41]:
+              - button "Global Actions" [ref=f72e43]
+            - listitem [ref=f72e50]:
+              - button [ref=f72e52] [cursor=pointer]:
+                - generic [ref=f72e53]:
+                  - tooltip "Salesforce Help"
+            - listitem
+            - listitem [ref=f72e60]:
+              - button [ref=f72e63] [cursor=pointer]:
+                - generic [ref=f72e64]:
+                  - tooltip "Notifications"
+            - listitem [ref=f72e73]:
+              - button [ref=f72e76] [cursor=pointer]:
+                - generic [ref=f72e77]:
+                  - tooltip "View profile"
+    - generic [ref=f72e79]:
+      - generic [ref=f72e82]:
+        - generic [ref=f72e84]:
+          - navigation "App" [ref=f72e85]:
+            - button "App Launcher" [ref=f72e87] [cursor=pointer]
+          - heading "P11 · Atención" [level=1] [ref=f72e99]
+        - navigation "Global" [ref=f72e103]:
+          - list [ref=f72e104]:
+            - listitem [ref=f72e105]:
+              - link "Cases" [ref=f72e106] [cursor=pointer]:
+                - /url: /lightning/o/Case/home
+              - button "Cases List" [ref=f72e111] [cursor=pointer]
+            - listitem [ref=f72e119]:
+              - link "P11 · Crear caso" [ref=f72e120] [cursor=pointer]:
+                - /url: /lightning/n/P11_Create
+            - listitem [ref=f72e122]:
+              - link "P11 · Atender caso" [ref=f72e123] [cursor=pointer]:
+                - /url: /lightning/n/P11_Work
+            - listitem [ref=f72e125] [cursor=pointer]:
+              - link "P11 · Supervisión" [ref=f72e126]:
+                - /url: /lightning/n/P11_Supervision
+            - listitem [ref=f72e128]:
+              - link "Ciclos de resolución P11" [ref=f72e129] [cursor=pointer]:
+                - /url: /lightning/o/P11_ResolutionCycle__c/home
+              - button "Ciclos de resolución P11 List" [ref=f72e134] [cursor=pointer]
+            - listitem [ref=f72e142]:
+              - link "Escalado P11 · registros" [ref=f72e143] [cursor=pointer]:
+                - /url: /lightning/o/P11_Escalation__c/home
+              - button "Escalado P11 · registros List" [ref=f72e148] [cursor=pointer]
+            - listitem [ref=f72e156]:
+              - link "Ejecución P11 · registros" [ref=f72e157] [cursor=pointer]:
+                - /url: /lightning/o/P11_ProcessingRun__c/home
+              - button "Ejecución P11 · registros List" [ref=f72e162] [cursor=pointer]
+            - listitem [ref=f72e170]:
+              - button "Edit nav items" [ref=f72e172] [cursor=pointer]
+      - main [ref=f72e179]:
+        - heading "P11 · Supervisión" [level=1] [ref=f72e194]
+  - generic:
+    - status

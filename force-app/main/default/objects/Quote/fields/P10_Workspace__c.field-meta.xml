@@ -1,7 +1,7 @@
 
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>P10_Workspace__c</fullName>
-    <formula>HYPERLINK(&quot;/flow/P10_Workspace?recordId=&quot; &amp; Id, &quot;Abrir P10&quot;, &quot;_self&quot;)</formula>
-    <label>P10 Espacio comercial</label>
+    <formula>HYPERLINK(&quot;/flow/P10_Workspace?recordId=&quot; &amp; Id, &quot;Abrir espacio comercial&quot;, &quot;_self&quot;)</formula>
+    <label>Espacio comercial</label>
     <type>Text</type>
 </CustomField>

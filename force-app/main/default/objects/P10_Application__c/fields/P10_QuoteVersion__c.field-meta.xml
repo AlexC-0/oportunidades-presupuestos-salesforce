@@ -1,6 +1,6 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>P10_QuoteVersion__c</fullName>
-    <label>P10 Versión aplicada</label>
+    <label>Versión aplicada</label>
     <type>Number</type>
     <precision>9</precision>
     <scale>0</scale>

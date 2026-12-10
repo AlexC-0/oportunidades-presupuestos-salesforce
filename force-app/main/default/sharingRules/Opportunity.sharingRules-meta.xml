@@ -8,7 +8,7 @@
             <operation>equals</operation>
             <value>Verdadero</value>
         </criteriaItems>
-        <label>P10 Consulta comercial supervisada</label>
+        <label>Consulta comercial supervisada</label>
         <sharedTo>
             <group>P10_Supervisors</group>
         </sharedTo>

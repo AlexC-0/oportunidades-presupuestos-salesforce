@@ -17,5 +17,5 @@
         <operation>equals</operation>
         <value>1</value>
     </filters>
-    <label>P10 Mis presupuestos</label>
+    <label>Mis presupuestos</label>
 </ListView>

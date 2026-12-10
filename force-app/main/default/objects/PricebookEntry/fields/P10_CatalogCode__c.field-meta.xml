@@ -2,6 +2,6 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>P10_CatalogCode__c</fullName>
     <formula>Product2.ProductCode</formula>
-    <label>P10 Código de catálogo</label>
+    <label>Código de catálogo</label>
     <type>Text</type>
 </CustomField>

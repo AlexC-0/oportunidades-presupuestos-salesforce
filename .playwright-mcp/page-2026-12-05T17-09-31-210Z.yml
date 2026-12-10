@@ -1,0 +1,313 @@
+- generic:
+  - generic [ref=f17e2]:
+    - generic [ref=f17e3]:
+      - link "Skip to Navigation" [ref=f17e4] [cursor=pointer]:
+        - /url: javascript:void(0);
+      - link "Skip to Main Content" [ref=f17e5] [cursor=pointer]:
+        - /url: javascript:void(0);
+      - generic [ref=f17e9]:
+        - generic [ref=f17e13]:
+          - button "Toggle Panel" [ref=f17e17] [cursor=pointer]:
+            - generic [ref=f17e24]: Menu
+          - generic [ref=f17e25]: Scratch Org
+        - button "Sandbox options" [ref=f17e45] [cursor=pointer]
+      - generic [ref=f17e51]:
+        - button "Search" [ref=f17e58]: Search...
+        - navigation "Global Header" [ref=f17e63]:
+          - list [ref=f17e65]:
+            - listitem [ref=f17e66]:
+              - group [ref=f17e67]:
+                - button "Add favorite" [ref=f17e69] [cursor=pointer]:
+                  - generic [ref=f17e70]:
+                    - tooltip "Add favorite"
+                - button [ref=f17e78] [cursor=pointer]:
+                  - generic [ref=f17e79]:
+                    - tooltip "Favorites list"
+            - listitem [ref=f17e86]:
+              - button "Global Actions" [ref=f17e88]
+            - listitem [ref=f17e95]:
+              - button [ref=f17e97] [cursor=pointer]:
+                - generic [ref=f17e98]:
+                  - tooltip "Salesforce Help"
+            - listitem [ref=f17e105]:
+              - button [ref=f17e111] [cursor=pointer]:
+                - generic [ref=f17e112]:
+                  - tooltip "Setup"
+            - listitem [ref=f17e119]:
+              - button [ref=f17e122] [cursor=pointer]:
+                - generic [ref=f17e123]:
+                  - tooltip "Notifications"
+            - listitem [ref=f17e132]:
+              - button [ref=f17e135] [cursor=pointer]:
+                - generic [ref=f17e136]:
+                  - tooltip "View profile"
+    - generic [ref=f17e140]:
+      - generic [ref=f17e143]:
+        - generic [ref=f17e145]:
+          - navigation "App" [ref=f17e146]:
+            - button "App Launcher" [ref=f17e148] [cursor=pointer]
+          - heading "Sales" [level=1] [ref=f17e160]
+        - navigation "Global" [ref=f17e164]:
+          - list [ref=f17e165]:
+            - listitem [ref=f17e166]:
+              - link "Home" [ref=f17e167] [cursor=pointer]:
+                - /url: /lightning/page/home
+            - listitem [ref=f17e169]:
+              - link "Analytics" [ref=f17e170] [cursor=pointer]:
+                - /url: /lightning/page/analytics
+            - listitem [ref=f17e172]:
+              - link "Opportunities" [ref=f17e173] [cursor=pointer]:
+                - /url: /lightning/o/Opportunity/home
+              - button "Opportunities List" [ref=f17e178] [cursor=pointer]
+            - listitem [ref=f17e186]:
+              - link "Leads" [ref=f17e187] [cursor=pointer]:
+                - /url: /lightning/o/Lead/home
+              - button "Leads List" [ref=f17e192] [cursor=pointer]
+            - listitem [ref=f17e200]:
+              - link "Tasks" [ref=f17e201] [cursor=pointer]:
+                - /url: /lightning/o/Task/home
+              - button "Tasks List" [ref=f17e206] [cursor=pointer]
+            - listitem [ref=f17e214]:
+              - link "Files" [ref=f17e215] [cursor=pointer]:
+                - /url: /lightning/o/ContentDocument/home
+              - button "Files List" [ref=f17e220] [cursor=pointer]
+            - listitem [ref=f17e228]:
+              - link "Accounts" [ref=f17e229] [cursor=pointer]:
+                - /url: /lightning/o/Account/home
+              - button "Accounts List" [ref=f17e234] [cursor=pointer]
+            - listitem [ref=f17e242]:
+              - link "Contacts" [ref=f17e243] [cursor=pointer]:
+                - /url: /lightning/o/Contact/home
+              - button "Contacts List" [ref=f17e248] [cursor=pointer]
+            - listitem [ref=f17e256]:
+              - link "Campaigns" [ref=f17e257] [cursor=pointer]:
+                - /url: /lightning/o/Campaign/home
+              - button "Campaigns List" [ref=f17e262] [cursor=pointer]
+            - listitem [ref=f17e270]:
+              - link "Dashboards" [ref=f17e271] [cursor=pointer]:
+                - /url: /lightning/o/Dashboard/home
+              - button "Dashboards List" [ref=f17e276] [cursor=pointer]
+            - listitem [ref=f17e284]:
+              - link "Reports" [ref=f17e285] [cursor=pointer]:
+                - /url: /lightning/o/Report/home
+              - button "Reports List" [ref=f17e290] [cursor=pointer]
+            - listitem [ref=f17e298] [cursor=pointer]:
+              - link "Cases" [ref=f17e299]:
+                - /url: /lightning/o/Case/home
+              - button "Cases List" [ref=f17e304]
+            - listitem [ref=f17e312]:
+              - button "Show more navigation items" [ref=f17e314] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f17e315]: More
+            - listitem [ref=f17e323]:
+              - button "Edit nav items" [ref=f17e325] [cursor=pointer]
+      - main [ref=f17e332]:
+        - generic [ref=f17e342]:
+          - generic [ref=f17e344]:
+            - generic [ref=f17e345]:
+              - generic [ref=f17e352]:
+                - heading "Cases" [level=1] [ref=f17e356]
+                - heading "Cases Recently Viewed" [level=1] [ref=f17e359]:
+                  - generic [ref=f17e360]: Cases
+                  - text: Recently Viewed
+              - list [ref=f17e363]:
+                - listitem [ref=f17e364]:
+                  - button "New" [ref=f17e365] [cursor=pointer]
+                - listitem [ref=f17e367]:
+                  - button "Change Owner" [ref=f17e368] [cursor=pointer]
+                - listitem [ref=f17e370]:
+                  - button "Assign Label" [ref=f17e371] [cursor=pointer]
+            - generic [ref=f17e373]:
+              - paragraph [ref=f17e375]:
+                - generic [ref=f17e377]:
+                  - status "Recently Viewed" [ref=f17e378]: 5 items •
+                  - text: Updated a few seconds ago
+              - generic [ref=f17e384]:
+                - generic [ref=f17e385]: Search this list...
+                - searchbox "Search this list..." [ref=f17e387]
+              - generic [ref=f17e391]:
+                - button "List View Controls" [ref=f17e395] [cursor=pointer]
+                - button "Select list display" [ref=f17e407] [cursor=pointer]
+                - generic [ref=f17e418]:
+                  - button "Refresh" [ref=f17e421] [cursor=pointer]
+                  - button "Column sort" [ref=f17e429] [cursor=pointer]
+                  - button "Edit List" [ref=f17e437] [cursor=pointer]
+                  - group [ref=f17e443]:
+                    - generic [ref=f17e445]:
+                      - generic:
+                        - generic:
+                          - button "Charts" [disabled]
+                      - generic:
+                        - generic:
+                          - button "Filters" [disabled]
+          - generic [ref=f17e452]:
+            - generic: Navigation Mode
+            - grid "Recently Viewed" [ref=f17e457]:
+              - rowgroup:
+                - row "Row Number Choose a Row Select 5 items Case Number Subject Status Date/Time Opened Case Owner Alias Action":
+                  - columnheader "Row Number":
+                    - generic [ref=f17e460]:
+                      - generic "Row Number"
+                  - gridcell "Choose a Row Select 5 items":
+                    - generic [ref=f17e461]:
+                      - generic [ref=f17e462]: Choose a Row
+                      - generic [ref=f17e464]:
+                        - checkbox "Select 5 items" [ref=f17e465] [cursor=pointer]
+                        - generic [ref=f17e466] [cursor=pointer]: Select 5 items
+                  - columnheader "Case Number":
+                    - generic [ref=f17e470]:
+                      - 'button "Sort by: Case Number" [ref=f17e471] [cursor=pointer]':
+                        - generic [ref=f17e472]: "Sort by:"
+                        - generic "Case Number" [ref=f17e473]
+                      - generic [ref=f17e474]: "Sorted: None"
+                      - button "Show Case Number column actions" [ref=f17e476] [cursor=pointer]
+                      - slider "Case Number column width" [ref=f17e482]: "202"
+                  - columnheader "Subject":
+                    - generic [ref=f17e486]:
+                      - 'button "Sort by: Subject" [ref=f17e487] [cursor=pointer]':
+                        - generic [ref=f17e488]: "Sort by:"
+                        - generic "Subject" [ref=f17e489]
+                      - generic [ref=f17e490]: "Sorted: None"
+                      - button "Show Subject column actions" [ref=f17e492] [cursor=pointer]
+                      - slider "Subject column width" [ref=f17e498]: "457"
+                  - columnheader "Status":
+                    - generic [ref=f17e502]:
+                      - 'button "Sort by: Status" [ref=f17e503] [cursor=pointer]':
+                        - generic [ref=f17e504]: "Sort by:"
+                        - generic "Status" [ref=f17e505]
+                      - generic [ref=f17e506]: "Sorted: None"
+                      - button "Show Status column actions" [ref=f17e508] [cursor=pointer]
+                      - slider "Status column width" [ref=f17e514]: "188"
+                  - columnheader "Date/Time Opened":
+                    - generic [ref=f17e518]:
+                      - 'button "Sort by: Date/Time Opened" [ref=f17e519] [cursor=pointer]':
+                        - generic [ref=f17e520]: "Sort by:"
+                        - generic "Date/Time Opened" [ref=f17e521]
+                      - generic [ref=f17e522]: "Sorted: None"
+                      - button "Show Date/Time Opened column actions" [ref=f17e524] [cursor=pointer]
+                      - slider "Date/Time Opened column width" [ref=f17e530]: "365"
+                  - columnheader "Case Owner Alias":
+                    - generic [ref=f17e534]:
+                      - 'button "Sort by: Case Owner Alias" [ref=f17e535] [cursor=pointer]':
+                        - generic [ref=f17e536]: "Sort by:"
+                        - generic "Case Owner Alias" [ref=f17e537]
+                      - generic [ref=f17e538]: "Sorted: None"
+                      - button "Show Case Owner Alias column actions" [ref=f17e540] [cursor=pointer]
+                      - slider "Case Owner Alias column width" [ref=f17e546]: "151"
+                  - columnheader "Action":
+                    - generic [ref=f17e551]:
+                      - generic "Action"
+              - rowgroup [ref=f17e552]:
+                - row [ref=f17e553]:
+                  - gridcell [ref=f17e554]
+                  - gridcell "Select Item 1 Choose a Row" [ref=f17e558]:
+                    - generic [ref=f17e559]:
+                      - checkbox "Select Item 1 Choose a Row" [ref=f17e560] [cursor=pointer]
+                      - generic [ref=f17e561] [cursor=pointer]: Select Item 1
+                  - rowheader "00001016" [ref=f17e564]:
+                    - link "00001016" [ref=f17e571] [cursor=pointer]:
+                      - /url: /lightning/r/500QL00000z0WspYAE/view
+                  - gridcell [ref=f17e573]:
+                    - generic [ref=f17e583]:
+                      - link "P11 DEMO Native History" [ref=f17e584] [cursor=pointer]:
+                        - /url: /lightning/r/500QL00000z0WspYAE/view
+                      - button "Preview" [ref=f17e590] [cursor=pointer]
+                  - gridcell "Working" [ref=f17e596]
+                  - gridcell "12/5/2026, 8:38 AM" [ref=f17e601]
+                  - gridcell [ref=f17e606]:
+                    - link "UUser" [ref=f17e612] [cursor=pointer]:
+                      - /url: /lightning/r/005QL00000yjfcjYAA/view
+                  - gridcell [ref=f17e614]:
+                    - button "Show Actions" [ref=f17e620] [cursor=pointer]
+                - row [ref=f17e626]:
+                  - gridcell [ref=f17e627]
+                  - gridcell "Select Item 2" [ref=f17e631]:
+                    - generic [ref=f17e632]:
+                      - checkbox "Select Item 2" [ref=f17e633] [cursor=pointer]
+                      - generic [ref=f17e634] [cursor=pointer]: Select Item 2
+                  - rowheader "00001017" [ref=f17e637]:
+                    - link "00001017" [ref=f17e644] [cursor=pointer]:
+                      - /url: /lightning/r/500QL00000z0WsqYAE/view
+                  - gridcell [ref=f17e646]:
+                    - generic [ref=f17e656]:
+                      - link "P11 DEMO Native Version" [ref=f17e657] [cursor=pointer]:
+                        - /url: /lightning/r/500QL00000z0WsqYAE/view
+                      - button "Preview" [ref=f17e663] [cursor=pointer]
+                  - gridcell "Working" [ref=f17e669]
+                  - gridcell "12/5/2026, 8:38 AM" [ref=f17e674]
+                  - gridcell [ref=f17e679]:
+                    - link "UUser" [ref=f17e685] [cursor=pointer]:
+                      - /url: /lightning/r/005QL00000yjfcjYAA/view
+                  - gridcell [ref=f17e687]:
+                    - button "Show Actions" [ref=f17e693] [cursor=pointer]
+                - row [ref=f17e699]:
+                  - gridcell [ref=f17e700]
+                  - gridcell "Select Item 3" [ref=f17e704]:
+                    - generic [ref=f17e705]:
+                      - checkbox "Select Item 3" [ref=f17e706] [cursor=pointer]
+                      - generic [ref=f17e707] [cursor=pointer]: Select Item 3
+                  - rowheader "00001018" [ref=f17e710]:
+                    - link "00001018" [ref=f17e717] [cursor=pointer]:
+                      - /url: /lightning/r/500QL00000z0WsrYAE/view
+                  - gridcell [ref=f17e719]:
+                    - generic [ref=f17e729]:
+                      - link "P11 DEMO Native Atomic" [ref=f17e730] [cursor=pointer]:
+                        - /url: /lightning/r/500QL00000z0WsrYAE/view
+                      - button "Preview" [ref=f17e736] [cursor=pointer]
+                  - gridcell "New" [ref=f17e742]
+                  - gridcell "12/5/2026, 8:38 AM" [ref=f17e747]
+                  - gridcell [ref=f17e752]:
+                    - link "UUser" [ref=f17e758] [cursor=pointer]:
+                      - /url: /lightning/r/005QL00000yjfcjYAA/view
+                  - gridcell [ref=f17e760]:
+                    - button "Show Actions" [ref=f17e766] [cursor=pointer]
+                - row [ref=f17e772]:
+                  - gridcell [ref=f17e773]
+                  - gridcell "Select Item 4" [ref=f17e777]:
+                    - generic [ref=f17e778]:
+                      - checkbox "Select Item 4" [ref=f17e779] [cursor=pointer]
+                      - generic [ref=f17e780] [cursor=pointer]: Select Item 4
+                  - rowheader "00001015" [ref=f17e783]:
+                    - link "00001015" [ref=f17e790] [cursor=pointer]:
+                      - /url: /lightning/r/500QL00000z0WsoYAE/view
+                  - gridcell [ref=f17e792]:
+                    - generic [ref=f17e802]:
+                      - link "P11 DEMO Native Pause" [ref=f17e803] [cursor=pointer]:
+                        - /url: /lightning/r/500QL00000z0WsoYAE/view
+                      - button "Preview" [ref=f17e809] [cursor=pointer]
+                  - gridcell "New" [ref=f17e815]
+                  - gridcell "12/5/2026, 8:38 AM" [ref=f17e820]
+                  - gridcell [ref=f17e825]:
+                    - link "UUser" [ref=f17e831] [cursor=pointer]:
+                      - /url: /lightning/r/005QL00000yjfcjYAA/view
+                  - gridcell [ref=f17e833]:
+                    - button "Show Actions" [ref=f17e839] [cursor=pointer]
+                - row [ref=f17e845]:
+                  - gridcell [ref=f17e846]
+                  - gridcell "Select Item 5" [ref=f17e850]:
+                    - generic [ref=f17e851]:
+                      - checkbox "Select Item 5" [ref=f17e852] [cursor=pointer]
+                      - generic [ref=f17e853] [cursor=pointer]: Select Item 5
+                  - rowheader "00001014" [ref=f17e856]:
+                    - link "00001014" [ref=f17e863] [cursor=pointer]:
+                      - /url: /lightning/r/500QL00000z0WsnYAE/view
+                  - gridcell [ref=f17e865]:
+                    - generic [ref=f17e875]:
+                      - link "P11 DEMO Native Boundary" [ref=f17e876] [cursor=pointer]:
+                        - /url: /lightning/r/500QL00000z0WsnYAE/view
+                      - button "Preview" [ref=f17e882] [cursor=pointer]
+                  - gridcell "New" [ref=f17e888]
+                  - gridcell "12/5/2026, 8:38 AM" [ref=f17e893]
+                  - gridcell [ref=f17e898]:
+                    - link "UUser" [ref=f17e904] [cursor=pointer]:
+                      - /url: /lightning/r/005QL00000yjfcjYAA/view
+                  - gridcell [ref=f17e906]:
+                    - button "Show Actions" [ref=f17e912] [cursor=pointer]
+    - generic:
+      - contentinfo "Utility Bar":
+        - list [ref=f17e921]:
+          - listitem [ref=f17e922]:
+            - button "To Do List" [ref=f17e925] [cursor=pointer]
+  - generic:
+    - status
+  - status [ref=f17e934]
+  - alert [ref=f17e935]

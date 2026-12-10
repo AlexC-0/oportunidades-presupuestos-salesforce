@@ -1,0 +1,268 @@
+- generic [active]:
+  - generic:
+    - generic [ref=f3e2]:
+      - generic [ref=f3e3]:
+        - link [ref=f3e4] [cursor=pointer]:
+          - /url: javascript:void(0);
+          - text: Skip to Navigation
+        - link [ref=f3e5] [cursor=pointer]:
+          - /url: javascript:void(0);
+          - text: Skip to Main Content
+        - generic [ref=f3e9]:
+          - generic [ref=f3e13]:
+            - button [ref=f3e17] [cursor=pointer]:
+              - generic [ref=f3e24]: Menu
+            - generic [ref=f3e25]: Scratch Org
+          - button [ref=f3e45] [cursor=pointer]:
+            - generic [ref=f3e50]: Sandbox options
+        - generic [ref=f3e51]:
+          - button [ref=f3e58]: Search...
+          - navigation [ref=f3e63]:
+            - list [ref=f3e65]:
+              - listitem [ref=f3e66]:
+                - group [ref=f3e67]:
+                  - button [ref=f3e69] [cursor=pointer]
+                  - button [ref=f3e78] [cursor=pointer]
+              - listitem [ref=f3e86]:
+                - button [disabled] [ref=f3e88]
+              - listitem [ref=f3e95]:
+                - button [ref=f3e97] [cursor=pointer]
+              - listitem [ref=f3e105]:
+                - button [ref=f3e111] [cursor=pointer]
+              - listitem [ref=f3e119]:
+                - button [ref=f3e122] [cursor=pointer]
+              - listitem [ref=f3e132]:
+                - button [ref=f3e135] [cursor=pointer]
+      - generic [ref=f3e140]:
+        - generic [ref=f3e143]:
+          - generic [ref=f3e145]:
+            - navigation [ref=f3e146]:
+              - button [ref=f3e148] [cursor=pointer]:
+                - generic [ref=f3e149]: App Launcher
+            - heading [level=1] [ref=f3e160]:
+              - generic [ref=f3e161]: Sales
+          - navigation [ref=f3e164]:
+            - list [ref=f3e165]:
+              - listitem [ref=f3e166] [cursor=pointer]:
+                - link [ref=f3e167]:
+                  - /url: /lightning/page/home
+                  - generic [ref=f3e168]: Home
+              - listitem [ref=f3e169]:
+                - link [ref=f3e170] [cursor=pointer]:
+                  - /url: /lightning/page/analytics
+                  - generic [ref=f3e171]: Analytics
+              - listitem [ref=f3e172]:
+                - link [ref=f3e173] [cursor=pointer]:
+                  - /url: /lightning/o/Opportunity/home
+                  - generic [ref=f3e174]: Opportunities
+                - button [ref=f3e178] [cursor=pointer]:
+                  - generic [ref=f3e185]: Opportunities List
+              - listitem [ref=f3e186]:
+                - link [ref=f3e187] [cursor=pointer]:
+                  - /url: /lightning/o/Lead/home
+                  - generic [ref=f3e188]: Leads
+                - button [ref=f3e192] [cursor=pointer]:
+                  - generic [ref=f3e199]: Leads List
+              - listitem [ref=f3e200]:
+                - link [ref=f3e201] [cursor=pointer]:
+                  - /url: /lightning/o/Task/home
+                  - generic [ref=f3e202]: Tasks
+                - button [ref=f3e206] [cursor=pointer]:
+                  - generic [ref=f3e213]: Tasks List
+              - listitem [ref=f3e214]:
+                - link [ref=f3e215] [cursor=pointer]:
+                  - /url: /lightning/o/ContentDocument/home
+                  - generic [ref=f3e216]: Files
+                - button [ref=f3e220] [cursor=pointer]:
+                  - generic [ref=f3e227]: Files List
+              - listitem [ref=f3e228]:
+                - link [ref=f3e229] [cursor=pointer]:
+                  - /url: /lightning/o/Account/home
+                  - generic [ref=f3e230]: Accounts
+                - button [ref=f3e234] [cursor=pointer]:
+                  - generic [ref=f3e241]: Accounts List
+              - listitem [ref=f3e242]:
+                - link [ref=f3e243] [cursor=pointer]:
+                  - /url: /lightning/o/Contact/home
+                  - generic [ref=f3e244]: Contacts
+                - button [ref=f3e248] [cursor=pointer]:
+                  - generic [ref=f3e255]: Contacts List
+              - listitem [ref=f3e256]:
+                - link [ref=f3e257] [cursor=pointer]:
+                  - /url: /lightning/o/Campaign/home
+                  - generic [ref=f3e258]: Campaigns
+                - button [ref=f3e262] [cursor=pointer]:
+                  - generic [ref=f3e269]: Campaigns List
+              - listitem [ref=f3e270]:
+                - link [ref=f3e271] [cursor=pointer]:
+                  - /url: /lightning/o/Dashboard/home
+                  - generic [ref=f3e272]: Dashboards
+                - button [ref=f3e276] [cursor=pointer]:
+                  - generic [ref=f3e283]: Dashboards List
+              - listitem [ref=f3e284]:
+                - link [ref=f3e285] [cursor=pointer]:
+                  - /url: /lightning/o/Report/home
+                  - generic [ref=f3e286]: Reports
+                - button [ref=f3e290] [cursor=pointer]:
+                  - generic [ref=f3e297]: Reports List
+              - listitem [ref=f3e298]:
+                - link [ref=f3e299] [cursor=pointer]:
+                  - /url: /lightning/page/chatter
+                  - generic [ref=f3e300]: Chatter
+              - listitem [ref=f3e301]:
+                - button [ref=f3e303] [cursor=pointer]:
+                  - generic [aria-hidden] [ref=f3e304]: More
+                  - generic [ref=f3e311]: Show more navigation items
+              - listitem [ref=f3e312]:
+                - button [ref=f3e314] [cursor=pointer]:
+                  - generic [ref=f3e319]: Edit nav items
+        - main [ref=f3e321]:
+          - generic [ref=f3e329]:
+            - heading [level=1] [ref=f3e330]: Home
+            - article [ref=f3e332]:
+              - heading [level=1] [ref=f3e333]: Seller HomeGood evening, User. Let's get selling!
+            - generic [ref=f3e334]:
+              - article [ref=f3e337]:
+                - heading [level=2] [ref=f3e341]: Close Deals
+                - generic [ref=f3e342]:
+                  - generic [ref=f3e343]: Opportunities owned by me and closing this quarter
+                  - generic [ref=f3e344]:
+                    - generic [ref=f3e347]:
+                      - generic [ref=f3e348]: Donut chart with accompanying data table, Total Pipeline
+                      - generic [ref=f3e352]:
+                        - generic [ref=f3e353]: $0
+                        - generic [ref=f3e354]: Total Pipeline
+                    - generic [ref=f3e356]:
+                      - generic [ref=f3e357]: $0 Open
+                      - generic [ref=f3e363]: $0 Won
+                      - generic [ref=f3e369]: $0 Lost
+                - button [ref=f3e376] [cursor=pointer]: View Opportunities
+              - article [ref=f3e379]:
+                - heading [level=2] [ref=f3e383]: Plan My Accounts
+                - generic [ref=f3e384]:
+                  - generic [ref=f3e385]: Accounts owned by me
+                  - generic [ref=f3e386]:
+                    - generic [ref=f3e389]:
+                      - generic [ref=f3e390]: Donut chart with accompanying data table, Accounts
+                      - generic [ref=f3e394]:
+                        - generic [ref=f3e395]: "0"
+                        - generic [ref=f3e396]: Accounts
+                    - generic [ref=f3e398]:
+                      - generic [ref=f3e399]: 0 Upcoming Activity
+                      - generic [ref=f3e405]: 0 Past Activity
+                      - generic [ref=f3e411]: 0 No Activity
+                - button [ref=f3e418] [cursor=pointer]: View Accounts
+              - article [ref=f3e421]:
+                - heading [level=2] [ref=f3e425]: Grow Relationships
+                - generic [ref=f3e426]:
+                  - generic [ref=f3e427]: Contacts owned by me and created in the last 90 days
+                  - generic [ref=f3e428]:
+                    - generic [ref=f3e431]:
+                      - generic [ref=f3e432]: Donut chart with accompanying data table, Contacts
+                      - generic [ref=f3e436]:
+                        - generic [ref=f3e437]: "0"
+                        - generic [ref=f3e438]: Contacts
+                    - generic [ref=f3e440]:
+                      - generic [ref=f3e441]: 0 Upcoming Activity
+                      - generic [ref=f3e447]: 0 Past Activity
+                      - generic [ref=f3e453]: 0 No Activity
+                - button [ref=f3e460] [cursor=pointer]: View Contacts
+              - article [ref=f3e463]:
+                - heading [level=2] [ref=f3e467]: Build Pipeline
+                - generic [ref=f3e468]:
+                  - generic [ref=f3e469]: Leads owned by me and created in the last 30 days
+                  - generic [ref=f3e470]:
+                    - generic [ref=f3e473]:
+                      - generic [ref=f3e474]: Donut chart with accompanying data table, Leads
+                      - generic [ref=f3e478]:
+                        - generic [ref=f3e479]: "0"
+                        - generic [ref=f3e480]: Leads
+                    - generic [ref=f3e482]:
+                      - generic [ref=f3e483]: 0 Upcoming Activity
+                      - generic [ref=f3e489]: 0 Past Activity
+                      - generic [ref=f3e495]: 0 No Activity
+                - button [ref=f3e502] [cursor=pointer]: View Leads
+              - generic [ref=f3e505]:
+                - article [ref=f3e508]:
+                  - generic [ref=f3e511]:
+                    - heading [level=2] [ref=f3e512]:
+                      - generic [ref=f3e513]: My Goals
+                    - button [ref=f3e515] [cursor=pointer]
+                  - generic [ref=f3e520]:
+                    - generic [ref=f3e521]: Set personal weekly or monthly goals for emails, calls, and meetings.
+                    - button [ref=f3e523] [cursor=pointer]: Set goals
+                - article [ref=f3e526]:
+                  - heading [level=2] [ref=f3e530]:
+                    - generic [ref=f3e531]: Set Goals
+                  - generic [ref=f3e532]:
+                    - generic [ref=f3e533]:
+                      - generic [ref=f3e534]: Forecast Commit
+                      - generic [ref=f3e535]: If your Salesforce admin has added a quota, you see your progress against that quota compared to your commit, including adjustments.
+                    - generic [ref=f3e536]:
+                      - generic [ref=f3e540]:
+                        - generic [ref=f3e541]: Meetings
+                        - spinbutton [disabled] [ref=f3e543]
+                      - generic [ref=f3e547]:
+                        - generic [ref=f3e548]: Calls
+                        - spinbutton [disabled] [ref=f3e550]
+                      - generic [ref=f3e554]:
+                        - generic [ref=f3e555]: Emails
+                        - spinbutton [disabled] [ref=f3e557]
+                      - generic [ref=f3e560]:
+                        - generic [ref=f3e561]: Time Frame
+                        - combobox [disabled] [ref=f3e567]:
+                          - generic [ref=f3e568]: Monthly
+                    - generic [ref=f3e575]:
+                      - generic:
+                        - button [disabled]: Cancel
+                      - generic:
+                        - button [disabled]: Save
+              - article [ref=f3e578]:
+                - heading [level=2] [ref=f3e582]:
+                  - generic [ref=f3e583]: Today's Events
+                - generic [ref=f3e584]: Looks like you're free and clear the rest of the day.
+                - button [ref=f3e591] [cursor=pointer]: View Calendar
+              - article [ref=f3e594]:
+                - generic [ref=f3e595]:
+                  - heading [level=2] [ref=f3e598]:
+                    - generic [ref=f3e599]: Today’s Tasks
+                  - button [ref=f3e602] [cursor=pointer]:
+                    - generic [ref=f3e607]: Select a view of your tasks
+                - generic [ref=f3e608]: Nothing due today. Be a go-getter, and check back soon.
+                - button [ref=f3e615] [cursor=pointer]: View All
+              - article [ref=f3e618]:
+                - heading [level=2] [ref=f3e622]:
+                  - generic [ref=f3e623]: Recent Records
+                - list [ref=f3e625]:
+                  - listitem [ref=f3e626]:
+                    - link [ref=f3e634] [cursor=pointer]:
+                      - /url: /lightning/r/005QL00000yjfcjYAA/view
+                      - text: User User
+              - article [ref=f3e637]:
+                - heading [level=2] [ref=f3e641]: Salesblazer
+                - generic [ref=f3e642]:
+                  - heading [level=3] [ref=f3e643]:
+                    - link [ref=f3e646] [cursor=pointer]:
+                      - /url: /HelpAndTrainingDoor?version=2&resource=https%3A%2F%2Fwww.salesforce.com%2Fblog%2Fsales%2Flead-qualification-ai%2F
+                      - generic [ref=f3e648]:
+                        - text: "AI Lead Qualification: A Complete Guide to How It Works"
+                        - generic [ref=f3e649]: (Link opens in new window)
+                  - generic [ref=f3e656]: Learn how to use AI to prioritize the hottest sales leads before they go cold.
+                  - paragraph [ref=f3e657]: 19 minute read
+                - button [ref=f3e659] [cursor=pointer]:
+                  - text: Join the Community
+                  - generic [ref=f3e660]: (Link opens in new window)
+      - list [ref=f3e669]:
+        - listitem [ref=f3e670]:
+          - button [ref=f3e673] [cursor=pointer]:
+            - generic [ref=f3e680]: To Do List
+    - dialog "Page doesn't exist" [ref=f3e683]:
+      - generic [ref=f3e684]:
+        - generic [ref=f3e685]:
+          - heading "Page doesn't exist" [level=1] [ref=f3e686]
+          - button "Cancel and close" [ref=f3e687] [cursor=pointer]
+        - generic [ref=f3e693]:
+          - generic [ref=f3e694]: Enter a valid URL and try again
+          - status [ref=f3e695]
+  - generic:
+    - status

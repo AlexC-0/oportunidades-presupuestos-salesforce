@@ -1,0 +1,299 @@
+- generic:
+  - generic [ref=f18e2]:
+    - generic [ref=f18e3]:
+      - link "Skip to Navigation" [ref=f18e4] [cursor=pointer]:
+        - /url: javascript:void(0);
+      - link "Skip to Main Content" [ref=f18e5] [cursor=pointer]:
+        - /url: javascript:void(0);
+      - generic [ref=f18e9]:
+        - generic [ref=f18e13]:
+          - button "Toggle Panel" [ref=f18e17] [cursor=pointer]:
+            - generic [ref=f18e24]: Menu
+          - generic [ref=f18e25]: Scratch Org
+        - button "Sandbox options" [ref=f18e45] [cursor=pointer]
+      - generic [ref=f18e51]:
+        - generic [ref=f18e59]:
+          - combobox "Search Setup" [ref=f18e60]
+          - generic: Search Setup
+        - navigation "Global Header" [ref=f18e62]:
+          - list [ref=f18e64]:
+            - listitem [ref=f18e65]:
+              - group [ref=f18e66]:
+                - button "This item doesn't support favorites" [ref=f18e68] [cursor=pointer]:
+                  - generic [ref=f18e69]:
+                    - tooltip "This item doesn't support favorites"
+                - button "Favorites list" [disabled] [ref=f18e77]:
+                  - generic:
+                    - tooltip "Favorites list"
+            - listitem [ref=f18e78]:
+              - button "Global Actions" [ref=f18e80]
+            - listitem [ref=f18e87]:
+              - button [ref=f18e89] [cursor=pointer]:
+                - generic [ref=f18e90]:
+                  - tooltip "Salesforce Help"
+            - listitem [ref=f18e97]:
+              - button [ref=f18e103] [cursor=pointer]:
+                - generic [ref=f18e104]:
+                  - tooltip "Setup"
+            - listitem [ref=f18e111]:
+              - button [ref=f18e114] [cursor=pointer]:
+                - generic [ref=f18e115]:
+                  - tooltip "Notifications"
+            - listitem [ref=f18e124]:
+              - button [ref=f18e127] [cursor=pointer]:
+                - generic [ref=f18e128]:
+                  - tooltip "View profile"
+    - generic [ref=f18e130]:
+      - generic:
+        - generic [ref=f18e131]:
+          - generic [ref=f18e134]:
+            - navigation "App" [ref=f18e135]:
+              - button "App Launcher" [ref=f18e137] [cursor=pointer]
+            - generic "Setup" [ref=f18e150]
+          - navigation "Workspaces" [ref=f18e152]:
+            - tablist "Workspace tabs for Setup" [ref=f18e153]:
+              - generic [ref=f18e155]: Press Spacebar to reorder tabs.
+              - tab "Home" [selected] [ref=f18e156] [cursor=pointer]
+              - status [ref=f18e158] [cursor=pointer]
+              - tab "Object Manager" [ref=f18e159] [cursor=pointer]
+              - button "Object Manager List" [ref=f18e165] [cursor=pointer]
+              - status [ref=f18e173]
+        - generic [ref=f18e175]:
+          - generic [ref=f18e177]:
+            - generic [ref=f18e182]:
+              - generic [ref=f18e183]:
+                - generic: Quick Find
+                - searchbox "Quick Find" [ref=f18e192]
+              - tree "Setup Tree" [ref=f18e193]:
+                - treeitem "Setup Home" [level=1] [ref=f18e194]:
+                  - generic "Setup Home" [ref=f18e195]:
+                    - link "Setup Home" [ref=f18e196] [cursor=pointer]:
+                      - /url: /lightning/setup/SetupOneHome/home
+                - treeitem "Salesforce Foundations" [level=1] [ref=f18e197]:
+                  - generic "Salesforce Foundations" [ref=f18e198]:
+                    - link "Salesforce Foundations" [ref=f18e199] [cursor=pointer]:
+                      - /url: /lightning/setup/C360ProvisioningSetup/home
+                - treeitem "Salesforce Go" [level=1] [ref=f18e200]:
+                  - generic "Salesforce Go" [ref=f18e201]:
+                    - link "Salesforce Go" [ref=f18e202] [cursor=pointer]:
+                      - /url: /lightning/setup/SalesforceGo/home
+                - treeitem "Hyperforce Assistant" [level=1] [ref=f18e203]:
+                  - generic "Hyperforce Assistant" [ref=f18e204]:
+                    - link "Hyperforce Assistant" [ref=f18e205] [cursor=pointer]:
+                      - /url: /lightning/setup/HyperforceAssistant/home
+                - treeitem "Release Updates" [level=1] [ref=f18e206]:
+                  - generic "Release Updates" [ref=f18e207]:
+                    - link "Release Updates" [ref=f18e208] [cursor=pointer]:
+                      - /url: /lightning/setup/ReleaseUpdates/home
+                - treeitem "Salesforce Mobile App" [level=1] [ref=f18e209]:
+                  - generic "Salesforce Mobile App" [ref=f18e210]:
+                    - link "Salesforce Mobile App" [ref=f18e211] [cursor=pointer]:
+                      - /url: /lightning/setup/SalesforceMobileAppQuickStart/home
+                - treeitem "AgentExchange Offers" [level=1] [ref=f18e212]:
+                  - generic "AgentExchange Offers" [ref=f18e213]:
+                    - link "AgentExchange Offers" [ref=f18e214] [cursor=pointer]:
+                      - /url: /lightning/setup/IsvTmOffersMarketplace/home
+                - treeitem "Sales Cloud Everywhere" [level=1] [ref=f18e215]:
+                  - generic "Sales Cloud Everywhere" [ref=f18e216]:
+                    - link "Sales Cloud Everywhere" [ref=f18e217] [cursor=pointer]:
+                      - /url: /lightning/setup/SalesCloudEverywhereSettings/home
+                - treeitem "Administration" [level=1] [ref=f18e218]:
+                  - heading "Administration" [level=4] [ref=f18e219]
+                - treeitem "Users" [expanded] [level=1] [ref=f18e220]:
+                  - generic "Users" [ref=f18e221]:
+                    - button "Collapse" [ref=f18e222] [cursor=pointer]
+                    - link "Users" [ref=f18e228] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                  - group [ref=f18e229]:
+                    - treeitem "Analytics Groups" [level=2] [ref=f18e230]:
+                      - generic "Analytics Groups" [ref=f18e231]:
+                        - link "Analytics Groups" [ref=f18e232] [cursor=pointer]:
+                          - /url: /lightning/setup/DataAnalyticsGroups/home
+                    - treeitem "Permission Set Groups" [level=2] [ref=f18e233]:
+                      - generic "Permission Set Groups" [ref=f18e234]:
+                        - link "Permission Set Groups" [ref=f18e235] [cursor=pointer]:
+                          - /url: /lightning/setup/PermSetGroups/home
+                    - treeitem "Permission Sets" [level=2] [ref=f18e236]:
+                      - generic "Permission Sets" [ref=f18e237]:
+                        - link "Permission Sets" [ref=f18e238] [cursor=pointer]:
+                          - /url: /lightning/setup/PermSets/home
+                    - treeitem "Profiles" [level=2] [ref=f18e239]:
+                      - generic "Profiles" [ref=f18e240]:
+                        - link "Profiles" [ref=f18e241] [cursor=pointer]:
+                          - /url: /lightning/setup/EnhancedProfiles/home
+                    - treeitem "Public Groups" [level=2] [ref=f18e242]:
+                      - generic "Public Groups" [ref=f18e243]:
+                        - link "Public Groups" [ref=f18e244] [cursor=pointer]:
+                          - /url: /lightning/setup/PublicGroups/home
+                    - treeitem "Queues" [level=2] [ref=f18e245]:
+                      - generic "Queues" [ref=f18e246]:
+                        - link "Queues" [ref=f18e247] [cursor=pointer]:
+                          - /url: /lightning/setup/Queues/home
+                    - treeitem "Roles" [level=2] [ref=f18e248]:
+                      - generic "Roles" [ref=f18e249]:
+                        - link "Roles" [ref=f18e250] [cursor=pointer]:
+                          - /url: /lightning/setup/Roles/home
+                    - treeitem "User Management Settings" [level=2] [ref=f18e251]:
+                      - generic "User Management Settings" [ref=f18e252]:
+                        - link "User Management Settings" [ref=f18e253] [cursor=pointer]:
+                          - /url: /lightning/setup/UserManagementSettings/home
+                    - treeitem "Users" [level=2] [selected] [ref=f18e254]:
+                      - generic "Users" [ref=f18e255]:
+                        - link "Users" [ref=f18e256] [cursor=pointer]:
+                          - /url: /lightning/setup/ManageUsers/home
+                - treeitem "Data" [level=1] [ref=f18e257]:
+                  - generic "Data" [ref=f18e258]:
+                    - button "Expand" [ref=f18e259] [cursor=pointer]
+                    - link "Data" [ref=f18e265] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Email" [level=1] [ref=f18e266]:
+                  - generic "Email" [ref=f18e267]:
+                    - button "Expand" [ref=f18e268] [cursor=pointer]
+                    - link "Email" [ref=f18e274] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Platform Tools" [level=1] [ref=f18e275]:
+                  - heading "Platform Tools" [level=4] [ref=f18e276]
+                - treeitem "Apps" [level=1] [ref=f18e277]:
+                  - generic "Apps" [ref=f18e278]:
+                    - button "Expand" [ref=f18e279] [cursor=pointer]
+                    - link "Apps" [ref=f18e285] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Feature Settings" [level=1] [ref=f18e286]:
+                  - generic "Feature Settings" [ref=f18e287]:
+                    - button "Expand" [ref=f18e288] [cursor=pointer]
+                    - link "Feature Settings" [ref=f18e294] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Slack" [level=1] [ref=f18e295]:
+                  - generic "Slack" [ref=f18e296]:
+                    - button "Expand" [ref=f18e297] [cursor=pointer]
+                    - link "Slack" [ref=f18e303] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Data Cloud" [level=1] [ref=f18e304]:
+                  - generic "Data Cloud" [ref=f18e305]:
+                    - button "Expand" [ref=f18e306] [cursor=pointer]
+                    - link "Data Cloud" [ref=f18e312] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Heroku" [level=1] [ref=f18e313]:
+                  - generic "Heroku" [ref=f18e314]:
+                    - button "Expand" [ref=f18e315] [cursor=pointer]
+                    - link "Heroku" [ref=f18e321] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "MuleSoft" [level=1] [ref=f18e322]:
+                  - generic "MuleSoft" [ref=f18e323]:
+                    - button "Expand" [ref=f18e324] [cursor=pointer]
+                    - link "MuleSoft" [ref=f18e330] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Einstein" [level=1] [ref=f18e331]:
+                  - generic "Einstein" [ref=f18e332]:
+                    - button "Expand" [ref=f18e333] [cursor=pointer]
+                    - link "Einstein" [ref=f18e339] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Objects and Fields" [level=1] [ref=f18e340]:
+                  - generic "Objects and Fields" [ref=f18e341]:
+                    - button "Expand" [ref=f18e342] [cursor=pointer]
+                    - link "Objects and Fields" [ref=f18e348] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Events" [level=1] [ref=f18e349]:
+                  - generic "Events" [ref=f18e350]:
+                    - button "Expand" [ref=f18e351] [cursor=pointer]
+                    - link "Events" [ref=f18e357] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Process Automation" [level=1] [ref=f18e358]:
+                  - generic "Process Automation" [ref=f18e359]:
+                    - button "Expand" [ref=f18e360] [cursor=pointer]
+                    - link "Process Automation" [ref=f18e366] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "User Interface" [level=1] [ref=f18e367]:
+                  - generic "User Interface" [ref=f18e368]:
+                    - button "Expand" [ref=f18e369] [cursor=pointer]
+                    - link "User Interface" [ref=f18e375] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Custom Code" [level=1] [ref=f18e376]:
+                  - generic "Custom Code" [ref=f18e377]:
+                    - button "Expand" [ref=f18e378] [cursor=pointer]
+                    - link "Custom Code" [ref=f18e384] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Development" [level=1] [ref=f18e385]:
+                  - generic "Development" [ref=f18e386]:
+                    - button "Expand" [ref=f18e387] [cursor=pointer]
+                    - link "Development" [ref=f18e393] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Scale" [level=1] [ref=f18e394]:
+                  - generic "Scale" [ref=f18e395]:
+                    - button "Expand" [ref=f18e396] [cursor=pointer]
+                    - link "Scale" [ref=f18e402] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Environments" [level=1] [ref=f18e403]:
+                  - generic "Environments" [ref=f18e404]:
+                    - button "Expand" [ref=f18e405] [cursor=pointer]
+                    - link "Environments" [ref=f18e411] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "User Engagement" [level=1] [ref=f18e412]:
+                  - generic "User Engagement" [ref=f18e413]:
+                    - button "Expand" [ref=f18e414] [cursor=pointer]
+                    - link "User Engagement" [ref=f18e420] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Integrations" [level=1] [ref=f18e421]:
+                  - generic "Integrations" [ref=f18e422]:
+                    - button "Expand" [ref=f18e423] [cursor=pointer]
+                    - link "Integrations" [ref=f18e429] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Notification Builder" [level=1] [ref=f18e430]:
+                  - generic "Notification Builder" [ref=f18e431]:
+                    - button "Expand" [ref=f18e432] [cursor=pointer]
+                    - link "Notification Builder" [ref=f18e438] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Offline" [level=1] [ref=f18e439]:
+                  - generic "Offline" [ref=f18e440]:
+                    - button "Expand" [ref=f18e441] [cursor=pointer]
+                    - link "Offline" [ref=f18e447] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Go Accelerate" [level=1] [ref=f18e448]:
+                  - generic "Go Accelerate" [ref=f18e449]:
+                    - button "Expand" [ref=f18e450] [cursor=pointer]
+                    - link "Go Accelerate" [ref=f18e456] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Settings" [level=1] [ref=f18e457]:
+                  - heading "Settings" [level=4] [ref=f18e458]
+                - treeitem "Company Settings" [level=1] [ref=f18e459]:
+                  - generic "Company Settings" [ref=f18e460]:
+                    - button "Expand" [ref=f18e461] [cursor=pointer]
+                    - link "Company Settings" [ref=f18e467] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Salesforce Release Manager" [level=1] [ref=f18e468]:
+                  - generic "Salesforce Release Manager" [ref=f18e469]:
+                    - button "Expand" [ref=f18e470] [cursor=pointer]
+                    - link "Salesforce Release Manager" [ref=f18e476] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Data Classification" [level=1] [ref=f18e477]:
+                  - generic "Data Classification" [ref=f18e478]:
+                    - button "Expand" [ref=f18e479] [cursor=pointer]
+                    - link "Data Classification" [ref=f18e485] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Privacy Center" [level=1] [ref=f18e486]:
+                  - generic "Privacy Center" [ref=f18e487]:
+                    - button "Expand" [ref=f18e488] [cursor=pointer]
+                    - link "Privacy Center" [ref=f18e494] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Identity" [level=1] [ref=f18e495]:
+                  - generic "Identity" [ref=f18e496]:
+                    - button "Expand" [ref=f18e497] [cursor=pointer]
+                    - link "Identity" [ref=f18e503] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Security" [level=1] [ref=f18e504]:
+                  - generic "Security" [ref=f18e505]:
+                    - button "Expand" [ref=f18e506] [cursor=pointer]
+                    - link "Security" [ref=f18e512] [cursor=pointer]:
+                      - /url: javascript:void(0)
+            - button "Setup Navigation" [expanded] [ref=f18e514] [cursor=pointer]
+          - main [ref=f18e520]:
+            - tabpanel [ref=f18e521]:
+              - tabpanel [ref=f18e524]:
+                - generic [ref=f18e529]:
+                  - generic [ref=f18e542]:
+                    - link "Setup" [ref=f18e544] [cursor=pointer]:
+                      - /url: /lightning/setup/SetupOneHome/home
+                    - heading "Users" [level=1] [ref=f18e546]
+                  - iframe [ref=f18e551]
+  - generic:
+    - status

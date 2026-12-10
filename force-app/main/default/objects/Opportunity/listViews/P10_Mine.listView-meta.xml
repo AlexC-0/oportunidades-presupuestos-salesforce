@@ -12,5 +12,5 @@
         <operation>equals</operation>
         <value>1</value>
     </filters>
-    <label>P10 Mis oportunidades</label>
+    <label>Mis oportunidades</label>
 </ListView>

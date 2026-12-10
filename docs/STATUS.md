@@ -1,12 +1,14 @@
-# Estado P10 · Entrega 4
+# Estado de la gestión comercial
 
-Fecha de comprobación: 4 de diciembre de 2026. Ruta: `C:\Users\kaosk\source\repos\oportunidades-presupuestos-salesforce`. Rama main; remoto https://github.com/AlexC-0/oportunidades-presupuestos-salesforce.git. Referencia inicial local y remota: 7272ee3c78292bc99bffef63db3cffca9a1c74ca; árbol inicial limpio. Las tres entregas anteriores estaban incorporadas a esa referencia. Los cambios de entrega 4 permanecen locales, sin staging, commit, push ni publicación.
+## Cierre técnico del 4 de diciembre de 2026
+
+Fecha histórica de comprobación: 4 de diciembre de 2026. Carpeta `oportunidades-presupuestos-salesforce`, rama main y remoto https://github.com/AlexC-0/oportunidades-presupuestos-salesforce.git. Referencia inicial de aquella comprobación: 7272ee3c78292bc99bffef63db3cffca9a1c74ca; árbol inicial limpio. Los resultados siguientes corresponden al cierre técnico y a sus evidencias originales.
 
 La instalación adicional p10-validation se ha creado desde cero y contrastado por ID devuelto, identidad SOAP y registro concreto activo del Dev Hub. Caduca el 3 de enero de 2027. Developer Edition, EUR sin multimoneda, ES/es, Quotes, lista estándar y Opportunity privado. Tiene actores propios, autenticaciones nuevas, permisos mínimos y grupo de supervisión. No copia datos, identidades ni vinculación privada de p10-dev.
 
 El arranque se automatiza separadamente en provision.cjs. Solo después de comprobar organización, actores, permisos y grupo crea la vinculación ordinaria completa. P10_ENV selecciona development o validation con alias/raíces distintos. connect.cjs conserva autorización por identidad y procedencia y la restricción de mutaciones User. Las evidencias nuevas están en .local/validation; .local/environment.json y alias originales se conservan.
 
-| Comprobación en p10-validation | Resultado vigente |
+| Comprobación histórica en p10-validation | Resultado del 4/12/2026 |
 | --- | --- |
 | Pruebas locales | 10 aprobadas: identidad, procedencia, caducidad, aislamiento, CLI, XML, manifiesto y documentación |
 | Conversión | Correcta desde manifest/package.xml; no sustituye compilación |
@@ -29,9 +31,9 @@ Las correcciones incluyen parametrización de entorno y rutas privadas, arranque
 
 Cuenta técnica y una función ocupan las dos licencias Salesforce. Las funciones se alternan con identidades distintas y restauración en finally. Las carreras internas usan conexiones HTTP independientes; no se atribuye simultaneidad a la alternancia de actores. Listas y Flows constituyen el acceso principal, sin depender de acciones rápidas sin colocación en diseños.
 
-La evidencia actual está en [entrega 4](evidence/delivery-4.md) y la [matriz de nueve criterios](evidence/acceptance-v1.md). Las evidencias de entregas 1, 2 y 3 conservan fecha y contexto históricos. La [ficha técnica profesional](PROFESSIONAL_EVIDENCE.md) describe alcance, tecnologías, decisiones y límites con datos ficticios.
+La evidencia actual está en [instalación aislada](evidence/isolated-installation.md) y la [matriz de nueve criterios](evidence/acceptance-v1.md). Las evidencias de oportunidad, revisión y aplicación conservan fecha y contexto históricos. La [ficha técnica profesional](PROFESSIONAL_EVIDENCE.md) describe alcance, tecnologías, decisiones y límites con datos ficticios.
 
-La V1 queda técnicamente cerrada el 4 de diciembre de 2026: los nueve criterios están comprobados en la instalación nueva y no quedan defectos impeditivos dentro del alcance. El cierre se registra únicamente en el árbol local; no equivale a commit, publicación, CI ni despliegue público. Límites de producto: EUR/lista estándar, una acción por transacción, hasta 200 líneas objetivo y previas, páginas de evidencia de 20; sin sincronización, impuestos/gastos/calendarios incompatibles, CPQ, firma, facturación, comunicaciones ni uso productivo.
+La V1 queda técnicamente cerrada el 4 de diciembre de 2026: los nueve criterios están comprobados en la instalación nueva y no quedan defectos impeditivos dentro del alcance. El cierre técnico precede a su publicación posterior en GitHub, descrita por separado más abajo. Límites de producto: EUR/lista estándar, una acción por transacción, hasta 200 líneas objetivo y previas, páginas de evidencia de 20; sin sincronización, impuestos/gastos/calendarios incompatibles, CPQ, firma, facturación, comunicaciones ni uso productivo.
 La demostración crea por interfaz Opportunity a 250 y Quote a 230, obtiene aprobación de otra identidad y acepta/aplica conservando precio aprobado 100 aunque A esté a 125. La sucesora se crea a 275, se modifica y revisa de nuevo y sustituye la vigente por 387,50. El origen permanece aceptado por 230, ahora histórico. Otro fixture queda No aceptado, con Opportunity a 250. Responsable consulta evidencia y listas con menú de lectura. Se navega por origen/sucesora y por páginas 1–2 de la evidencia de 200; las 20 páginas completas de cada aplicación se comprueban por API.
 
 La comprobación final confirma catálogo A activo a 100 y comercial activo, responsable/catálogo inactivos. Las cantidades, precios, descuentos, procedencia, aprobación, hash, etapa e historial persistidos son coherentes. La huella de las 136 fuentes/metadatos del manifiesto se conserva en final-proof.json; ninguna fuente desplegable se modificó después del comienzo del despliegue final correcto.
@@ -40,4 +42,30 @@ Diez carreras HTTP independientes en las regresiones: dos comerciales, tres de r
 
 Límites de validación: DOM, formularios y accesibilidad con documento de visibilidad oculta; no acredita puntero en primer plano ni una campaña completa de accesibilidad/navegadores. El selector declarativo carga hasta 200 opciones nativas por consulta; no se acredita selección visual íntegra de un catálogo mayor. El límite de 200 líneas aplicadas sí está probado por Apex y API. Listas y Flows constituyen el acceso instalado; no se depende de colocar acciones rápidas.
 
-Próximos pasos operativos: revisar los cambios locales, conservar las evidencias privadas y autenticaciones fuera de Git y repetir las comprobaciones afectadas si cambian las fuentes. p10-dev sigue disponible hasta 2/1/2027 y p10-validation hasta 3/1/2027, según registros comprobados; no se elimina ninguna organización ni credencial.
+Las caducidades comprobadas en el cierre eran 2/1/2027 para p10-dev y 3/1/2027 para p10-validation. No se ha consultado su disponibilidad viva en esta revisión.
+
+## Publicación posterior al cierre
+
+La referencia publicada es [21279c9f5c85bd9c12b389dd253ebc784dbc9b7e](https://github.com/AlexC-0/oportunidades-presupuestos-salesforce/commit/21279c9f5c85bd9c12b389dd253ebc784dbc9b7e), commit del 4/12/2026 a las 17:26:55 Europe/Madrid. GitHub confirma el 10/12/2026 que main apunta a esa referencia. La fecha del commit no determina la hora de publicación. Esta constatación no acredita CI ni un despliegue público.
+
+## Comprobaciones locales del 10 de diciembre de 2026
+
+Carpeta, rama main, remoto y HEAD contrastados con la referencia publicada. Los directorios preexistentes sin seguimiento `.playwright-mcp/` y `.vscode/` se conservan intactos. La revisión modifica fuentes y documentación únicamente en local, sin staging, commit ni push.
+
+| Comprobación local | Resultado del 10/12/2026 |
+| --- | --- |
+| Node.js y npm | v24.13.0 y 11.6.2 |
+| npm ci | Correcto; 185 paquetes instalados, 186 auditados y cero vulnerabilidades notificadas |
+| npm test | 22 aprobadas, cero fallos; 10 existentes y 12 focalizadas |
+| npm run convert | Correcto desde manifest/package.xml; salida local .local/mdapi |
+| git diff --check | Correcto, sin errores de espacios |
+| Contratos declarativos | Coincidencia con la referencia publicada al excluir únicamente textos de presentación; APIs, relaciones, referencias, permisos y lógica conservados |
+| Comparación local de servicios y scripts | Cambios acotados a mensajes y nombres nuevos; autorización, bloqueos, claves, versiones, precios, transacción, historial y límite de 200 conservados en las fuentes |
+| Datos simulados | Seis productos con claves/precios iniciales; repetición sin duplicados ni cambios de valores mantenidos; entrada ausente completada y casos inválidos rechazados |
+| Enlaces y nombres | Guías funcionales, enlaces y anclas locales comprobados; coincidencias restantes clasificadas en NAMING |
+
+La conversión usa SF_DISABLE_LOG_FILE=true en el proceso para evitar la escritura del log global de Salesforce CLI, denegada por el entorno local. El lanzador informa avisos de acceso denegado a Get-CimInstance; la conversión termina correctamente con código 0 y genera el paquete. No se modifican valores predeterminados ni autenticaciones. Los registros de inspección y comprobación permanecen privados en .local/editorial-review.
+
+Compilación y despliegue en Salesforce: no ejecutados en esta revisión local. Pruebas Apex y regresiones API: no ejecutadas; las 38 pruebas Apex y las cifras anteriores siguen siendo resultados históricos del 4/12/2026 en p10-validation. Demostración en Salesforce: no repetida. Los textos nuevos están verificados en las fuentes y mediante simulaciones locales.
+
+Una migración de nombres o identificadores instalados, cualquier despliegue y toda intervención en una org requieren una decisión expresa posterior. Las cargas nuevas conservan las claves existentes; repetir el sembrado no renombra registros instalados ni restablece precios, descripciones o estados mantenidos. Consultar [nombres y compatibilidad](NAMING.md).

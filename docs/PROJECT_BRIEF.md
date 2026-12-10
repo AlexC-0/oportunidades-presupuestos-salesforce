@@ -1,4 +1,4 @@
-# Alcance P10
+# Alcance de la gestión comercial
 
 Recorrido: catálogo ficticio → oportunidad con productos → presupuesto independiente → revisión por otra identidad → resultado comercial → aceptación y aplicación transaccional → consulta de propuesta vigente e historial.
 
@@ -18,5 +18,5 @@ Después de aplicar, ADD_OPP y CREATE_QUOTE se encauzan a abrir la propuesta vig
 
 La operación admite hasta 200 líneas de presupuesto y hasta 200 líneas previas de oportunidad. La consulta de evidencia se pagina en bloques de 20, conservando descripciones y decimales completos. El servicio mantiene una acción por transacción; la aplicación de varias líneas no constituye una API masiva de acciones.
 
-La V1 queda técnicamente cerrada el 4/12/2026 tras instalar desde cero en p10-validation y comprobar los nueve criterios; resultados y límites efectivos en STATUS y la matriz final. Este cierre local no equivale a publicación, CI ni despliegue público. Fuera de alcance: CPQ, Revenue Cloud, impuestos complejos, multimoneda, comunicaciones, firma, facturación, contabilidad, ERP, infraestructura externa, datos personales y uso productivo. No hay sincronización continua.
+La V1 queda técnicamente cerrada el 4/12/2026 tras instalar desde cero en p10-validation y comprobar los nueve criterios; resultados y límites efectivos en STATUS y la matriz final. El cierre técnico, la publicación posterior en GitHub y las comprobaciones editoriales locales del 10/12/2026 se registran por separado en [STATUS](STATUS.md). Fuera de alcance: CPQ, Revenue Cloud, impuestos complejos, multimoneda, comunicaciones, firma, facturación, contabilidad, ERP, infraestructura externa, datos personales y uso productivo. No hay sincronización continua.
 El acceso principal son listas y Screen Flows. El selector de catálogo presenta hasta 200 opciones nativas por consulta; la instalación base usa seis productos y las pruebas de frontera con catálogo adicional se ejecutan por API. La validación no atribuye selección visual completa de catálogos mayores.

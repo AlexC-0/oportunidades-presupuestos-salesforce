@@ -2,7 +2,7 @@
 
 ## Objetos e interfaz
 
-Se utiliza Quote estándar. Quotes está habilitado en la scratch org P10. La creación estándar desde la interfaz permite copiar productos de oportunidad [1]; una inserción Apex no ejecuta esa interacción visual. La copia explícita del servicio está cubierta por pruebas que comprueban dos líneas, cantidades y ausencia de duplicados. No se activa sincronización.
+Se utiliza Quote estándar. Quotes está habilitado en la scratch org comercial. La creación estándar desde la interfaz permite copiar productos de oportunidad [1]; una inserción Apex no ejecuta esa interacción visual. La copia explícita del servicio está cubierta por pruebas que comprueban dos líneas, cantidades y ausencia de duplicados. No se activa sincronización.
 
 Screen Flows ejecutan acciones específicas. Las listas propias incorporan enlaces al espacio comercial e importes estándar. No se necesita LWC para el formulario secuencial. Cada ejecución de Flow modifica una vez y permite abrir de nuevo el espacio de trabajo; su clave estable es InterviewGuid. La selección de acción se resuelve mediante Decision y Assignment después de la pantalla inicial. Solo después se piden datos de línea, confirmación de catálogo o motivo, según la acción. No se depende de una fórmula reactiva que combine componentes condicionales de la misma pantalla.
 
@@ -14,7 +14,7 @@ La documentación indica agregación antes del redondeo [2]. Las pruebas Apex ob
 
 ## Catálogo e historia
 
-Las líneas conservan nombre, código y descripción completos en campos almacenados y el precio en UnitPrice. No dependen exclusivamente de fórmulas sobre el catálogo actual. Cambiar catálogo no modifica borradores ni oportunidad. REFRESH compara una huella de las diferencias mostradas, exige confirmación y versión vigente y sustituye los valores de referencia explícitamente. Los campos históricos reflejan la última actualización confirmada; el registro técnico conserva la respuesta original de cada acción. La entrega 2 añade versiones enviadas protegidas; la entrega 3 incorpora evidencia y procedencia de la aplicación transaccional a Opportunity.
+Las líneas conservan nombre, código y descripción completos en campos almacenados y el precio en UnitPrice. No dependen exclusivamente de fórmulas sobre el catálogo actual. Cambiar catálogo no modifica borradores ni oportunidad. REFRESH compara una huella de las diferencias mostradas, exige confirmación y versión vigente y sustituye los valores de referencia explícitamente. Los campos históricos reflejan la última actualización confirmada; el registro técnico conserva la respuesta original de cada acción. La revisión comercial añade versiones enviadas protegidas; la aplicación del presupuesto incorpora evidencia y procedencia de la aplicación transaccional a Opportunity.
 
 El catálogo operativo se identifica por códigos Product2.ProductCode con prefijo P10-. La selección del Flow excluye entradas ajenas a ese ámbito y el servicio revalida el prefijo. No se admiten nuevas incorporaciones de productos, entradas o listas inactivos o incompatibles. Una línea existente del presupuesto admite cambios de cantidad o descuento aunque el catálogo esté inactivo. REFRESH exige disponibilidad actual de todas las entradas. Las cantidades de oportunidad existentes conservan el precio previo cuando se repite su incorporación.
 
@@ -24,7 +24,7 @@ Clases con contexto de compartición explícito. Lecturas comerciales WITH USER_
 
 Las oportunidades se crean con acceso privado. Quote hereda acceso del padre. El grupo público P10_Supervisors recibe lectura de oportunidades con P10_Managed__c mediante P10_Supervised. Se añaden únicamente los responsables propios al grupo. No se modifican jerarquías ni roles. Los conjuntos no conceden ViewAll ni ModifyAll. El permiso de catálogo no concede P10_Sell ni P10_Supervise. El conjunto de instalación habilita el identificador de sembrado para la cuenta técnica.
 
-Los triggers cubren inserción, actualización, eliminación y restauración en los cuatro objetos gestionados. El presupuesto también se considera gestionado cuando su oportunidad es P10 aunque una creación directa omita la marca. Las funciones P10 tampoco pueden crear registros sin marca ni escribir sobre registros ajenos al protocolo para eludirlo. Se rechazan cambios directos de padre, propietario, estado, lista, precio, claves y versiones. Opportunity.SyncedQuoteId se rechaza para oportunidades o presupuestos P10. Las transiciones de revisión se permiten solo con autorizaciones internas acotadas por registro, valores y campos; el indicador de escritura del servicio de borrador no las autoriza.
+Los triggers cubren inserción, actualización, eliminación y restauración en los cuatro objetos gestionados. El presupuesto también se considera gestionado cuando su oportunidad está gestionada aunque una creación directa omita la marca. Las funciones comerciales tampoco pueden crear registros sin marca ni escribir sobre registros ajenos al protocolo para eludirlo. Se rechazan cambios directos de padre, propietario, estado, lista, precio, claves y versiones. Opportunity.SyncedQuoteId se rechaza para oportunidades o presupuestos gestionados. Las transiciones de revisión se permiten solo con autorizaciones internas acotadas por registro, valores y campos; el indicador de escritura del servicio de borrador no las autoriza.
 
 ## Idempotencia y concurrencia
 
@@ -47,7 +47,7 @@ Cada llamada establece un savepoint; cualquier fallo revierte cabecera, líneas,
 
 API fijada en 66.0, compatible con la instancia 68.0 inspeccionada. Las lecturas comerciales y las escrituras sensibles explicitan el modo de acceso; los contextos de compartición están declarados. Los valores predeterminados documentados para API posteriores no se aplican por suposición a fuentes 66.0.
 
-## Revisión comercial e inmutabilidad · entrega 2
+## Revisión comercial e inmutabilidad
 
 El contenido es el propio Quote y sus QuoteLineItem protegidos, con nombre de oportunidad conservado, moneda, revisión, solicitante y fecha. No se sustituye por un hash ni por un resumen JSON. La descripción histórica usa LongTextArea, se copia íntegra y se consulta explícitamente con READ_REVIEW. La prueba copia la longitud completa admitida por Product2.Description, sin recortes en producción. Los importes estándar se conservan con su precisión; el texto monetario se redondea solo para presentación.
 
@@ -65,7 +65,7 @@ NEW_REVISION exige origen aprobado o rechazado, integridad y disponibilidad actu
 
 Envío, decisión y sucesor extienden el protocolo de clave por actor/acción/raíz, huella de argumentos y versión esperada. Se revalida acceso antes del replay y se resuelve una repetición legítima antes de exigir el estado nuevo. Todos los cambios y recibos comparten savepoint. El contrato sigue siendo una acción por transacción; los lotes de 200 comprueban denegación de entradas alternativas, no una API masiva permitida.
 
-## Vinculación de entorno · entrega 2
+## Vinculación de entorno
 
 La configuración privada fija IDs de organización, cuenta técnica, Dev Hub, registro scratch y actores. La sesión viva, la procedencia y la caducidad se contrastan antes de escribir. Cada actor se contrasta con la misma organización, la autenticación local y User.Id. Una discrepancia bloquea la petición antes de enviarla. El despliegue deriva el usuario técnico de esa sesión comprobada y pasa destino explícito; no depende del alias global. La prueba API cambia temporalmente el ID privado por uno sintético, comprueba el rechazo previo y restaura el archivo exacto.
 
@@ -77,9 +77,9 @@ Solo se alternan actores vinculados y se restaura su actividad inicial en finall
 
 Referencias 3, 8, 9 y 10 consultadas el 4/12/2026; decisiones verificadas mediante compilación, pruebas Apex y operaciones reales en la versión fuente indicada.
 
-La demostración detectó que la fórmula de selección de la primera implementación mostraba la opción elegida pero enviaba una acción no válida. El servidor rechazó la llamada sin cambiar el borrador. Se sustituyó por asignaciones explícitas y pantallas de datos separadas, conservando el servicio y sus comprobaciones. La [documentación de visibilidad de Flow](https://help.salesforce.com/s/articleView?id=sf.flow_considerations_design_conditional_visibility.htm&language=en_US&type=5) recoge las restricciones de los recursos usados en una misma pantalla; la validación efectiva del recorrido se registra en la evidencia de entrega 2.
+La demostración detectó que la fórmula de selección de la primera implementación mostraba la opción elegida pero enviaba una acción no válida. El servidor rechazó la llamada sin cambiar el borrador. Se sustituyó por asignaciones explícitas y pantallas de datos separadas, conservando el servicio y sus comprobaciones. La [documentación de visibilidad de Flow](https://help.salesforce.com/s/articleView?id=sf.flow_considerations_design_conditional_visibility.htm&language=en_US&type=5) recoge las restricciones de los recursos usados en una misma pantalla; la validación efectiva del recorrido se registra en la evidencia de revisión comercial.
 
-## Resultado comercial y aplicación · entrega 3
+## Resultado comercial y aplicación del presupuesto
 
 Quote.Status sigue representando revisión interna. P10_Outcome__c registra Pendiente, Aceptado o No aceptado, con identidad, nombre conservado, fecha y motivo propios. Un valor anterior vacío se presenta como pendiente mediante fórmulas, sin rellenar identidades ni alterar la aprobación. Las listas distinguen revisión, resultado y vigencia.
 
@@ -117,8 +117,8 @@ Aceptación, productos, evidencia, resultado, versiones, referencia vigente y re
 12. [Agregación de Amount y TotalPrice antes de redondear](https://help.salesforce.com/s/articleView?id=000385918&language=en_US&type=1).
 13. [Moneda predeterminada y organización con multimoneda](https://developer.salesforce.com/docs/platform/apex-ref/references/apex-ref/apex-methods-system-userinfo.html).
 
-Referencias de esta entrega consultadas el 4/12/2026. La prueba monetaria temporal se conserva en .local/monetary-probe-delivery-3.json; resultados completos y límites efectivos en la evidencia de entrega 3.
-## Instalación aislada y límite · entrega 4
+Referencias de aplicación consultadas el 4/12/2026. La prueba monetaria temporal se conserva en .local/monetary-probe-delivery-3.json; resultados completos y límites efectivos en la evidencia de aplicación del presupuesto.
+## Instalación aislada y límite
 
 P10_ENV selecciona development o validation con alias, vínculo y raíz de evidencias distintos. Un valor desconocido o una configuración de otro entorno se rechazan. La selección no reasigna alias existentes. La comprobación negativa que altera temporalmente un vínculo utiliza únicamente el archivo seleccionado y lo restaura en finally.
 

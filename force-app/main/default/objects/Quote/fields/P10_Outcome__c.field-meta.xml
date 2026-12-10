@@ -1,6 +1,6 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>P10_Outcome__c</fullName>
-    <label>P10 Resultado comercial</label>
+    <label>Resultado comercial</label>
     <type>Picklist</type>
     <valueSet>
         <restricted>true</restricted>

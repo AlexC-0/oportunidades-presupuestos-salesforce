@@ -1,8 +1,8 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>P10_PreviousQuote__c</fullName>
-    <label>P10 Propuesta vigente anterior</label>
+    <label>Propuesta vigente anterior</label>
     <type>Lookup</type>
     <referenceTo>Quote</referenceTo>
     <relationshipName>P10_ReplacedApplications</relationshipName>
-    <relationshipLabel>P10 Propuesta vigente anterior</relationshipLabel>
+    <relationshipLabel>Propuesta vigente anterior</relationshipLabel>
 </CustomField>

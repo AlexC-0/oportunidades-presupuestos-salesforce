@@ -1,0 +1,470 @@
+- generic:
+  - generic [ref=f1e2]:
+    - generic [ref=f1e3]:
+      - link "Skip to Navigation" [ref=f1e4] [cursor=pointer]:
+        - /url: javascript:void(0);
+      - link "Skip to Main Content" [ref=f1e5] [cursor=pointer]:
+        - /url: javascript:void(0);
+      - generic [ref=f1e9]:
+        - generic [ref=f1e13]:
+          - button "Toggle Panel" [ref=f1e17] [cursor=pointer]:
+            - generic [ref=f1e24]: Menu
+          - generic [ref=f1e25]: Scratch Org
+        - button "Sandbox options" [ref=f1e45] [cursor=pointer]
+      - generic [ref=f1e51]:
+        - generic [ref=f1e59]:
+          - combobox "Search Setup" [ref=f1e60]
+          - generic: Search Setup
+        - navigation "Global Header" [ref=f1e62]:
+          - list [ref=f1e64]:
+            - listitem [ref=f1e65]:
+              - group [ref=f1e66]:
+                - button "This item doesn't support favorites" [ref=f1e68] [cursor=pointer]:
+                  - generic [ref=f1e69]:
+                    - tooltip "This item doesn't support favorites"
+                - button "Favorites list" [disabled] [ref=f1e77]:
+                  - generic:
+                    - tooltip "Favorites list"
+            - listitem [ref=f1e78]:
+              - button "Global Actions" [disabled] [ref=f1e80]
+            - listitem [ref=f1e87]:
+              - button [ref=f1e89] [cursor=pointer]:
+                - generic [ref=f1e90]:
+                  - tooltip "Salesforce Help"
+            - listitem [ref=f1e97]:
+              - button [ref=f1e103] [cursor=pointer]:
+                - generic [ref=f1e104]:
+                  - tooltip "Setup"
+            - listitem [ref=f1e111]:
+              - button [ref=f1e114] [cursor=pointer]:
+                - generic [ref=f1e115]:
+                  - tooltip "Notifications"
+            - listitem [ref=f1e124]:
+              - button [ref=f1e127] [cursor=pointer]:
+                - generic [ref=f1e128]:
+                  - tooltip "View profile"
+    - generic [ref=f1e130]:
+      - generic:
+        - generic [ref=f1e131]:
+          - generic [ref=f1e134]:
+            - navigation "App" [ref=f1e135]:
+              - button "App Launcher" [ref=f1e137] [cursor=pointer]
+            - generic "Setup" [ref=f1e150]
+          - navigation "Workspaces" [ref=f1e152]:
+            - tablist "Workspace tabs for Setup" [ref=f1e153]:
+              - generic [ref=f1e155]: Press Spacebar to reorder tabs.
+              - tab "Home" [selected] [ref=f1e156] [cursor=pointer]
+              - status [ref=f1e158] [cursor=pointer]
+              - tab "Object Manager" [ref=f1e159] [cursor=pointer]
+              - button "Object Manager List" [ref=f1e165] [cursor=pointer]
+              - status [ref=f1e173]
+        - generic [ref=f1e175]:
+          - generic [ref=f1e177]:
+            - generic [ref=f1e182]:
+              - generic [ref=f1e183]:
+                - generic: Quick Find
+                - searchbox "Quick Find" [active] [ref=f1e192]
+              - tree "Setup Tree" [ref=f1e193]:
+                - treeitem "Setup Home" [level=1] [selected] [ref=f1e194]:
+                  - generic "Setup Home" [ref=f1e195]:
+                    - link "Setup Home" [ref=f1e196] [cursor=pointer]:
+                      - /url: /lightning/setup/SetupOneHome/home
+                - treeitem "Salesforce Foundations" [level=1] [ref=f1e197]:
+                  - generic "Salesforce Foundations" [ref=f1e198]:
+                    - link "Salesforce Foundations" [ref=f1e199] [cursor=pointer]:
+                      - /url: /lightning/setup/C360ProvisioningSetup/home
+                - treeitem "Salesforce Go" [level=1] [ref=f1e200]:
+                  - generic "Salesforce Go" [ref=f1e201]:
+                    - link "Salesforce Go" [ref=f1e202] [cursor=pointer]:
+                      - /url: /lightning/setup/SalesforceGo/home
+                - treeitem "Hyperforce Assistant" [level=1] [ref=f1e203]:
+                  - generic "Hyperforce Assistant" [ref=f1e204]:
+                    - link "Hyperforce Assistant" [ref=f1e205] [cursor=pointer]:
+                      - /url: /lightning/setup/HyperforceAssistant/home
+                - treeitem "Release Updates" [level=1] [ref=f1e206]:
+                  - generic "Release Updates" [ref=f1e207]:
+                    - link "Release Updates" [ref=f1e208] [cursor=pointer]:
+                      - /url: /lightning/setup/ReleaseUpdates/home
+                - treeitem "Salesforce Mobile App" [level=1] [ref=f1e209]:
+                  - generic "Salesforce Mobile App" [ref=f1e210]:
+                    - link "Salesforce Mobile App" [ref=f1e211] [cursor=pointer]:
+                      - /url: /lightning/setup/SalesforceMobileAppQuickStart/home
+                - treeitem "AgentExchange Offers" [level=1] [ref=f1e212]:
+                  - generic "AgentExchange Offers" [ref=f1e213]:
+                    - link "AgentExchange Offers" [ref=f1e214] [cursor=pointer]:
+                      - /url: /lightning/setup/IsvTmOffersMarketplace/home
+                - treeitem "Sales Cloud Everywhere" [level=1] [ref=f1e215]:
+                  - generic "Sales Cloud Everywhere" [ref=f1e216]:
+                    - link "Sales Cloud Everywhere" [ref=f1e217] [cursor=pointer]:
+                      - /url: /lightning/setup/SalesCloudEverywhereSettings/home
+                - treeitem "Administration" [level=1] [ref=f1e218]:
+                  - heading "Administration" [level=4] [ref=f1e219]
+                - treeitem "Users" [level=1] [ref=f1e220]:
+                  - generic "Users" [ref=f1e221]:
+                    - button "Expand" [ref=f1e222] [cursor=pointer]
+                    - link "Users" [ref=f1e228] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Data" [level=1] [ref=f1e229]:
+                  - generic "Data" [ref=f1e230]:
+                    - button "Expand" [ref=f1e231] [cursor=pointer]
+                    - link "Data" [ref=f1e237] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Email" [level=1] [ref=f1e238]:
+                  - generic "Email" [ref=f1e239]:
+                    - button "Expand" [ref=f1e240] [cursor=pointer]
+                    - link "Email" [ref=f1e246] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Platform Tools" [level=1] [ref=f1e247]:
+                  - heading "Platform Tools" [level=4] [ref=f1e248]
+                - treeitem "Apps" [level=1] [ref=f1e249]:
+                  - generic "Apps" [ref=f1e250]:
+                    - button "Expand" [ref=f1e251] [cursor=pointer]
+                    - link "Apps" [ref=f1e257] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Feature Settings" [level=1] [ref=f1e258]:
+                  - generic "Feature Settings" [ref=f1e259]:
+                    - button "Expand" [ref=f1e260] [cursor=pointer]
+                    - link "Feature Settings" [ref=f1e266] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Slack" [level=1] [ref=f1e267]:
+                  - generic "Slack" [ref=f1e268]:
+                    - button "Expand" [ref=f1e269] [cursor=pointer]
+                    - link "Slack" [ref=f1e275] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Data Cloud" [level=1] [ref=f1e276]:
+                  - generic "Data Cloud" [ref=f1e277]:
+                    - button "Expand" [ref=f1e278] [cursor=pointer]
+                    - link "Data Cloud" [ref=f1e284] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Heroku" [level=1] [ref=f1e285]:
+                  - generic "Heroku" [ref=f1e286]:
+                    - button "Expand" [ref=f1e287] [cursor=pointer]
+                    - link "Heroku" [ref=f1e293] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "MuleSoft" [level=1] [ref=f1e294]:
+                  - generic "MuleSoft" [ref=f1e295]:
+                    - button "Expand" [ref=f1e296] [cursor=pointer]
+                    - link "MuleSoft" [ref=f1e302] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Einstein" [level=1] [ref=f1e303]:
+                  - generic "Einstein" [ref=f1e304]:
+                    - button "Expand" [ref=f1e305] [cursor=pointer]
+                    - link "Einstein" [ref=f1e311] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Objects and Fields" [level=1] [ref=f1e312]:
+                  - generic "Objects and Fields" [ref=f1e313]:
+                    - button "Expand" [ref=f1e314] [cursor=pointer]
+                    - link "Objects and Fields" [ref=f1e320] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Events" [level=1] [ref=f1e321]:
+                  - generic "Events" [ref=f1e322]:
+                    - button "Expand" [ref=f1e323] [cursor=pointer]
+                    - link "Events" [ref=f1e329] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Process Automation" [level=1] [ref=f1e330]:
+                  - generic "Process Automation" [ref=f1e331]:
+                    - button "Expand" [ref=f1e332] [cursor=pointer]
+                    - link "Process Automation" [ref=f1e338] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "User Interface" [level=1] [ref=f1e339]:
+                  - generic "User Interface" [ref=f1e340]:
+                    - button "Expand" [ref=f1e341] [cursor=pointer]
+                    - link "User Interface" [ref=f1e347] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Custom Code" [level=1] [ref=f1e348]:
+                  - generic "Custom Code" [ref=f1e349]:
+                    - button "Expand" [ref=f1e350] [cursor=pointer]
+                    - link "Custom Code" [ref=f1e356] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Development" [level=1] [ref=f1e357]:
+                  - generic "Development" [ref=f1e358]:
+                    - button "Expand" [ref=f1e359] [cursor=pointer]
+                    - link "Development" [ref=f1e365] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Scale" [level=1] [ref=f1e366]:
+                  - generic "Scale" [ref=f1e367]:
+                    - button "Expand" [ref=f1e368] [cursor=pointer]
+                    - link "Scale" [ref=f1e374] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Environments" [level=1] [ref=f1e375]:
+                  - generic "Environments" [ref=f1e376]:
+                    - button "Expand" [ref=f1e377] [cursor=pointer]
+                    - link "Environments" [ref=f1e383] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "User Engagement" [level=1] [ref=f1e384]:
+                  - generic "User Engagement" [ref=f1e385]:
+                    - button "Expand" [ref=f1e386] [cursor=pointer]
+                    - link "User Engagement" [ref=f1e392] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Integrations" [level=1] [ref=f1e393]:
+                  - generic "Integrations" [ref=f1e394]:
+                    - button "Expand" [ref=f1e395] [cursor=pointer]
+                    - link "Integrations" [ref=f1e401] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Notification Builder" [level=1] [ref=f1e402]:
+                  - generic "Notification Builder" [ref=f1e403]:
+                    - button "Expand" [ref=f1e404] [cursor=pointer]
+                    - link "Notification Builder" [ref=f1e410] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Offline" [level=1] [ref=f1e411]:
+                  - generic "Offline" [ref=f1e412]:
+                    - button "Expand" [ref=f1e413] [cursor=pointer]
+                    - link "Offline" [ref=f1e419] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Go Accelerate" [level=1] [ref=f1e420]:
+                  - generic "Go Accelerate" [ref=f1e421]:
+                    - button "Expand" [ref=f1e422] [cursor=pointer]
+                    - link "Go Accelerate" [ref=f1e428] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Settings" [level=1] [ref=f1e429]:
+                  - heading "Settings" [level=4] [ref=f1e430]
+                - treeitem "Company Settings" [level=1] [ref=f1e431]:
+                  - generic "Company Settings" [ref=f1e432]:
+                    - button "Expand" [ref=f1e433] [cursor=pointer]
+                    - link "Company Settings" [ref=f1e439] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Salesforce Release Manager" [level=1] [ref=f1e440]:
+                  - generic "Salesforce Release Manager" [ref=f1e441]:
+                    - button "Expand" [ref=f1e442] [cursor=pointer]
+                    - link "Salesforce Release Manager" [ref=f1e448] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Data Classification" [level=1] [ref=f1e449]:
+                  - generic "Data Classification" [ref=f1e450]:
+                    - button "Expand" [ref=f1e451] [cursor=pointer]
+                    - link "Data Classification" [ref=f1e457] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Privacy Center" [level=1] [ref=f1e458]:
+                  - generic "Privacy Center" [ref=f1e459]:
+                    - button "Expand" [ref=f1e460] [cursor=pointer]
+                    - link "Privacy Center" [ref=f1e466] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Identity" [level=1] [ref=f1e467]:
+                  - generic "Identity" [ref=f1e468]:
+                    - button "Expand" [ref=f1e469] [cursor=pointer]
+                    - link "Identity" [ref=f1e475] [cursor=pointer]:
+                      - /url: javascript:void(0)
+                - treeitem "Security" [level=1] [ref=f1e476]:
+                  - generic "Security" [ref=f1e477]:
+                    - button "Expand" [ref=f1e478] [cursor=pointer]
+                    - link "Security" [ref=f1e484] [cursor=pointer]:
+                      - /url: javascript:void(0)
+            - button "Setup Navigation" [expanded] [ref=f1e486] [cursor=pointer]
+          - main [ref=f1e492]:
+            - tabpanel [ref=f1e493]:
+              - tabpanel [ref=f1e496]:
+                - generic [ref=f1e509]:
+                  - generic [ref=f1e512]:
+                    - heading "Welcome, User" [level=1] [ref=f1e513]
+                    - paragraph [ref=f1e514]: Manage and customize Salesforce from Setup. Browse suggestions, explore features, and more.
+                  - generic [ref=f1e516]:
+                    - generic [ref=f1e517]:
+                      - heading "Org Health and Usage" [level=2] [ref=f1e518]
+                      - paragraph [ref=f1e519]:
+                        - text: Monitor health metrics across your org to identify risks, trends, and areas that may need attention.
+                        - link "Learn more." [ref=f1e521] [cursor=pointer]:
+                          - /url: https://help.salesforce.com/s/articleView?id=xcloud.setup_org_health_usage.htm&type=5
+                      - status [ref=f1e522]:
+                        - generic [ref=f1e523]: "Heads up: 3 metrics need attention (1 Action Recommended, 2 Monitor Closely)."
+                        - generic [aria-hidden] [ref=f1e530]:
+                          - text: "Heads up:"
+                          - generic [ref=f1e532]: "3"
+                          - generic [ref=f1e533]: metrics need attention (
+                          - generic [ref=f1e534]: 1 Action Recommended
+                          - generic [ref=f1e535]: ","
+                          - generic [ref=f1e536]: 2 Monitor Closely
+                          - generic [ref=f1e537]: ).
+                    - generic [ref=f1e538]:
+                      - generic [ref=f1e541]:
+                        - tablist "Tabs" [ref=f1e543]:
+                          - tab "Active Metrics (7)" [selected] [ref=f1e544] [cursor=pointer]
+                          - tab "Favorites" [ref=f1e545] [cursor=pointer]
+                          - tab "Hidden" [ref=f1e546] [cursor=pointer]
+                        - tabpanel "Active Metrics (7)" [ref=f1e548]:
+                          - generic [ref=f1e550]:
+                            - region "Active Metrics" [ref=f1e552]:
+                              - generic [ref=f1e553]:
+                                - article [ref=f1e557]:
+                                  - generic [ref=f1e558]:
+                                    - heading "Release Updates" [level=2] [ref=f1e561]
+                                    - button "Action Recommended" [ref=f1e566] [cursor=pointer]
+                                    - button "Card options" [ref=f1e574] [cursor=pointer]
+                                  - generic [ref=f1e581]:
+                                    - img "Chart" [ref=f1e592]:
+                                      - generic:
+                                        - img "Chart" [ref=f1e595]
+                                        - button "Enable table equivalent for screen reader users" [ref=f1e596] [cursor=pointer]
+                                    - paragraph [ref=f1e602]: You have overdue updates — apply them now before Salesforce forces the changes for you.
+                                  - button "Go to Page" [ref=f1e605] [cursor=pointer]
+                                - article [ref=f1e609]:
+                                  - generic [ref=f1e610]:
+                                    - heading "Security Score" [level=2] [ref=f1e613]
+                                    - button "Monitor Closely" [ref=f1e618] [cursor=pointer]
+                                    - button "Card options" [ref=f1e626] [cursor=pointer]
+                                  - generic [ref=f1e633]:
+                                    - generic [ref=f1e638]:
+                                      - img [aria-hidden] [ref=f1e640]:
+                                        - generic [ref=f1e641] [cursor=pointer]
+                                      - generic [ref=f1e642]: 62%
+                                    - paragraph [ref=f1e644]: Poor — below recommended benchmark. Address noncompliant settings to reduce your org's security exposure.
+                                  - button "Go to Page" [ref=f1e647] [cursor=pointer]
+                                - article [ref=f1e651]:
+                                  - generic [ref=f1e652]:
+                                    - generic [ref=f1e654]:
+                                      - heading "User Access" [level=2] [ref=f1e655]
+                                      - paragraph [ref=f1e659]: As of 12/5/2026, 8:16 AM
+                                    - button "Monitor Closely" [ref=f1e664] [cursor=pointer]
+                                    - button "Card options" [ref=f1e672] [cursor=pointer]
+                                  - generic [ref=f1e679]:
+                                    - generic [ref=f1e684]:
+                                      - generic [ref=f1e686]:
+                                        - generic [ref=f1e687]:
+                                          - generic [ref=f1e688]: Unassigned Permission Sets
+                                          - generic [ref=f1e689]: "0"
+                                        - generic [ref=f1e690]:
+                                          - progressbar "Unassigned Permission Sets 0 out of 25"
+                                      - generic [ref=f1e694]:
+                                        - generic [ref=f1e695]:
+                                          - generic [ref=f1e696]: Permission Sets Assigned to Fewer Than 10 Users
+                                          - generic [ref=f1e697]: "1"
+                                        - progressbar "Permission Sets Assigned to Fewer Than 10 Users 1 out of 25" [ref=f1e700] [cursor=pointer]
+                                      - generic [ref=f1e703]:
+                                        - generic [ref=f1e704]:
+                                          - generic [ref=f1e705]: Unassigned Roles
+                                          - generic [ref=f1e706]: "1"
+                                        - progressbar "Unassigned Roles 1 out of 25" [ref=f1e709] [cursor=pointer]
+                                    - paragraph [ref=f1e712]: Your org has unused or underutilized permission sets and roles. Remove unnecessary assignments to reduce security risk and improve performance.
+                                  - button "Go to Page Go to Page" [ref=f1e715] [cursor=pointer]:
+                                    - text: Go to Page
+                                    - generic [ref=f1e720]: Go to Page
+                                - article [ref=f1e724]:
+                                  - generic [ref=f1e725]:
+                                    - generic [ref=f1e727]:
+                                      - heading "Login Errors" [level=2] [ref=f1e728]
+                                      - paragraph [ref=f1e732]: From the last 24 hours
+                                    - button "Healthy" [ref=f1e737] [cursor=pointer]
+                                    - button "Card options" [ref=f1e745] [cursor=pointer]
+                                  - generic [ref=f1e752]:
+                                    - img "0 Login Errors" [ref=f1e759]:
+                                      - generic [aria-hidden] [ref=f1e762]: "0"
+                                    - paragraph [ref=f1e764]: No login errors. No action needed.
+                                  - button "Go to Page" [ref=f1e767] [cursor=pointer]
+                                - article [ref=f1e771]:
+                                  - generic [ref=f1e772]:
+                                    - heading "Apex" [level=2] [ref=f1e775]
+                                    - button "Healthy" [ref=f1e780] [cursor=pointer]
+                                    - button "Card options" [ref=f1e788] [cursor=pointer]
+                                  - generic [ref=f1e795]:
+                                    - generic [ref=f1e800]:
+                                      - generic [ref=f1e802]:
+                                        - generic [ref=f1e803]:
+                                          - generic [ref=f1e804]: Async Apex Consumption
+                                          - generic [ref=f1e805]: 0%
+                                        - generic [ref=f1e806]:
+                                          - progressbar "Async Apex Consumption 0 percent"
+                                      - generic [ref=f1e810]:
+                                        - generic [ref=f1e811]:
+                                          - generic [ref=f1e812]: Scheduled Jobs Usage
+                                          - generic [ref=f1e813]: 0%
+                                        - generic [ref=f1e814]:
+                                          - progressbar "Scheduled Jobs Usage 0 percent"
+                                      - generic [ref=f1e818]:
+                                        - generic [ref=f1e819]:
+                                          - generic [ref=f1e820]: Invalid Apex Classes
+                                          - generic [ref=f1e821]: "0"
+                                        - generic [ref=f1e822]:
+                                          - progressbar "Invalid Apex Classes out of 100"
+                                      - generic [ref=f1e826]:
+                                        - generic [ref=f1e827]:
+                                          - generic [ref=f1e828]: Outdated Apex Classes
+                                          - generic [ref=f1e829]: "0"
+                                        - generic [ref=f1e830]:
+                                          - progressbar "Outdated Apex Classes out of 100"
+                                    - paragraph [ref=f1e834]: Apex usage is healthy, with no invalid or outdated classes. No action needed.
+                                  - button "Go to Page Go to Page" [ref=f1e837] [cursor=pointer]:
+                                    - text: Go to Page
+                                    - generic [ref=f1e842]: Go to Page
+                                - article [ref=f1e846]:
+                                  - generic [ref=f1e847]:
+                                    - heading "Storage" [level=2] [ref=f1e850]
+                                    - button "Healthy" [ref=f1e855] [cursor=pointer]
+                                    - button "Card options" [ref=f1e863] [cursor=pointer]
+                                  - generic [ref=f1e870]:
+                                    - img "Chart" [ref=f1e879]:
+                                      - generic:
+                                        - img "Chart" [ref=f1e882]
+                                        - button "Enable table equivalent for screen reader users" [ref=f1e883] [cursor=pointer]
+                                    - paragraph [ref=f1e886]: Well within your allocated limits. No action needed.
+                                  - button "Go to Page" [ref=f1e889] [cursor=pointer]
+                                - article [ref=f1e893]:
+                                  - generic [ref=f1e894]:
+                                    - heading "Top User Licenses" [level=2] [ref=f1e897]
+                                    - button "Healthy" [ref=f1e902] [cursor=pointer]
+                                    - button "Card options" [ref=f1e910] [cursor=pointer]
+                                  - generic [ref=f1e917]:
+                                    - generic [ref=f1e922]:
+                                      - generic [ref=f1e924]:
+                                        - generic [ref=f1e925]:
+                                          - generic [ref=f1e926]: Chatter Free
+                                          - generic [ref=f1e927]: 0%
+                                        - generic [ref=f1e928]:
+                                          - progressbar "Chatter Free 0 percent"
+                                      - generic [ref=f1e932]:
+                                        - generic [ref=f1e933]:
+                                          - generic [ref=f1e934]: Salesforce
+                                          - generic [ref=f1e935]: 20%
+                                        - progressbar "Salesforce 20 percent" [ref=f1e938] [cursor=pointer]
+                                      - generic [ref=f1e941]:
+                                        - generic [ref=f1e942]:
+                                          - generic [ref=f1e943]: Chatter External
+                                          - generic [ref=f1e944]: 0%
+                                        - generic [ref=f1e945]:
+                                          - progressbar "Chatter External 0 percent"
+                                    - paragraph [ref=f1e949]: All top licenses are well within limits. No action needed.
+                                  - button "Go to Page" [ref=f1e952] [cursor=pointer]
+                            - tablist [ref=f1e954]:
+                              - tab "Page 1" [selected] [ref=f1e955]
+                              - tab "Page 2" [ref=f1e956]
+                              - tab "Page 3" [ref=f1e957]
+                      - generic [ref=f1e958]:
+                        - generic:
+                          - button "Previous" [disabled]
+                        - button "Next" [ref=f1e960] [cursor=pointer]
+                  - generic [ref=f1e966]:
+                    - heading "Recent Items" [level=2] [ref=f1e967]
+                    - article "Recent Items" [ref=f1e969]:
+                      - table [ref=f1e976]:
+                        - rowgroup [ref=f1e977]:
+                          - row [ref=f1e978]:
+                            - columnheader "Name" [ref=f1e979]
+                            - columnheader "Type" [ref=f1e981]
+                            - columnheader "Object" [ref=f1e983]
+                        - rowgroup
+                        - rowgroup [ref=f1e985]:
+                          - row [ref=f1e986]:
+                            - cell [ref=f1e987]:
+                              - link "SVP Customer Experience" [ref=f1e988] [cursor=pointer]:
+                                - /url: javascript:void(0);
+                            - cell "Role" [ref=f1e989]
+                            - cell [ref=f1e990]
+                          - row [ref=f1e991]:
+                            - cell [ref=f1e992]:
+                              - link "System Administrator" [ref=f1e993] [cursor=pointer]:
+                                - /url: javascript:void(0);
+                            - cell "Profile" [ref=f1e994]
+                            - cell [ref=f1e995]
+                          - row [ref=f1e996]:
+                            - cell [ref=f1e997]:
+                              - link "Case Feed" [ref=f1e998] [cursor=pointer]:
+                                - /url: javascript:void(0);
+                            - cell "Permission Set" [ref=f1e999]
+                            - cell [ref=f1e1000]
+                          - row [ref=f1e1001]:
+                            - cell [ref=f1e1002]:
+                              - link "User User" [ref=f1e1003] [cursor=pointer]:
+                                - /url: javascript:void(0);
+                            - cell "User" [ref=f1e1004]
+                            - cell [ref=f1e1005]
+  - generic:
+    - status
+  - status [ref=f1e1007]
+  - alert [ref=f1e1008]

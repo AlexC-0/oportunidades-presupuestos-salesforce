@@ -1,7 +1,7 @@
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <actionCalls>
         <name>Snapshot</name>
-        <label>Read</label>
+        <label>Consultar espacio comercial</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <actionName>P10_CommercialService</actionName>
@@ -72,7 +72,7 @@
     </actionCalls>
     <actionCalls>
         <name>Save</name>
-        <label>Save</label>
+        <label>Guardar acción comercial</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <actionName>P10_CommercialService</actionName>
@@ -390,7 +390,7 @@
     </actionCalls>
     <apiVersion>66.0</apiVersion>
     <environments>Default</environments>
-    <interviewLabel>P10 {!$Flow.CurrentDateTime}</interviewLabel>
+    <interviewLabel>Espacio comercial {!$Flow.CurrentDateTime}</interviewLabel>
     <choices>
         <name>READ</name>
         <choiceText>Consultar</choiceText>
@@ -540,11 +540,11 @@
         <object>QuoteLineItem</object>
         <valueField>PricebookEntryId</valueField>
     </dynamicChoiceSets>
-    <label>P10 Espacio comercial</label>
+    <label>Espacio comercial</label>
     <processType>Flow</processType>
     <screens>
         <name>Form</name>
-        <label>P10 Consulta y acción</label>
+        <label>Consulta y acción</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <allowBack>false</allowBack>
@@ -773,7 +773,7 @@
     </screens>
     <screens>
         <name>Error</name>
-        <label>P10 No se pudo completar</label>
+        <label>No se pudo completar</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <allowBack>false</allowBack>
@@ -789,7 +789,7 @@
     </screens>
     <screens>
         <name>Result</name>
-        <label>P10 Resultado</label>
+        <label>Resultado</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <allowBack>false</allowBack>
@@ -797,7 +797,7 @@
         <allowPause>false</allowPause>
         <fields>
             <name>ResultText</name>
-            <fieldText>&lt;p&gt;{!detail}&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;/flow/P10_Workspace?recordId={!resultId}&quot; target=&quot;_self&quot;&gt;Abrir espacio de trabajo P10&lt;/a&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p&gt;{!detail}&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;/flow/P10_Workspace?recordId={!resultId}&quot; target=&quot;_self&quot;&gt;Abrir espacio comercial&lt;/a&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
         </fields>
         <fields>
@@ -835,7 +835,7 @@
     </screens>
     <screens>
         <name>EditDetails</name>
-        <label>P10 Producto y condiciones</label>
+        <label>Producto y condiciones</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <allowBack>true</allowBack>
@@ -903,7 +903,7 @@
     </screens>
     <screens>
         <name>CatalogConfirmation</name>
-        <label>P10 Actualización explícita de catálogo</label>
+        <label>Actualización explícita de catálogo</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <allowBack>true</allowBack>
@@ -929,7 +929,7 @@
     </screens>
     <screens>
         <name>DecisionDetails</name>
-        <label>P10 Motivo de decisión</label>
+        <label>Motivo de decisión</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <allowBack>true</allowBack>
@@ -955,7 +955,7 @@
     </screens>
     <screens>
         <name>NoAcceptance</name>
-        <label>P10 Resultado no aceptado</label>
+        <label>Resultado no aceptado</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <allowBack>true</allowBack>
@@ -981,7 +981,7 @@
     </screens>
     <screens>
         <name>ApplyConfirmation</name>
-        <label>P10 Confirmar aceptación y aplicación</label>
+        <label>Confirmar aceptación y aplicación</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <allowBack>true</allowBack>
@@ -1014,7 +1014,7 @@
     </screens>
     <screens>
         <name>RemoveDetails</name>
-        <label>P10 Retirar línea del borrador</label>
+        <label>Retirar línea del borrador</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <allowBack>true</allowBack>
@@ -1165,7 +1165,7 @@
     </formulas>
     <assignments>
         <name>Select_OPPORTUNITY</name>
-        <label>Seleccionar acción OPPORTUNITY</label>
+        <label>Seleccionar acción: Oportunidad editable</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <assignmentItems>
@@ -1181,7 +1181,7 @@
     </assignments>
     <assignments>
         <name>Select_DRAFT</name>
-        <label>Seleccionar acción DRAFT</label>
+        <label>Seleccionar acción: Presupuesto en borrador</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <assignmentItems>
@@ -1197,7 +1197,7 @@
     </assignments>
     <assignments>
         <name>Select_REVIEWER</name>
-        <label>Seleccionar acción REVIEWER</label>
+        <label>Seleccionar acción: Responsable de revisión</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <assignmentItems>
@@ -1213,7 +1213,7 @@
     </assignments>
     <assignments>
         <name>Select_DECIDED_OWNER</name>
-        <label>Seleccionar acción DECIDED_OWNER</label>
+        <label>Seleccionar acción: Propietario de propuesta decidida</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <assignmentItems>
@@ -1229,7 +1229,7 @@
     </assignments>
     <assignments>
         <name>Select_HISTORY_READONLY</name>
-        <label>Seleccionar acción HISTORY_READONLY</label>
+        <label>Seleccionar acción: Historial de solo lectura</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <assignmentItems>
@@ -1245,7 +1245,7 @@
     </assignments>
     <assignments>
         <name>Select_READ_ONLY</name>
-        <label>Seleccionar acción READ_ONLY</label>
+        <label>Seleccionar acción: Consulta de solo lectura</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <assignmentItems>
@@ -1261,7 +1261,7 @@
     </assignments>
     <assignments>
         <name>Select_APPROVED_OWNER</name>
-        <label>Seleccionar acción APPROVED_OWNER</label>
+        <label>Seleccionar acción: Propietario de propuesta aprobada</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <assignmentItems>
@@ -1277,7 +1277,7 @@
     </assignments>
     <assignments>
         <name>Select_APPLIED_OPPORTUNITY</name>
-        <label>Seleccionar acción APPLIED_OPPORTUNITY</label>
+        <label>Seleccionar acción: Oportunidad con propuesta aplicada</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <assignmentItems>
@@ -1313,7 +1313,7 @@
             <connector>
                 <targetReference>Select_OPPORTUNITY</targetReference>
             </connector>
-            <label>OPPORTUNITY</label>
+            <label>Oportunidad editable</label>
         </rules>
         <rules>
             <name>Context_DRAFT</name>
@@ -1328,7 +1328,7 @@
             <connector>
                 <targetReference>Select_DRAFT</targetReference>
             </connector>
-            <label>DRAFT</label>
+            <label>Presupuesto en borrador</label>
         </rules>
         <rules>
             <name>Context_REVIEWER</name>
@@ -1343,7 +1343,7 @@
             <connector>
                 <targetReference>Select_REVIEWER</targetReference>
             </connector>
-            <label>REVIEWER</label>
+            <label>Responsable de revisión</label>
         </rules>
         <rules>
             <name>Context_DECIDED_OWNER</name>
@@ -1358,7 +1358,7 @@
             <connector>
                 <targetReference>Select_DECIDED_OWNER</targetReference>
             </connector>
-            <label>DECIDED_OWNER</label>
+            <label>Propietario de propuesta decidida</label>
         </rules>
         <rules>
             <name>Context_HISTORY_READONLY</name>
@@ -1373,7 +1373,7 @@
             <connector>
                 <targetReference>Select_HISTORY_READONLY</targetReference>
             </connector>
-            <label>HISTORY_READONLY</label>
+            <label>Historial de solo lectura</label>
         </rules>
         <rules>
             <name>Context_APPROVED_OWNER</name>
@@ -1388,7 +1388,7 @@
             <connector>
                 <targetReference>Select_APPROVED_OWNER</targetReference>
             </connector>
-            <label>APPROVED_OWNER</label>
+            <label>Propietario de propuesta aprobada</label>
         </rules>
         <rules>
             <name>Context_APPLIED_OPPORTUNITY</name>
@@ -1403,7 +1403,7 @@
             <connector>
                 <targetReference>Select_APPLIED_OPPORTUNITY</targetReference>
             </connector>
-            <label>APPLIED_OPPORTUNITY</label>
+            <label>Oportunidad con propuesta aplicada</label>
         </rules>
     </decisions>
     <decisions>
@@ -1435,7 +1435,7 @@
             <connector>
                 <targetReference>EditDetails</targetReference>
             </connector>
-            <label>Edit</label>
+            <label>Editar línea</label>
         </rules>
         <rules>
             <name>Details_Refresh</name>
@@ -1450,7 +1450,7 @@
             <connector>
                 <targetReference>CatalogConfirmation</targetReference>
             </connector>
-            <label>Refresh</label>
+            <label>Actualizar catálogo</label>
         </rules>
         <rules>
             <name>Details_Decision</name>
@@ -1472,7 +1472,7 @@
             <connector>
                 <targetReference>DecisionDetails</targetReference>
             </connector>
-            <label>Decision</label>
+            <label>Decidir revisión</label>
         </rules>
         <rules>
             <name>Details_Acceptance</name>
@@ -1487,7 +1487,7 @@
             <connector>
                 <targetReference>PreviewApplication</targetReference>
             </connector>
-            <label>Acceptance</label>
+            <label>Aceptar y aplicar</label>
         </rules>
         <rules>
             <name>Details_NegativeResult</name>
@@ -1502,7 +1502,7 @@
             <connector>
                 <targetReference>NoAcceptance</targetReference>
             </connector>
-            <label>NegativeResult</label>
+            <label>Registrar no aceptación</label>
         </rules>
         <rules>
             <name>Details_Removal</name>
@@ -1517,7 +1517,7 @@
             <connector>
                 <targetReference>RemoveDetails</targetReference>
             </connector>
-            <label>Removal</label>
+            <label>Retirar línea</label>
         </rules>
     </decisions>
 </Flow>

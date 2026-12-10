@@ -1,0 +1,491 @@
+- generic:
+  - generic [ref=f17e2]:
+    - generic [ref=f17e3]:
+      - link "Skip to Navigation" [ref=f17e2667] [cursor=pointer]:
+        - /url: javascript:void(0);
+      - link "Skip to Main Content" [ref=f17e2668] [cursor=pointer]:
+        - /url: javascript:void(0);
+      - generic [ref=f17e9]:
+        - generic [ref=f17e13]:
+          - button "Toggle Panel" [ref=f17e2669] [cursor=pointer]:
+            - generic [ref=f17e24]: Menu
+          - generic [ref=f17e25]: Scratch Org
+        - button "Sandbox options" [ref=f17e2670] [cursor=pointer]
+      - generic [ref=f17e51]:
+        - button "Search" [ref=f17e2671]: Search...
+        - navigation "Global Header" [ref=f17e2672]:
+          - list [ref=f17e65]:
+            - listitem [ref=f17e66]:
+              - group [ref=f17e67]:
+                - button "Add favorite" [ref=f17e2673] [cursor=pointer]:
+                  - generic [ref=f17e70]:
+                    - tooltip "Add favorite"
+                - button [ref=f17e2674] [cursor=pointer]:
+                  - generic [ref=f17e79]:
+                    - tooltip "Favorites list"
+            - listitem [ref=f17e86]:
+              - button "Global Actions" [disabled] [ref=f17e2675]
+            - listitem [ref=f17e95]:
+              - button [ref=f17e2676] [cursor=pointer]:
+                - generic [ref=f17e98]:
+                  - tooltip "Salesforce Help"
+            - listitem [ref=f17e105]:
+              - button [ref=f17e2677] [cursor=pointer]:
+                - generic [ref=f17e112]:
+                  - tooltip "Setup"
+            - listitem [ref=f17e119]:
+              - button [ref=f17e2678] [cursor=pointer]:
+                - generic [ref=f17e123]:
+                  - tooltip "Notifications"
+            - listitem [ref=f17e132]:
+              - button [ref=f17e2679] [cursor=pointer]:
+                - generic [ref=f17e136]:
+                  - tooltip "View profile"
+    - generic [ref=f17e140]:
+      - generic [ref=f17e143]:
+        - generic [ref=f17e145]:
+          - navigation "App" [ref=f17e2680]:
+            - button "App Launcher" [ref=f17e2681] [cursor=pointer]
+          - heading "Sales" [level=1] [ref=f17e2682]
+        - navigation "Global" [ref=f17e2684]:
+          - list [ref=f17e165]:
+            - listitem [ref=f17e166]:
+              - link "Home" [ref=f17e2685] [cursor=pointer]:
+                - /url: /lightning/page/home
+            - listitem [ref=f17e169]:
+              - link "Analytics" [ref=f17e2686] [cursor=pointer]:
+                - /url: /lightning/page/analytics
+            - listitem [ref=f17e172]:
+              - link "Opportunities" [ref=f17e2687] [cursor=pointer]:
+                - /url: /lightning/o/Opportunity/home
+              - button "Opportunities List" [ref=f17e2688] [cursor=pointer]
+            - listitem [ref=f17e186]:
+              - link "Leads" [ref=f17e2689] [cursor=pointer]:
+                - /url: /lightning/o/Lead/home
+              - button "Leads List" [ref=f17e2690] [cursor=pointer]
+            - listitem [ref=f17e200]:
+              - link "Tasks" [ref=f17e2691] [cursor=pointer]:
+                - /url: /lightning/o/Task/home
+              - button "Tasks List" [ref=f17e2692] [cursor=pointer]
+            - listitem [ref=f17e214]:
+              - link "Files" [ref=f17e2693] [cursor=pointer]:
+                - /url: /lightning/o/ContentDocument/home
+              - button "Files List" [ref=f17e2694] [cursor=pointer]
+            - listitem [ref=f17e228]:
+              - link "Accounts" [ref=f17e2695] [cursor=pointer]:
+                - /url: /lightning/o/Account/home
+              - button "Accounts List" [ref=f17e2696] [cursor=pointer]
+            - listitem [ref=f17e242]:
+              - link "Contacts" [ref=f17e2697] [cursor=pointer]:
+                - /url: /lightning/o/Contact/home
+              - button "Contacts List" [ref=f17e2698] [cursor=pointer]
+            - listitem [ref=f17e256]:
+              - link "Campaigns" [ref=f17e2699] [cursor=pointer]:
+                - /url: /lightning/o/Campaign/home
+              - button "Campaigns List" [ref=f17e2700] [cursor=pointer]
+            - listitem [ref=f17e270]:
+              - link "Dashboards" [ref=f17e2701] [cursor=pointer]:
+                - /url: /lightning/o/Dashboard/home
+              - button "Dashboards List" [ref=f17e2702] [cursor=pointer]
+            - listitem [ref=f17e284]:
+              - link "Reports" [ref=f17e2703] [cursor=pointer]:
+                - /url: /lightning/o/Report/home
+              - button "Reports List" [ref=f17e2704] [cursor=pointer]
+            - listitem [ref=f17e298] [cursor=pointer]:
+              - link "Cases" [ref=f17e2705]:
+                - /url: /lightning/o/Case/home
+              - button "Cases List" [ref=f17e2706]
+            - listitem [ref=f17e312]:
+              - button "Show more navigation items" [ref=f17e2707] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f17e315]: More
+            - listitem [ref=f17e323]:
+              - button "Edit nav items" [ref=f17e2708] [cursor=pointer]
+      - main [ref=f17e332]:
+        - generic [ref=f17e342]:
+          - generic [ref=f17e344]:
+            - generic [ref=f17e345]:
+              - generic [ref=f17e352]:
+                - heading "Cases" [level=1] [ref=f17e2709]
+                - generic [ref=f17e357]:
+                  - generic [ref=f17e1418] [cursor=pointer]:
+                    - heading "Cases P11 Metadata Probe" [level=1] [ref=f17e2710]:
+                      - generic [ref=f17e1420]: Cases
+                      - generic [ref=f17e1421]: P11 Metadata Probe
+                    - 'button "Select a List View: Cases" [ref=f17e2711]'
+                  - button "Pin this list view." [ref=f17e2712] [cursor=pointer]
+              - list [ref=f17e1633]:
+                - listitem [ref=f17e1634]:
+                  - button "New" [ref=f17e2713] [cursor=pointer]
+                - listitem [ref=f17e1637]:
+                  - button "Change Owner" [ref=f17e2715] [cursor=pointer]
+                - listitem [ref=f17e1640]:
+                  - button "Printable View" [ref=f17e2717] [cursor=pointer]
+                - listitem [ref=f17e1643]:
+                  - button "Assign Label" [ref=f17e2719] [cursor=pointer]
+            - generic [ref=f17e373]:
+              - paragraph [ref=f17e375]:
+                - generic [ref=f17e377]:
+                  - status "P11 Metadata Probe" [ref=f17e2721]: 6 items • Sorted by Case Number • Filtered by Date/Time Opened •
+                  - text: Updated 2 minutes ago
+              - generic [ref=f17e384]:
+                - generic [ref=f17e385]: Search this list...
+                - searchbox "Search this list..." [ref=f17e2722]
+              - generic [ref=f17e391]:
+                - button "List View Controls" [active] [ref=f17e2723] [cursor=pointer]
+                - button "Select list display" [ref=f17e2724] [cursor=pointer]
+                - generic [ref=f17e418]:
+                  - button "Refresh" [ref=f17e2725] [cursor=pointer]
+                  - button "Column sort" [ref=f17e2726] [cursor=pointer]
+                  - button "Edit List" [ref=f17e2727] [cursor=pointer]
+                  - group [ref=f17e443]:
+                    - generic [ref=f17e445]:
+                      - button "Charts" [ref=f17e2728] [cursor=pointer]
+                      - button "Filters" [pressed] [ref=f17e2729] [cursor=pointer]
+          - generic [ref=f17e447]:
+            - generic [ref=f17e1475]:
+              - generic [ref=f17e1476]:
+                - heading "Filters" [level=2] [ref=f17e2730]
+                - button "Close Filters" [ref=f17e2731] [cursor=pointer]
+              - generic [ref=f17e1487]:
+                - generic [ref=f17e1488]:
+                  - generic [ref=f17e1671]:
+                    - paragraph
+                    - button "Filter by Owner My cases" [ref=f17e2732]:
+                      - generic [ref=f17e1674]:
+                        - generic [ref=f17e1675]: Filter by Owner
+                        - generic [ref=f17e1676]: My cases
+                  - paragraph [ref=f17e1677]: Matching all of these filters
+                  - generic [ref=f17e1678]:
+                    - list [ref=f17e1679]:
+                      - listitem [ref=f17e1681]:
+                        - generic [ref=f17e1682]:
+                          - generic [ref=f17e1683]:
+                            - generic [ref=f17e1684]:
+                              - generic [ref=f17e1685]: "Edit filter: \"Date/Time Opened equals LAST 30 DAYS\""
+                              - generic [ref=f17e1686]: Date/Time Opened
+                              - generic [ref=f17e1687]: equals LAST 30 DAYS
+                            - 'button "Remove filter: \"Date/Time Opened equals LAST 30 DAYS\"" [ref=f17e2733] [cursor=pointer]'
+                          - paragraph
+                    - generic [ref=f17e1695]:
+                      - button "Add Filter" [ref=f17e2734] [cursor=pointer]
+                      - button "Remove All" [ref=f17e2735] [cursor=pointer]
+                - button "Add Filter Logic" [ref=f17e2736] [cursor=pointer]
+            - generic [ref=f17e452]:
+              - generic: Navigation Mode
+              - grid "P11 Metadata Probe" [ref=f17e2737]:
+                - rowgroup:
+                  - row "Row Number Choose a Row Select 6 items Case Number Contact Name Subject Status Priority Date/Time Opened Case Owner Alias Action":
+                    - columnheader "Row Number":
+                      - generic [ref=f17e460]:
+                        - generic "Row Number"
+                    - gridcell "Choose a Row Select 6 items":
+                      - generic [ref=f17e461]:
+                        - generic [ref=f17e462]: Choose a Row
+                        - generic [ref=f17e464]:
+                          - checkbox "Select 6 items" [ref=f17e2738] [cursor=pointer]
+                          - generic [ref=f17e466] [cursor=pointer]: Select 6 items
+                    - columnheader "Case Number":
+                      - generic [ref=f17e470]:
+                        - 'button "Sort by: Case Number" [ref=f17e2739] [cursor=pointer]':
+                          - generic [ref=f17e472]: "Sort by:"
+                          - generic "Case Number" [ref=f17e2740]
+                        - generic [ref=f17e474]: Sorted Ascending
+                        - button "Show Case Number column actions" [ref=f17e2741] [cursor=pointer]
+                        - slider "Case Number column width" [ref=f17e2742]: "118"
+                    - columnheader "Contact Name":
+                      - generic [ref=f17e1711]:
+                        - 'button "Sort by: Contact Name" [ref=f17e2743] [cursor=pointer]':
+                          - generic [ref=f17e1713]: "Sort by:"
+                          - generic "Contact Name" [ref=f17e2744]
+                        - generic [ref=f17e1715]: "Sorted: None"
+                        - button "Show Contact Name column actions" [ref=f17e2745] [cursor=pointer]
+                        - slider "Contact Name column width" [ref=f17e2746]: "83"
+                    - columnheader "Subject":
+                      - generic [ref=f17e1727]:
+                        - 'button "Sort by: Subject" [ref=f17e2747] [cursor=pointer]':
+                          - generic [ref=f17e1729]: "Sort by:"
+                          - generic "Subject" [ref=f17e2748]
+                        - generic [ref=f17e1731]: "Sorted: None"
+                        - button "Show Subject column actions" [ref=f17e2749] [cursor=pointer]
+                        - slider "Subject column width" [ref=f17e2750]: "292"
+                    - columnheader "Status":
+                      - generic [ref=f17e1743]:
+                        - 'button "Sort by: Status" [ref=f17e2751] [cursor=pointer]':
+                          - generic [ref=f17e1745]: "Sort by:"
+                          - generic "Status" [ref=f17e2752]
+                        - generic [ref=f17e1747]: "Sorted: None"
+                        - button "Show Status column actions" [ref=f17e2753] [cursor=pointer]
+                        - slider "Status column width" [ref=f17e2754]: "130"
+                    - columnheader "Priority":
+                      - generic [ref=f17e1759]:
+                        - 'button "Sort by: Priority" [ref=f17e2755] [cursor=pointer]':
+                          - generic [ref=f17e1761]: "Sort by:"
+                          - generic "Priority" [ref=f17e2756]
+                        - generic [ref=f17e1763]: "Sorted: None"
+                        - button "Show Priority column actions" [ref=f17e2757] [cursor=pointer]
+                        - slider "Priority column width" [ref=f17e2758]: "129"
+                    - columnheader "Date/Time Opened":
+                      - generic [ref=f17e1775]:
+                        - 'button "Sort by: Date/Time Opened" [ref=f17e2759] [cursor=pointer]':
+                          - generic [ref=f17e1777]: "Sort by:"
+                          - generic "Date/Time Opened" [ref=f17e2760]
+                        - generic [ref=f17e1779]: "Sorted: None"
+                        - button "Show Date/Time Opened column actions" [ref=f17e2761] [cursor=pointer]
+                        - slider "Date/Time Opened column width" [ref=f17e2762]: "203"
+                    - columnheader "Case Owner Alias":
+                      - generic [ref=f17e1791]:
+                        - 'button "Sort by: Case Owner Alias" [ref=f17e2763] [cursor=pointer]':
+                          - generic [ref=f17e1793]: "Sort by:"
+                          - generic "Case Owner Alias" [ref=f17e2764]
+                        - generic [ref=f17e1795]: "Sorted: None"
+                        - button "Show Case Owner Alias column actions" [ref=f17e2765] [cursor=pointer]
+                        - slider "Case Owner Alias column width" [ref=f17e2766]: "90"
+                    - columnheader "Action":
+                      - generic [ref=f17e1808]:
+                        - generic "Action"
+                - rowgroup [ref=f17e552]:
+                  - row [ref=f17e2767]:
+                    - gridcell [ref=f17e846]
+                    - gridcell "Select Item 1 Choose a Row" [ref=f17e2768]:
+                      - generic [ref=f17e851]:
+                        - checkbox "Select Item 1 Choose a Row" [ref=f17e2769] [cursor=pointer]
+                        - generic [ref=f17e853] [cursor=pointer]: Select Item 1
+                    - rowheader "00001014 Locked Case Number" [ref=f17e2770]:
+                      - generic [ref=f17e857]:
+                        - link "00001014" [ref=f17e2771] [cursor=pointer]:
+                          - /url: /lightning/r/500QL00000z0WsnYAE/view
+                        - img "Locked Case Number" [ref=f17e2772]
+                    - gridcell [ref=f17e2773]:
+                      - button "Edit Contact Name" [ref=f17e2774] [cursor=pointer]
+                    - gridcell [ref=f17e2775]:
+                      - generic [ref=f17e1819]:
+                        - generic [ref=f17e1828]:
+                          - link "P11 DEMO Native Boundary" [ref=f17e2776] [cursor=pointer]:
+                            - /url: /lightning/r/500QL00000z0WsnYAE/view
+                          - button "Preview" [ref=f17e2777] [cursor=pointer]
+                        - button "Edit Subject" [ref=f17e2778] [cursor=pointer]
+                    - gridcell "New Edit Status" [ref=f17e2779]:
+                      - generic [ref=f17e1846]:
+                        - generic [ref=f17e1847]: New
+                        - button "Edit Status" [ref=f17e2780] [cursor=pointer]
+                    - gridcell "Medium Edit Priority" [ref=f17e2781]:
+                      - generic [ref=f17e1855]:
+                        - generic [ref=f17e1856]: Medium
+                        - button "Edit Priority" [ref=f17e2782] [cursor=pointer]
+                    - gridcell "12/5/2026, 8:38 AM Locked Date/Time Opened" [ref=f17e2783]:
+                      - generic [ref=f17e1864]:
+                        - generic [ref=f17e1865]: 12/5/2026, 8:38 AM
+                        - img "Locked Date/Time Opened" [ref=f17e2784]
+                    - gridcell [ref=f17e2785]:
+                      - generic [ref=f17e1873]:
+                        - link "UUser" [ref=f17e2786] [cursor=pointer]:
+                          - /url: /lightning/r/005QL00000yjfcjYAA/view
+                        - img "Locked Case Owner Alias" [ref=f17e2787]
+                    - gridcell [ref=f17e2788]:
+                      - button "Show Actions" [ref=f17e2789] [cursor=pointer]
+                  - row [ref=f17e2790]:
+                    - gridcell [ref=f17e773]
+                    - gridcell "Select Item 2 Choose a Row" [ref=f17e2791]:
+                      - generic [ref=f17e778]:
+                        - checkbox "Select Item 2 Choose a Row" [ref=f17e2792] [cursor=pointer]
+                        - generic [ref=f17e780] [cursor=pointer]: Select Item 2
+                    - rowheader "00001015 Locked Case Number" [ref=f17e2793]:
+                      - generic [ref=f17e784]:
+                        - link "00001015" [ref=f17e2794] [cursor=pointer]:
+                          - /url: /lightning/r/500QL00000z0WsoYAE/view
+                        - img "Locked Case Number" [ref=f17e2795]
+                    - gridcell [ref=f17e2796]:
+                      - button "Edit Contact Name" [ref=f17e2797] [cursor=pointer]
+                    - gridcell [ref=f17e2798]:
+                      - generic [ref=f17e1906]:
+                        - generic [ref=f17e1915]:
+                          - link "P11 DEMO Native Pause" [ref=f17e2799] [cursor=pointer]:
+                            - /url: /lightning/r/500QL00000z0WsoYAE/view
+                          - button "Preview" [ref=f17e2800] [cursor=pointer]
+                        - button "Edit Subject" [ref=f17e2801] [cursor=pointer]
+                    - gridcell "New Edit Status" [ref=f17e2802]:
+                      - generic [ref=f17e1933]:
+                        - generic [ref=f17e1934]: New
+                        - button "Edit Status" [ref=f17e2803] [cursor=pointer]
+                    - gridcell "Medium Edit Priority" [ref=f17e2804]:
+                      - generic [ref=f17e1942]:
+                        - generic [ref=f17e1943]: Medium
+                        - button "Edit Priority" [ref=f17e2805] [cursor=pointer]
+                    - gridcell "12/5/2026, 8:38 AM Locked Date/Time Opened" [ref=f17e2806]:
+                      - generic [ref=f17e1951]:
+                        - generic [ref=f17e1952]: 12/5/2026, 8:38 AM
+                        - img "Locked Date/Time Opened" [ref=f17e2807]
+                    - gridcell [ref=f17e2808]:
+                      - generic [ref=f17e1960]:
+                        - link "UUser" [ref=f17e2809] [cursor=pointer]:
+                          - /url: /lightning/r/005QL00000yjfcjYAA/view
+                        - img "Locked Case Owner Alias" [ref=f17e2810]
+                    - gridcell [ref=f17e2811]:
+                      - button "Show Actions" [ref=f17e2812] [cursor=pointer]
+                  - row [ref=f17e2813]:
+                    - gridcell [ref=f17e554]
+                    - gridcell "Select Item 3 Choose a Row" [ref=f17e2814]:
+                      - generic [ref=f17e559]:
+                        - checkbox "Select Item 3 Choose a Row" [ref=f17e2815] [cursor=pointer]
+                        - generic [ref=f17e561] [cursor=pointer]: Select Item 3
+                    - rowheader "00001016 Locked Case Number" [ref=f17e2816]:
+                      - generic [ref=f17e565]:
+                        - link "00001016" [ref=f17e2817] [cursor=pointer]:
+                          - /url: /lightning/r/500QL00000z0WspYAE/view
+                        - img "Locked Case Number" [ref=f17e2818]
+                    - gridcell [ref=f17e2819]:
+                      - button "Edit Contact Name" [ref=f17e2820] [cursor=pointer]
+                    - gridcell [ref=f17e2821]:
+                      - generic [ref=f17e1993]:
+                        - generic [ref=f17e2002]:
+                          - link "P11 DEMO Native History" [ref=f17e2822] [cursor=pointer]:
+                            - /url: /lightning/r/500QL00000z0WspYAE/view
+                          - button "Preview" [ref=f17e2823] [cursor=pointer]
+                        - button "Edit Subject" [ref=f17e2824] [cursor=pointer]
+                    - gridcell "Working Edit Status" [ref=f17e2825]:
+                      - generic [ref=f17e2020]:
+                        - generic [ref=f17e2021]: Working
+                        - button "Edit Status" [ref=f17e2826] [cursor=pointer]
+                    - gridcell "Medium Edit Priority" [ref=f17e2827]:
+                      - generic [ref=f17e2029]:
+                        - generic [ref=f17e2030]: Medium
+                        - button "Edit Priority" [ref=f17e2828] [cursor=pointer]
+                    - gridcell "12/5/2026, 8:38 AM Locked Date/Time Opened" [ref=f17e2829]:
+                      - generic [ref=f17e2038]:
+                        - generic [ref=f17e2039]: 12/5/2026, 8:38 AM
+                        - img "Locked Date/Time Opened" [ref=f17e2830]
+                    - gridcell [ref=f17e2831]:
+                      - generic [ref=f17e2047]:
+                        - link "UUser" [ref=f17e2832] [cursor=pointer]:
+                          - /url: /lightning/r/005QL00000yjfcjYAA/view
+                        - img "Locked Case Owner Alias" [ref=f17e2833]
+                    - gridcell [ref=f17e2834]:
+                      - button "Show Actions" [ref=f17e2835] [cursor=pointer]
+                  - row [ref=f17e2836]:
+                    - gridcell [ref=f17e627]
+                    - gridcell "Select Item 4 Choose a Row" [ref=f17e2837]:
+                      - generic [ref=f17e632]:
+                        - checkbox "Select Item 4 Choose a Row" [ref=f17e2838] [cursor=pointer]
+                        - generic [ref=f17e634] [cursor=pointer]: Select Item 4
+                    - rowheader "00001017 Locked Case Number" [ref=f17e2839]:
+                      - generic [ref=f17e638]:
+                        - link "00001017" [ref=f17e2840] [cursor=pointer]:
+                          - /url: /lightning/r/500QL00000z0WsqYAE/view
+                        - img "Locked Case Number" [ref=f17e2841]
+                    - gridcell [ref=f17e2842]:
+                      - button "Edit Contact Name" [ref=f17e2843] [cursor=pointer]
+                    - gridcell [ref=f17e2844]:
+                      - generic [ref=f17e2080]:
+                        - generic [ref=f17e2089]:
+                          - link "P11 DEMO Native Version" [ref=f17e2845] [cursor=pointer]:
+                            - /url: /lightning/r/500QL00000z0WsqYAE/view
+                          - button "Preview" [ref=f17e2846] [cursor=pointer]
+                        - button "Edit Subject" [ref=f17e2847] [cursor=pointer]
+                    - gridcell "Working Edit Status" [ref=f17e2848]:
+                      - generic [ref=f17e2107]:
+                        - generic [ref=f17e2108]: Working
+                        - button "Edit Status" [ref=f17e2849] [cursor=pointer]
+                    - gridcell "Medium Edit Priority" [ref=f17e2850]:
+                      - generic [ref=f17e2116]:
+                        - generic [ref=f17e2117]: Medium
+                        - button "Edit Priority" [ref=f17e2851] [cursor=pointer]
+                    - gridcell "12/5/2026, 8:38 AM Locked Date/Time Opened" [ref=f17e2852]:
+                      - generic [ref=f17e2125]:
+                        - generic [ref=f17e2126]: 12/5/2026, 8:38 AM
+                        - img "Locked Date/Time Opened" [ref=f17e2853]
+                    - gridcell [ref=f17e2854]:
+                      - generic [ref=f17e2134]:
+                        - link "UUser" [ref=f17e2855] [cursor=pointer]:
+                          - /url: /lightning/r/005QL00000yjfcjYAA/view
+                        - img "Locked Case Owner Alias" [ref=f17e2856]
+                    - gridcell [ref=f17e2857]:
+                      - button "Show Actions" [ref=f17e2858] [cursor=pointer]
+                  - row [ref=f17e2859]:
+                    - gridcell [ref=f17e700]
+                    - gridcell "Select Item 5 Choose a Row" [ref=f17e2860]:
+                      - generic [ref=f17e705]:
+                        - checkbox "Select Item 5 Choose a Row" [ref=f17e2861] [cursor=pointer]
+                        - generic [ref=f17e707] [cursor=pointer]: Select Item 5
+                    - rowheader "00001018 Locked Case Number" [ref=f17e2862]:
+                      - generic [ref=f17e711]:
+                        - link "00001018" [ref=f17e2863] [cursor=pointer]:
+                          - /url: /lightning/r/500QL00000z0WsrYAE/view
+                        - img "Locked Case Number" [ref=f17e2864]
+                    - gridcell [ref=f17e2865]:
+                      - button "Edit Contact Name" [ref=f17e2866] [cursor=pointer]
+                    - gridcell [ref=f17e2867]:
+                      - generic [ref=f17e2167]:
+                        - generic [ref=f17e2176]:
+                          - link "P11 DEMO Native Atomic" [ref=f17e2868] [cursor=pointer]:
+                            - /url: /lightning/r/500QL00000z0WsrYAE/view
+                          - button "Preview" [ref=f17e2869] [cursor=pointer]
+                        - button "Edit Subject" [ref=f17e2870] [cursor=pointer]
+                    - gridcell "New Edit Status" [ref=f17e2871]:
+                      - generic [ref=f17e2194]:
+                        - generic [ref=f17e2195]: New
+                        - button "Edit Status" [ref=f17e2872] [cursor=pointer]
+                    - gridcell "Medium Edit Priority" [ref=f17e2873]:
+                      - generic [ref=f17e2203]:
+                        - generic [ref=f17e2204]: Medium
+                        - button "Edit Priority" [ref=f17e2874] [cursor=pointer]
+                    - gridcell "12/5/2026, 8:38 AM Locked Date/Time Opened" [ref=f17e2875]:
+                      - generic [ref=f17e2212]:
+                        - generic [ref=f17e2213]: 12/5/2026, 8:38 AM
+                        - img "Locked Date/Time Opened" [ref=f17e2876]
+                    - gridcell [ref=f17e2877]:
+                      - generic [ref=f17e2221]:
+                        - link "UUser" [ref=f17e2878] [cursor=pointer]:
+                          - /url: /lightning/r/005QL00000yjfcjYAA/view
+                        - img "Locked Case Owner Alias" [ref=f17e2879]
+                    - gridcell [ref=f17e2880]:
+                      - button "Show Actions" [ref=f17e2881] [cursor=pointer]
+                  - row [ref=f17e2882]:
+                    - gridcell [ref=f17e2245]
+                    - gridcell "Select Item 6 Choose a Row" [ref=f17e2883]:
+                      - generic [ref=f17e2250]:
+                        - checkbox "Select Item 6 Choose a Row" [ref=f17e2884] [cursor=pointer]
+                        - generic [ref=f17e2252] [cursor=pointer]: Select Item 6
+                    - rowheader "00001019 Locked Case Number" [ref=f17e2885]:
+                      - generic [ref=f17e2256]:
+                        - link "00001019" [ref=f17e2886] [cursor=pointer]:
+                          - /url: /lightning/r/500QL00000z0Y6bYAE/view
+                        - img "Locked Case Number" [ref=f17e2887]
+                    - gridcell [ref=f17e2888]:
+                      - button "Edit Contact Name" [ref=f17e2889] [cursor=pointer]
+                    - gridcell [ref=f17e2890]:
+                      - generic [ref=f17e2275]:
+                        - generic [ref=f17e2284]:
+                          - link "P11 DEMO Native Probe" [ref=f17e2891] [cursor=pointer]:
+                            - /url: /lightning/r/500QL00000z0Y6bYAE/view
+                          - button "Preview" [ref=f17e2892] [cursor=pointer]
+                        - button "Edit Subject" [ref=f17e2893] [cursor=pointer]
+                    - gridcell "New Edit Status" [ref=f17e2894]:
+                      - generic [ref=f17e2302]:
+                        - generic [ref=f17e2303]: New
+                        - button "Edit Status" [ref=f17e2895] [cursor=pointer]
+                    - gridcell "Medium Edit Priority" [ref=f17e2896]:
+                      - generic [ref=f17e2311]:
+                        - generic [ref=f17e2312]: Medium
+                        - button "Edit Priority" [ref=f17e2897] [cursor=pointer]
+                    - gridcell "12/5/2026, 8:46 AM Locked Date/Time Opened" [ref=f17e2898]:
+                      - generic [ref=f17e2320]:
+                        - generic [ref=f17e2321]: 12/5/2026, 8:46 AM
+                        - img "Locked Date/Time Opened" [ref=f17e2899]
+                    - gridcell [ref=f17e2900]:
+                      - generic [ref=f17e2329]:
+                        - link "UUser" [ref=f17e2901] [cursor=pointer]:
+                          - /url: /lightning/r/005QL00000yjfcjYAA/view
+                        - img "Locked Case Owner Alias" [ref=f17e2902]
+                    - gridcell [ref=f17e2903]:
+                      - button "Show Actions" [ref=f17e2904] [cursor=pointer]
+    - generic:
+      - contentinfo "Utility Bar":
+        - list [ref=f17e921]:
+          - listitem [ref=f17e922]:
+            - button "To Do List" [ref=f17e2905] [cursor=pointer]
+  - generic:
+    - status
+  - tooltip "List View Controls" [ref=f17e2906]
+  - status [ref=f17e934]
+  - alert [ref=f17e935]
+  - status [ref=f17e1628]: Autofill is unavailable while NordPass is locked. Press the down arrow key to open the NordPass login window.

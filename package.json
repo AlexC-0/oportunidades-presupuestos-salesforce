@@ -1,8 +1,8 @@
 {
-  "name": "p10-oportunidades-presupuestos",
+  "name": "oportunidades-presupuestos-salesforce",
   "private": true,
   "version": "0.1.0",
-  "description": "P10: revisión, resultado comercial y aplicación transaccional sobre Salesforce",
+  "description": "Gestión de oportunidades, productos y presupuestos comerciales en Salesforce",
   "scripts": {
     "test": "node --test test/*.test.mjs",
     "convert": "sf project convert source --manifest manifest/package.xml --output-dir .local/mdapi"

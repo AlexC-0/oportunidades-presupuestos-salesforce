@@ -1,14 +1,14 @@
-﻿# Evidencia de entrega 1
+﻿# Evidencia de oportunidad y presupuesto
 
 Fecha: 3 de diciembre de 2026. Destino exclusivo p10-dev, contrastado de nuevo contra el registro ScratchOrgInfo del Dev Hub antes del cierre. Caducidad: 2 de enero de 2027. Identidades, IDs y logs se conservan exclusivamente en .local.
 
 ## Inspección y separación
 
-CLI 2.158.7, Node.js 24.13.0 y npm 11.6.2. Antes de crear P10, el Dev Hub tenía dos plazas scratch activas y seis creaciones diarias disponibles. Solo se utiliza como infraestructura de aprovisionamiento: no se reutiliza ninguna organización de validación ni configuración comercial de P09.
+CLI 2.158.7, Node.js 24.13.0 y npm 11.6.2. Antes de crear el entorno comercial, el Dev Hub tenía dos plazas scratch activas y seis creaciones diarias disponibles. Solo se utiliza como infraestructura de aprovisionamiento: no se reutiliza ninguna organización ni configuración comercial ajena.
 
-P10 es Developer Edition, API 68.0, moneda EUR y multimoneda desactivada. Componentes fijados en API 66.0. Quotes y los siete objetos estándar se comprobaron con describe. No había triggers activos ni Flows activos que interfiriesen antes de instalar. Opportunity.sharingModel es Private.
+El entorno es Developer Edition, API 68.0, moneda EUR y multimoneda desactivada. Componentes fijados en API 66.0. Quotes y los siete objetos estándar se comprobaron con describe. No había triggers activos ni Flows activos que interfiriesen antes de instalar. Opportunity.sharingModel es Private.
 
-El repositorio local se inicializó sin remoto ni commits. P09 se inspeccionó en lectura y su estado Git sigue limpio. No se ha comprobado ni afirmado la publicación de documentación histórica de P09.
+El repositorio local se inicializó sin remoto ni commits.
 
 ## Ejecución reproducible
 
@@ -61,7 +61,7 @@ Las nuevas comprobaciones rechazan la creación directa de Opportunity sin marca
 
 ## Actores y denegaciones
 
-Los tres actores usan Minimum Access - Salesforce y conjuntos funcionales diferentes. Responsable pertenece al grupo P10_Supervisors, con lectura del ámbito P10. Consulta un Quote supervisado y recibe denegación al editar o aprobar. Catálogo modifica y restaura un precio y una descripción ficticios, no puede aprobar ni acceder a P10_CommercialService. Comercial no puede fijar directamente precio, estado ni campos técnicos, ni activar sincronización o consultar un registro ajeno.
+Los tres actores usan Minimum Access - Salesforce y conjuntos funcionales diferentes. Responsable pertenece al grupo P10_Supervisors, con lectura del ámbito comercial. Consulta un Quote supervisado y recibe denegación al editar o aprobar. Catálogo modifica y restaura un precio y una descripción ficticios, no puede aprobar ni acceder a P10_CommercialService. Comercial no puede fijar directamente precio, estado ni campos técnicos, ni activar sincronización o consultar un registro ajeno.
 
 Los resultados están en .local/actors.json y .local/acceptance.json. Las pruebas runAs complementan estas operaciones reales, sin sustituirlas. La función comercial queda restaurada al finalizar; no se mantienen tres funciones activas a la vez por falta de licencias.
 
@@ -69,7 +69,7 @@ Los resultados están en .local/actors.json y .local/acceptance.json. Las prueba
 
 La extensión de Playwright del Chrome ya abierto se reutilizó mediante su conector HTTP local, tras fallar la conexión del conector inicial. No se creó otro navegador. Se comprobaron los formularios y sus resultados mediante DOM y capturas de accesibilidad. La ventana estaba oculta: no se atribuye al resultado una prueba de puntero en primer plano.
 
-Se comprobaron también las listas P10 Mis oportunidades y P10 Mis presupuestos en Lightning, con importes, estado y enlace Abrir P10; el enlace abrió correctamente el Flow protegido. Los resultados están en .local/ui-opportunity-list-ready.json, .local/ui-quote-list.json y .local/ui-list-link.json.
+Se comprobaron también las listas Mis oportunidades y Mis presupuestos en Lightning, con importes, estado y enlace Abrir espacio comercial; el enlace abrió correctamente el Flow protegido. Los resultados están en .local/ui-opportunity-list-ready.json, .local/ui-quote-list.json y .local/ui-list-link.json.
 
 Los resultados de creación, recorrido, errores A/B y actualización confirmada están en .local/ui-journey-result.json, .local/ui-negative-version.json y .local/ui-refresh.json. Se excluyeron los formularios de seguridad de las evidencias; sus valores temporales se renovaron y la captura privada afectada se retiró.
 
@@ -81,4 +81,4 @@ Se corrigieron metadatos, permisos de lectura estándar del perfil mínimo, ámb
 
 El seguimiento privado de Salesforce CLI quedó desactivado tras un error en su índice interno de seguimiento. No se modificó el índice Git del proyecto. Los despliegues utilizan siempre el manifiesto explícito. La alternativa de roles se retiró al requerir acceso a objetos fuera del alcance; el grupo propio limita la supervisión a lectura comercial.
 
-La entrega no implementa revisión, aprobación, aceptación, aplicación final ni auditoría completa de versiones. No se publica remoto, PR, release ni contenido de portfolio. La revisión editorial cubre archivos propios locales; no reescribe historial, dependencias legítimas ni contenido remoto o externo.
+Esta fase no implementa revisión, aprobación, aceptación, aplicación final ni auditoría completa de versiones. No se publica remoto, PR, release ni contenido de portfolio. La revisión editorial cubre archivos propios locales; no reescribe historial, dependencias legítimas ni contenido remoto o externo.

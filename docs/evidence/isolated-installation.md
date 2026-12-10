@@ -1,6 +1,6 @@
-# Evidencia de entrega 4 · instalación aislada y validación V1
+# Evidencia de instalación aislada y validación V1
 
-Fecha: 4 de diciembre de 2026. Referencia inicial local y remota: 7272ee3c78292bc99bffef63db3cffca9a1c74ca, rama main, repositorio oportunidades-presupuestos-salesforce. El árbol inicial estaba limpio. Los cambios de esta entrega son locales, sin staging, commit, push ni publicación. Las entregas anteriores conservan sus evidencias y contexto histórico.
+Fecha: 4 de diciembre de 2026. Referencia inicial local y remota: 7272ee3c78292bc99bffef63db3cffca9a1c74ca, rama main, repositorio oportunidades-presupuestos-salesforce. El árbol inicial estaba limpio. Al registrar este cierre, los cambios de instalación aislada eran locales, sin staging, commit, push ni publicación. Las evidencias anteriores conservan sus resultados y contexto histórico. La publicación posterior y las comprobaciones locales actuales se describen en [STATUS](../STATUS.md).
 
 ## Instalación nueva
 

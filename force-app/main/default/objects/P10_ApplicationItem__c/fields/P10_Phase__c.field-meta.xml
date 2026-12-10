@@ -1,6 +1,6 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>P10_Phase__c</fullName>
-    <label>P10 Momento</label>
+    <label>Momento</label>
     <type>Text</type>
     <length>10</length>
 </CustomField>
