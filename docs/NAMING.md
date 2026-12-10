@@ -12,8 +12,9 @@ Las pantallas utilizan Nueva oportunidad, Espacio comercial e Historial de aplic
 | p10-dev, p10-validation y alias de actores; alias y direcciones ficticias de las definiciones de usuario | Vinculación operativa existente. Los nombres visibles de las definiciones nuevas describen la función. Ningún alias acredita autorización por sí solo. |
 | ProductCode con P10-, P10_SeedKey__c y claves de solicitudes | Búsqueda, pertenencia al catálogo e idempotencia. Se conservan también los prefijos de lotes existentes, incluido P10-L4-, para poder reanudar su estado persistido. |
 | delivery-*, deploy-delivery-*, monetary-probe-delivery-* e history-delivery-* dentro de rutas .local citadas | Procedencia de recibos históricos. No se mueven, renombran ni sustituyen las evidencias originales. Las ejecuciones nuevas usan otra ruta funcional mediante P10_EVIDENCE_DIR. |
+| Literales históricos de interfaz con P10 y rutas originales de documentos en enlaces al commit 21279c9 | Evidencia de lo observado entonces. Se distinguen de las etiquetas actuales y de las rutas locales funcionales. |
 
-Los documentos de evidencia se llaman opportunity-and-quote.md, commercial-review.md, quote-application.md e isolated-installation.md. Conservan fechas, cifras y referencias a los archivos privados originales. La matriz acceptance-v1.md mantiene los nueve criterios y su procedencia. Los relatos históricos describen comprobaciones de su fecha; las denominaciones funcionales actualizadas no acreditan una nueva demostración de interfaz.
+Los documentos de evidencia se llaman opportunity-and-quote.md, commercial-review.md, quote-application.md e isolated-installation.md. Conservan fechas, cifras y referencias a los archivos privados originales. La matriz acceptance-v1.md mantiene los nueve criterios y su procedencia. Los pasajes de interfaz conservan los literales observados, contrastados con los documentos originales de 21279c9; las tablas de correspondencia presentan por separado las etiquetas actuales en las fuentes, sin atribuirles otra demostración.
 
 ## Datos nuevos y registros instalados
 

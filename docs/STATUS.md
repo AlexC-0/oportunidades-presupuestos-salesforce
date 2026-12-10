@@ -46,26 +46,49 @@ Las caducidades comprobadas en el cierre eran 2/1/2027 para p10-dev y 3/1/2027 p
 
 ## Publicación posterior al cierre
 
-La referencia publicada es [21279c9f5c85bd9c12b389dd253ebc784dbc9b7e](https://github.com/AlexC-0/oportunidades-presupuestos-salesforce/commit/21279c9f5c85bd9c12b389dd253ebc784dbc9b7e), commit del 4/12/2026 a las 17:26:55 Europe/Madrid. GitHub confirma el 10/12/2026 que main apunta a esa referencia. La fecha del commit no determina la hora de publicación. Esta constatación no acredita CI ni un despliegue público.
+La referencia publicada del cierre es [21279c9f5c85bd9c12b389dd253ebc784dbc9b7e](https://github.com/AlexC-0/oportunidades-presupuestos-salesforce/commit/21279c9f5c85bd9c12b389dd253ebc784dbc9b7e), commit del 4/12/2026 a las 17:26:55 Europe/Madrid. La consulta previa del 10/12/2026 confirmó entonces que main apuntaba a esa referencia. La revisión editorial posterior quedó publicada en [735b8944a457f63cc27286694ec8104f1794423b](https://github.com/AlexC-0/oportunidades-presupuestos-salesforce/commit/735b8944a457f63cc27286694ec8104f1794423b), commit del 10/12/2026 a las 13:54:11 Europe/Madrid. Las fechas de commit no determinan la hora de publicación. Estas constataciones no acreditan CI ni un despliegue público.
 
 ## Comprobaciones locales del 10 de diciembre de 2026
 
-Carpeta, rama main, remoto y HEAD contrastados con la referencia publicada. Los directorios preexistentes sin seguimiento `.playwright-mcp/` y `.vscode/` se conservan intactos. La revisión modifica fuentes y documentación únicamente en local, sin staging, commit ni push.
+En la comprobación previa se contrastaron carpeta, rama main, remoto y HEAD con la referencia del cierre. Los directorios entonces sin seguimiento `.playwright-mcp/` y `.vscode/` se conservaron intactos. Aquella revisión modificó fuentes y documentación en local antes de su publicación posterior en 735b894.
 
 | Comprobación local | Resultado del 10/12/2026 |
 | --- | --- |
 | Node.js y npm | v24.13.0 y 11.6.2 |
 | npm ci | Correcto; 185 paquetes instalados, 186 auditados y cero vulnerabilidades notificadas |
 | npm test | 22 aprobadas, cero fallos; 10 existentes y 12 focalizadas |
-| npm run convert | Correcto desde manifest/package.xml; salida local .local/mdapi |
+| npm run convert | Se informó como correcto por su código de salida; no se comprobó suficientemente el contenido. La corrección posterior detectó que el comando publicado podía dejar solo package.xml |
 | git diff --check | Correcto, sin errores de espacios |
 | Contratos declarativos | Coincidencia con la referencia publicada al excluir únicamente textos de presentación; APIs, relaciones, referencias, permisos y lógica conservados |
 | Comparación local de servicios y scripts | Cambios acotados a mensajes y nombres nuevos; autorización, bloqueos, claves, versiones, precios, transacción, historial y límite de 200 conservados en las fuentes |
 | Datos simulados | Seis productos con claves/precios iniciales; repetición sin duplicados ni cambios de valores mantenidos; entrada ausente completada y casos inválidos rechazados |
 | Enlaces y nombres | Guías funcionales, enlaces y anclas locales comprobados; coincidencias restantes clasificadas en NAMING |
 
-La conversión usa SF_DISABLE_LOG_FILE=true en el proceso para evitar la escritura del log global de Salesforce CLI, denegada por el entorno local. El lanzador informa avisos de acceso denegado a Get-CimInstance; la conversión termina correctamente con código 0 y genera el paquete. No se modifican valores predeterminados ni autenticaciones. Los registros de inspección y comprobación permanecen privados en .local/editorial-review.
+La conversión previa usó SF_DISABLE_LOG_FILE=true en el proceso para evitar la escritura del log global de Salesforce CLI, denegada por el entorno local. El lanzador informó avisos de acceso denegado a Get-CimInstance y terminó con código 0; ese resultado no acreditaba un paquete completo. No se modificaron valores predeterminados ni autenticaciones. Los registros de aquella comprobación permanecen privados en .local/editorial-review.
 
-Compilación y despliegue en Salesforce: no ejecutados en esta revisión local. Pruebas Apex y regresiones API: no ejecutadas; las 38 pruebas Apex y las cifras anteriores siguen siendo resultados históricos del 4/12/2026 en p10-validation. Demostración en Salesforce: no repetida. Los textos nuevos están verificados en las fuentes y mediante simulaciones locales.
+Compilación y despliegue en Salesforce: no se ejecutaron en aquella revisión local. Tampoco se ejecutaron pruebas Apex ni regresiones API, ni se repitió la demostración. Las 38 pruebas Apex y las cifras anteriores siguen siendo resultados históricos del 4/12/2026 en p10-validation. Los textos se verificaron en las fuentes y mediante simulaciones locales.
+
+## Corrección local de conversión, errores y procedencia
+
+Comprobación del 10/12/2026 desde 735b8944a457f63cc27286694ec8104f1794423b. Carpeta oportunidades-presupuestos-salesforce, rama main y remoto esperado contrastados; árbol inicialmente limpio. La intervención permanece local, sin staging, commit ni push.
+
+| Comprobación | Resultado local |
+| --- | --- |
+| Capturas versionadas | 43 copiadas fuera del repositorio y 43/43 coincidencias SHA-256 comprobadas antes de retirar; 43 bajas preparadas en el árbol de trabajo |
+| Exclusión de capturas | Directorio excluido por .gitignore; captura futura ignorada. Se conservan 36 archivos locales adicionales sin seguimiento |
+| Node.js y npm | v24.13.0 y 11.6.2 |
+| npm ci | Correcto; 185 paquetes instalados, 186 auditados y cero vulnerabilidades notificadas |
+| npm test | 32 aprobadas, cero fallos; incluye errores de los tres Flows, primera petición real con transporte simulado, procedencia de interfaz y fallos de conversión |
+| npm run convert desde salida limpia | 55 archivos verificados frente a manifest/package.xml y colocados en .local/mdapi desde una carpeta temporal externa |
+| Contenido del paquete | 7 clases y 7 triggers con sus 14 descriptores; 3 Flows, 9 objetos con 82 campos y 5 listas, 4 conjuntos de permisos, 4 permisos personalizados, 2 acciones, 1 pestaña, 1 grupo, 1 configuración, 1 archivo de compartición y package.xml |
+| Conservación de salida | Pruebas de fallo CLI, paquete con solo manifiesto y fallo al sustituir conservan exactamente la salida válida anterior |
+| Fórmulas y contrato declarativo | Motivos actuales e históricos extraídos sin prefijo ni envoltorio técnico; aviso genérico para fallos inesperados. La excepción de huella afecta solo a la expresión P10Error de los tres Flows |
+| Nombre y clave de creación | Primera CREATE_OPP enviada por acceptance.cjs comprobada: nombre comercial sin p10-; clave de idempotencia conservada, con comprobación en minúsculas |
+| Procedencia y enlaces | Pasajes de interfaz idénticos a los originales de 21279c9; etiquetas actuales documentadas por separado. Enlaces y anclas locales comprobados |
+| git diff --check | Correcto, sin errores de espacios |
+
+La exclusión .local/** de .forceignore se conserva. El conversor rechaza componentes ausentes, descriptores incorrectos, campos incompletos y permisos alterados; no da por válido un código de salida 0. La expansión de miembros del manifiesto se comprueba contra las fuentes permitidas. Los resultados privados permanecen en .local/correction-review; de las capturas solo se documentan cantidades y verificaciones.
+
+Compilación, acceso a organizaciones, despliegues, pruebas Apex, regresiones API y demostración en Salesforce: no ejecutados. La prueba local de fórmulas evalúa las expresiones de las fuentes con las funciones de texto utilizadas; no sustituye su ejecución en Salesforce. La matriz de nueve criterios, sus cifras, fechas y recibos históricos permanecen intactos. No se reescribe el historial Git.
 
 Una migración de nombres o identificadores instalados, cualquier despliegue y toda intervención en una org requieren una decisión expresa posterior. Las cargas nuevas conservan las claves existentes; repetir el sembrado no renombra registros instalados ni restablece precios, descripciones o estados mantenidos. Consultar [nombres y compatibilidad](NAMING.md).

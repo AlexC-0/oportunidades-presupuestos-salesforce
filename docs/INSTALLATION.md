@@ -2,6 +2,8 @@
 
 Node.js 24, npm, Salesforce CLI y un Dev Hub propio previamente autenticado. No usar destinos predeterminados ni nombres como autorización. EUR sin multimoneda, Developer Edition gratuita, Quotes, lista estándar y Opportunity privado son requisitos. Todas las operaciones requieren destino explícito e identidad/procedencia contrastadas. No se eliminan recursos para liberar cuota.
 
+La conversión local no requiere una organización ni autenticación. `npm run convert` utiliza una carpeta temporal externa para que la exclusión .local/** permanezca activa. Comprueba los componentes frente al manifiesto, sus descriptores y contenido antes de colocar el paquete válido en .local/mdapi. Una salida con solo package.xml se rechaza. Si falla la conversión, la validación o la sustitución, se conserva la salida anterior; tras una sustitución correcta, la anterior permanece en una carpeta privada mdapi-previous-* dentro de .local. Este comando no compila Apex ni despliega a Salesforce.
+
 ## Selección y almacenamiento
 
 `P10_ENV` admite únicamente `development` y `validation`; sin variable conserva development por compatibilidad. Un valor desconocido falla. No reasignar alias para cambiar de destino.

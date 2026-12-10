@@ -5,7 +5,7 @@
   "description": "Gestión de oportunidades, productos y presupuestos comerciales en Salesforce",
   "scripts": {
     "test": "node --test test/*.test.mjs",
-    "convert": "sf project convert source --manifest manifest/package.xml --output-dir .local/mdapi"
+    "convert": "node scripts/convert.cjs"
   },
   "devDependencies": {
     "@jsforce/jsforce-node": "^3.13.4",

@@ -1,11 +1,11 @@
 const evidencePath=require('./evidence.cjs');
 const fs=require('node:fs');const assert=require('node:assert/strict');const connect=require('./connect.cjs');
-require('./actor-session.cjs')(async({admin,activate})=>{const c=await activate(connect.alias('commercial'));const evidence=[];const key='p10-'+Date.now();
+require('./actor-session.cjs')(async({admin,activate})=>{const c=await activate(connect.alias('commercial'));const evidence=[];const stamp=Date.now();const key='p10-'+stamp;const opportunityName='Oportunidad de asesoría ficticia '+stamp;
  async function invoke(input,client=c){try{const r=await client.request({method:'POST',url:'/services/data/v66.0/actions/custom/apex/P10_CommercialService',body:JSON.stringify({inputs:[input]}),headers:{'Content-Type':'application/json'}});return r[0];}catch(e){let parsed;try{parsed=JSON.parse(e.message);}catch{}if(Array.isArray(parsed)&&parsed[0]?.isSuccess===false)return parsed[0];throw e;}}
  async function ok(input){const r=await invoke(input);if(!r.isSuccess)throw Error(input.action+' '+input.requestKey+' '+JSON.stringify(r.errors));return r.outputValues;}
  async function reject(input,text){const r=await invoke(input);assert.equal(r.isSuccess,false);assert.ok(JSON.stringify(r.errors).includes(text),JSON.stringify(r.errors));evidence.push({case:input.requestKey,denied:text});}
  const entries=(await admin.query("SELECT Id,UnitPrice,Product2.ProductCode FROM PricebookEntry WHERE Product2.P10_SeedKey__c LIKE 'P10-%'")).records;const entry=code=>entries.find(p=>p.Product2.ProductCode==='P10-'+code).Id;
- try {let o=await ok({action:'CREATE_OPP',name:'Oportunidad de asesoría ficticia '+key,closeDate:'2026-12-31',requestKey:key+'-opp'});const oppId=o.recordId;
+ try {let o=await ok({action:'CREATE_OPP',name:opportunityName,closeDate:'2026-12-31',requestKey:key+'-opp'});const oppId=o.recordId;
  for(const [code,qty]of [['A',2],['B',1]])o=await ok({action:'ADD_OPP',recordId:oppId,expectedVersion:o.version,entryId:entry(code),quantity:qty,requestKey:key+'-'+code});
  const copy={action:'CREATE_QUOTE',recordId:oppId,expectedVersion:o.version,requestKey:key+'-quote'};let q=await ok(copy);assert.equal((await ok(copy)).recordId,q.recordId);const quoteId=q.recordId;
  const edit={action:'SAVE_LINE',recordId:quoteId,entryId:entry('A'),quantity:2,discount:10,expectedVersion:q.version,requestKey:key+'-edit'};q=await ok(edit);assert.equal((await ok(edit)).version,q.version);

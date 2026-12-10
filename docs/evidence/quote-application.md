@@ -84,7 +84,14 @@ Los bloqueos de catálogo protegen la disponibilidad durante la aplicación. No 
 
 ## Interfaz demostrada y límites
 
-En la pestaña Chrome ya conectada se preparan fixtures independientes, se previsualiza 250 → 230, se confirma con motivo ficticio y se consulta resultado/evidencia. La oportunidad muestra precios brutos, descuentos, netos y enlace a la vigente; su menú ya no ofrece añadir productos ni crear un presupuesto contradictorio. Otro fixture registra No aceptado y conserva Opportunity a 250. Responsable consulta los mismos hechos con menú de lectura, sin aceptar ni registrar resultados, y abre Resultados comerciales con columnas separadas de estado interno, resultado, importe, identidad, fecha y vigencia. Se comprueba acceso a Aprobados pendientes de resultado.
+En la pestaña Chrome ya conectada se preparan fixtures independientes, se previsualiza 250 → 230, se confirma con motivo ficticio y se consulta resultado/evidencia. La oportunidad muestra precios brutos, descuentos, netos y enlace a la vigente; su menú ya no ofrece añadir productos ni crear un presupuesto contradictorio. Otro fixture registra No aceptado y conserva Opportunity a 250. Responsable consulta los mismos hechos con menú de lectura, sin aceptar ni registrar resultados, y abre P10 Resultados comerciales con columnas separadas de estado interno, resultado, importe, identidad, fecha y vigencia. Se comprueba acceso a P10 Aprobados pendientes de resultado.
+
+Los nombres anteriores son los observados el 4/12/2026, contrastados con el [documento original de 21279c9](https://github.com/AlexC-0/oportunidades-presupuestos-salesforce/blob/21279c9f5c85bd9c12b389dd253ebc784dbc9b7e/docs/evidence/delivery-3.md). La correspondencia siguiente informa de las fuentes actuales, sin repetir ni actualizar retroactivamente la demostración histórica.
+
+| Literal observado entonces | Etiqueta actual en las fuentes |
+| --- | --- |
+| P10 Resultados comerciales | [Resultados comerciales](../../force-app/main/default/objects/Quote/listViews/P10_Results.listView-meta.xml) |
+| P10 Aprobados pendientes de resultado | [Aprobados pendientes de resultado](../../force-app/main/default/objects/Quote/listViews/P10_OutcomePending.listView-meta.xml) |
 
 Se abre P10_ApplicationHistory con cuatro filas y enlace de retorno. La navegación completa de cinco páginas y 100 filas del lote se acredita por Apex; no se atribuye esa paginación completa a la demostración visual. La sustitución se acredita por Apex/API. La interacción utiliza DOM, formularios y accesibilidad; documento con visibilidad oculta no acredita puntero en primer plano. Se mantienen las seis pestañas preexistentes, sin crear otra ventana ni pestaña.
 

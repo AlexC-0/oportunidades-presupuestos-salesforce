@@ -1,4 +1,5 @@
 .local/
+.playwright-mcp/
 .sf/
 .sfdx/
 node_modules/

@@ -43,11 +43,59 @@ test('APIs, relaciones, permisos efectivos y lógica declarativa conservan el co
  const records=metadata.map(file=>{
   const parsed=parser.parse(read(file));
   if(parsed.Group)delete parsed.Group.name;
+  if(file.startsWith('force-app/main/default/flows/')&&Object.keys(flows).some(api=>file.endsWith(`/${api}.flow-meta.xml`))){
+   const formulas=Array.isArray(parsed.Flow.formulas)?parsed.Flow.formulas:[parsed.Flow.formulas];
+   const error=formulas.find(formula=>formula.name==='P10Error');
+   assert.equal(error.dataType,'String');
+   // Solo esta expresión cambia; se conserva la huella del resto del contrato declarativo.
+   error.expression='IF(CONTAINS({!$Flow.FaultMessage}, "P10:"), MID({!$Flow.FaultMessage}, FIND("P10:", {!$Flow.FaultMessage}), LEN({!$Flow.FaultMessage})), "No se ha podido completar la acción. Recargue y vuelva a intentarlo.")';
+  }
   return [file,contracts(parsed)];
  });
  // Huella de la referencia publicada, excluyendo solo textos de presentación.
  const fingerprint=createHash('sha256').update(JSON.stringify(records)).digest('hex');
  assert.equal(fingerprint,'c4e4b0291c1650d797eb6a8f1ff0454c96db736549fbc255b4e9345c448e3ff2');
+});
+
+function flowError(api,message){
+ const flow=parser.parse(read(`force-app/main/default/flows/${api}.flow-meta.xml`)).Flow;
+ const formulas=Array.isArray(flow.formulas)?flow.formulas:[flow.formulas];
+ const expression=formulas.find(formula=>formula.name==='P10Error').expression;
+ // Se evalúa la expresión publicada con las posiciones de texto de las funciones de Flow.
+ return vm.runInNewContext(expression.replaceAll('{!$Flow.FaultMessage}','fault').replaceAll('&','+'),{
+  fault:message,IF:(condition,yes,no)=>condition?yes:no,CONTAINS:(text,part)=>text.includes(part),
+  MID:(text,start,length)=>text.slice(start-1,start-1+length),FIND:(part,text)=>text.indexOf(part)+1,
+  LEN:text=>text.length,TRIM:text=>text.trim(),LEFT:(text,length)=>text.slice(0,Math.max(0,length)),MIN:Math.min
+ },{timeout:100});
+}
+for(const api of Object.keys(flows))test(`${api}: motivos comerciales actuales e históricos y aviso inesperado`,()=>{
+ const reason='Información obsoleta. Recargue antes de guardar.';
+ for(const prefix of ['Comercial:','P10:']){
+  assert.equal(flowError(api,`${prefix} ${reason}`),reason);
+  for(const tail of ['\nClass.P10_CommercialService: line 1','\rStack Trace: internal',' Class.P10_ReviewService: line 2',' Error ID: private',' You can look up ExceptionCode values']){
+   const wrapped=`An Apex error occurred: CommercialException: ${prefix} ${reason}${tail}`;
+   const output=flowError(api,wrapped);assert.equal(output,reason);assert.doesNotMatch(output,/P10|Class\.|Exception|Stack Trace|Error ID/);
+  }
+ }
+ assert.equal(flowError(api,'System.QueryException: unexpected failure\nClass.Internal: line 1'),'No se ha podido completar la acción. Recargue y vuelva a intentarlo.');
+});
+
+test('La primera CREATE_OPP enviada separa el nombre comercial de su clave persistente',async()=>{
+ const requests=[],errors=[];const process={exitCode:0};let restored=false;
+ const client={request:async request=>{requests.push(JSON.parse(request.body));throw Error('STOP_AFTER_FIRST_REQUEST');}};
+ const admin={query:async()=>({records:[{Id:'catalog-a',UnitPrice:100,Product2:{ProductCode:'P10-A'}}]}),sobject:()=>({update:async()=>({success:true})})};
+ const withActors=async callback=>{try{await callback({admin,activate:async()=>client});}finally{restored=true;}};
+ class FixedDate extends Date{static now(){return 1700000000000;}}
+ await vm.runInNewContext(read('scripts/acceptance.cjs'),{require:name=>({
+  './evidence.cjs':()=>assert.fail('No debe generar evidencia antes de la primera petición'),
+  'node:fs':{writeFileSync:()=>assert.fail('No debe escribir archivos')},'node:assert/strict':assert,
+  './connect.cjs':{alias:()=> 'commercial-test'},'./actor-session.cjs':withActors
+ })[name],console:{error:text=>errors.push(text),log:()=>assert.fail('No debe completar el recorrido')},process,Date:FixedDate});
+ assert.equal(requests.length,1);const first=requests[0].inputs[0];assert.equal(first.action,'CREATE_OPP');
+ assert.equal(first.name,'Oportunidad de asesoría ficticia 1700000000000');
+ assert.doesNotMatch(first.name.toLowerCase(),/p10-/);
+ assert.equal(first.requestKey,'p10-1700000000000-opp');assert.match(first.requestKey.toLowerCase(),/^p10-\d+-opp$/);
+ assert.equal(process.exitCode,1);assert.deepEqual(errors,['STOP_AFTER_FIRST_REQUEST']);assert.equal(restored,true);
 });
 
 function catalog(){
@@ -136,10 +184,11 @@ function anchors(source){
 }
 test('Los enlaces y anclas locales resuelven tras el cambio de nombres de las guías',()=>{
  for(const file of ['README.md','AGENTS.md',...files('docs').filter(f=>f.endsWith('.md'))]){
-  const source=read(file);assert.doesNotMatch(source,/C:\\Users\\|delivery-\d+\.md|\bP0[0-9]\b|\bentrega\s+\d+\b/i,file);
+  const source=read(file);assert.doesNotMatch(source,/C:\\Users\\|\bP0[0-9]\b|\bentrega\s+\d+\b/i,file);
   for(const [,target]of source.matchAll(/\[[^\]]+\]\(([^)]+)\)/g)){
    if(/^[a-z]+:/i.test(target))continue;
    const [relative,anchor]=target.split('#');const resolved=relative?path.resolve(path.dirname(file),decodeURIComponent(relative)):file;
+   assert.doesNotMatch(relative,/delivery-\d+\.md/,'Las rutas locales deben usar el nombre funcional');
    assert.ok(fs.existsSync(resolved),`${file}: ${target}`);
    if(anchor)assert.ok(anchors(read(resolved)).includes(decodeURIComponent(anchor)),`${file}: ${target}`);
   }
@@ -151,4 +200,18 @@ test('La matriz conserva nueve criterios con fecha y procedencia históricas',()
  assert.equal(rows.length,9);for(const row of rows){assert.match(row,/p10-validation · 4\/12\/2026/);assert.match(row,/Aprobado/);}
  assert.match(source,/\.local\/validation\/delivery-4/);
  for(const file of ['README.md','docs/STATUS.md']){assert.match(read(file),/21279c9/);assert.match(read(file),/10 de diciembre de 2026/);}
+});
+
+test('Los pasajes de interfaz conservan exactamente lo observado en los documentos de 21279c9',()=>{
+ const passages=[
+  ['opportunity-and-quote','Se comprobaron también','da017cf01c5cf57cbf19657e2e24c888789b86acf33d9e4e6fd37fc3f42e510d'],
+  ['commercial-review','4. La lista','ec0726df93a16f7f33117a88e9b962f34d7667e51a8eac9bb8b04f4254837d79'],
+  ['quote-application','En la pestaña Chrome','1d60e966ae49651729916bb6bafff8c50131f50dde97e894da34d5e52a040cc8']
+ ];
+ for(const [name,start,hash]of passages){
+  const source=read(`docs/evidence/${name}.md`);const passage=source.split(/\r?\n/).find(line=>line.startsWith(start));
+  assert.ok(passage);assert.equal(createHash('sha256').update(passage).digest('hex'),hash);
+  assert.match(source,/blob\/21279c9f5c85bd9c12b389dd253ebc784dbc9b7e\/docs\/evidence\//);
+  assert.match(source,/Etiqueta actual en las fuentes/);
+ }
 });

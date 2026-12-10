@@ -73,13 +73,20 @@ Se ha demostrado en Chrome conectado, con funciones sucesivas e identidades dist
 1. Responsable consulta borrador de otro propietario y solo dispone de Consultar.
 2. Comercial envía el borrador de 230 EUR a revisión; no se exige confirmación de catálogo. Tras enviar desaparecen las acciones de edición y solo quedan consultas.
 3. La consulta completa muestra cabecera, líneas, descripciones históricas, solicitante, fecha y versión sometida.
-4. La lista Pendientes de revisión muestra estado, importe, solicitante, fecha, revisión, origen y Abrir espacio comercial. Su enlace abre el Flow correcto.
+4. La lista P10 Pendientes de revisión muestra estado, importe, solicitante, fecha, revisión, origen y Abrir P10. Su enlace abre el Flow correcto.
 5. Responsable dispone de Aprobar propuesta revisada y Rechazar propuesta revisada. Aprobar abre una pantalla de motivo obligatorio, sin confirmación de catálogo ni edición de líneas. La operación confirma Aprobado en versión 4.
 6. Tras cambiar A a 125, la consulta mantiene el precio enviado 100, total 230, contenido y motivo de decisión. No reconstruye la revisión a partir del catálogo actual.
 7. Comercial crea y abre un sucesor en borrador, revisión 2 y total 275. Se muestra diferencia 100 → 125 y enlace al origen aprobado.
 8. Solo REFRESH abre la pantalla de confirmación de catálogo. Se comprueba su checkbox y se vuelve atrás sin ejecutar actualización. SAVE_LINE abre datos de producto, cantidad, descuento y motivo.
 9. La edición de A de 2 a 3 unidades al 10 % confirma total 387,50 y versión 2. Un nuevo envío confirma En revisión, versión 3, sin heredar decisión anterior.
 10. La navegación al origen conserva Aprobado, 230 EUR, versión 4 y motivo; muestra enlace al sucesor. La verificación API final confirma Opportunity en 250, catálogo restaurado a 100 y actividad inicial restaurada.
+
+Los literales de interfaz anteriores conservan lo observado el 4/12/2026 y se han contrastado con el [documento original de 21279c9](https://github.com/AlexC-0/oportunidades-presupuestos-salesforce/blob/21279c9f5c85bd9c12b389dd253ebc784dbc9b7e/docs/evidence/delivery-2.md). Las etiquetas actuales se verifican en fuentes y no se atribuyen a aquella demostración.
+
+| Literal observado entonces | Etiqueta actual en las fuentes |
+| --- | --- |
+| P10 Pendientes de revisión | [Pendientes de revisión](../../force-app/main/default/objects/Quote/listViews/P10_Pending.listView-meta.xml) |
+| Abrir P10 | [Abrir espacio comercial](../../force-app/main/default/objects/Quote/fields/P10_Workspace__c.field-meta.xml) |
 
 La primera demostración detectó una fórmula de selección de acción no resuelta correctamente. La denegación del servidor dejó el borrador intacto. Se reemplazó por Decision/Assignment después de la pantalla inicial y pantallas específicas de datos; se volvió a desplegar por manifiesto y a ejecutar las 22 pruebas Apex. El recorrido anterior se comprobó sobre esa versión corregida.
 

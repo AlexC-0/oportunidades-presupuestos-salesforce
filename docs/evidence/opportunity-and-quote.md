@@ -69,7 +69,15 @@ Los resultados están en .local/actors.json y .local/acceptance.json. Las prueba
 
 La extensión de Playwright del Chrome ya abierto se reutilizó mediante su conector HTTP local, tras fallar la conexión del conector inicial. No se creó otro navegador. Se comprobaron los formularios y sus resultados mediante DOM y capturas de accesibilidad. La ventana estaba oculta: no se atribuye al resultado una prueba de puntero en primer plano.
 
-Se comprobaron también las listas Mis oportunidades y Mis presupuestos en Lightning, con importes, estado y enlace Abrir espacio comercial; el enlace abrió correctamente el Flow protegido. Los resultados están en .local/ui-opportunity-list-ready.json, .local/ui-quote-list.json y .local/ui-list-link.json.
+Se comprobaron también las listas P10 Mis oportunidades y P10 Mis presupuestos en Lightning, con importes, estado y enlace Abrir P10; el enlace abrió correctamente el Flow protegido. Los resultados están en .local/ui-opportunity-list-ready.json, .local/ui-quote-list.json y .local/ui-list-link.json.
+
+La descripción anterior conserva los literales observados el 3/12/2026 y se ha contrastado con el [documento original de 21279c9](https://github.com/AlexC-0/oportunidades-presupuestos-salesforce/blob/21279c9f5c85bd9c12b389dd253ebc784dbc9b7e/docs/evidence/delivery-1.md). La correspondencia siguiente describe las fuentes actuales; no acredita otra demostración en Salesforce.
+
+| Literal observado entonces | Etiqueta actual en las fuentes |
+| --- | --- |
+| P10 Mis oportunidades | [Mis oportunidades](../../force-app/main/default/objects/Opportunity/listViews/P10_Mine.listView-meta.xml) |
+| P10 Mis presupuestos | [Mis presupuestos](../../force-app/main/default/objects/Quote/listViews/P10_Mine.listView-meta.xml) |
+| Abrir P10 | [Abrir espacio comercial](../../force-app/main/default/objects/Quote/fields/P10_Workspace__c.field-meta.xml) |
 
 Los resultados de creación, recorrido, errores A/B y actualización confirmada están en .local/ui-journey-result.json, .local/ui-negative-version.json y .local/ui-refresh.json. Se excluyeron los formularios de seguridad de las evidencias; sus valores temporales se renovaron y la captura privada afectada se retiró.
 
